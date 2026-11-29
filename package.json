@@ -43,9 +43,9 @@
     "gsap": "^3.15.1",
     "iiif-kasane": "*",
     "jotai": "^2.12.5",
-    "maplibre-gl": "6.16.0",
+    "maplibre-gl": "6.19.0",
     "next": "^16.4.6",
-    "next-intl": "^4.14.9",
+    "next-intl": "^4.15.3",
     "next-themes": "^0.4.6",
     "openseadragon": "6.1.1",
     "react": "^19.3.0",
@@ -54,18 +54,18 @@
     "three-stdlib": "^2.36.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/typography": "^0.5.19",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "^16.4.6",
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.33",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "postcss": "$postcss",
