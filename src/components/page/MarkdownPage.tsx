@@ -13,7 +13,7 @@ import { MarkdownContent } from '@nakamura196/react-ui';
 // - 線・箇条書きの印・区切り線の色をテーマの色にそろえる（ダークモードで浮かないように）
 const docClass = [
   'max-sm:prose-base',
-  'prose-h1:mb-6 prose-h1:text-3xl sm:prose-h1:text-4xl',
+  'prose-h1:mb-6 prose-h1:text-3xl prose-h1:font-bold',
   'prose-h2:mt-12 prose-h2:pb-2 prose-h2:border-b prose-h2:border-[var(--ds-border)]',
   'prose-h3:mt-8',
   'prose-a:[overflow-wrap:anywhere]',

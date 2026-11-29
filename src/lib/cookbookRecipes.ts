@@ -328,7 +328,7 @@ const ROWS: Row[] = [
   {
     id: '0057', category: 'technical',
     title: { ja: '同じ URL で v2 と v3 のマニフェストを出す', en: 'Making IIIF Presentation API v2 and v3 manifests available at the same URL' },
-    links: files('0057', 'manifest-v3.json'), status: 'unchecked',
+    links: files('0057', 'manifest-v3.json'),
     note: { ja: 'サーバ側の設定のレシピです', en: 'A recipe about server configuration' },
   },
   {
@@ -345,7 +345,6 @@ const ROWS: Row[] = [
     id: '0068', category: 'realWorld',
     title: { ja: '新聞', en: 'Basic Newspaper' },
     links: files('0068', 'newspaper_title-collection.json', 'newspaper_issue_1-manifest.json', 'newspaper_issue_2-manifest.json'),
-    status: 'unchecked',
   },
   {
     id: '0074', category: 'realWorld',
@@ -414,7 +413,7 @@ const ROWS: Row[] = [
   {
     id: '0232', category: 'basics',
     title: { ja: 'Canvas のサムネイル（実装の議論）', en: 'Implementation discussion: Thumbnails on Canvases' },
-    links: files('0232', 'manifest-image.json', 'manifest-av.json'), status: 'unchecked',
+    links: files('0232', 'manifest-image.json', 'manifest-av.json'),
   },
   {
     id: '0234', category: 'basics',
@@ -499,7 +498,7 @@ const ROWS: Row[] = [
   {
     id: '0464', category: 'basics',
     title: { ja: 'マニフェストの一部を再利用する', en: 'Reuse parts of a Manifest' },
-    links: one('0464'), status: 'unchecked',
+    links: one('0464'),
   },
   {
     id: '0466', category: 'sharing',
@@ -529,12 +528,12 @@ const ROWS: Row[] = [
   {
     id: '0560', category: 'segmentation',
     title: { ja: '時間軸の上に資源を順に並べる', en: 'Rendering Resources Sequentially on a Timeline' },
-    links: one('0560'), status: 'unchecked',
+    links: one('0560'),
   },
   {
     id: '0561', category: 'annotations',
     title: { ja: 'Canvas に見える文字を置く', en: 'Visible Text Resource on a Canvas' },
-    links: one('0561'), status: 'unchecked',
+    links: one('0561'),
   },
   {
     id: '0599', category: 'sharing',

@@ -305,9 +305,9 @@ const ViewerContent: NextPage = () => {
             )}
           />
         ) : (
-          <div className="w-full flex px-4 py-8">
-            {/* The entry screen: centered when there is room, else the page scrolls. Up to 768px wide, close to the top page */}
-            <div className="m-auto w-full max-w-3xl">
+          <div className="w-full flex py-8">
+            {/* The entry screen: centered when there is room, else the page scrolls. Same frame as the header and footer */}
+            <div className="m-auto container px-4">
               <ManifestInput
                 onSubmit={(url: string) => readUrl(url)}
                 onOpenFile={(files) => void openFiles(files)}

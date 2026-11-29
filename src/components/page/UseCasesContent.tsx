@@ -32,7 +32,7 @@ export default function UseCasesContent() {
     <CommonLayout>
       <PageContainer className="space-y-8">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('title')}</h1>
           <p className="mt-2 text-sm text-[var(--ds-fg-muted)]">{t('lead')}</p>
         </div>
         <div className="space-y-3">

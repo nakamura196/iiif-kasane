@@ -29,7 +29,7 @@ export default function SampleDetailContent({ id }: { id: string }) {
           </Link>
         </p>
         <header className="space-y-3">
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{s.title[locale]}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{s.title[locale]}</h1>
           <span className="inline-block text-xs px-2 py-0.5 rounded-full border border-[var(--ds-border)] text-[var(--ds-fg-muted)]">
             {t(`media.${s.media}`)}
           </span>

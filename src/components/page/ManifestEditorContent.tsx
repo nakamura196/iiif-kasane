@@ -224,7 +224,7 @@ export default function ManifestEditorContent() {
   return (
     <CommonLayout>
       <div
-        className="relative px-4 py-8 sm:px-8 bg-[var(--ds-bg)]"
+        className="relative py-8 bg-[var(--ds-bg)]"
         onDragOver={(e) => {
           if (!dragHasFiles(e)) return;
           e.preventDefault();
@@ -246,9 +246,9 @@ export default function ManifestEditorContent() {
             {t('dropHere')}
           </div>
         )}
-        <div className="mx-auto max-w-7xl space-y-6">
+        <div className="container mx-auto px-4 space-y-6">
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('title')}</h1>
+            <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('title')}</h1>
             <p className="text-sm text-[var(--ds-fg-muted)]">{t('lead')}</p>
             <p className="text-sm text-[var(--ds-fg-muted)]">{t('privacy')}</p>
           </div>
