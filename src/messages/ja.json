@@ -625,5 +625,8 @@
     "moveUp": "前へ",
     "moveDown": "後ろへ",
     "remove": "外す"
+  },
+  "PageToc": {
+    "title": "目次"
   }
 }

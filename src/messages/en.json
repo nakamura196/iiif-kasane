@@ -625,5 +625,8 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "remove": "Remove"
+  },
+  "PageToc": {
+    "title": "On this page"
   }
 }
