@@ -658,9 +658,9 @@ const GeoRefContent: NextPage = () => {
             </SidePanel>
           </div>
         ) : (
-          <div className="w-full h-full overflow-y-auto flex px-4 py-8">
-            {/* Entry screen. When the content is taller than the screen, lay it out from the top and scroll (centering would cut off the top). The width goes up to 768px, close to the top page */}
-            <div className="m-auto w-full max-w-3xl">
+          <div className="w-full h-full overflow-y-auto flex py-8">
+            {/* Entry screen. When the content is taller than the screen, lay it out from the top and scroll (centering would cut off the top). The frame matches the header and footer */}
+            <div className="m-auto container px-4">
               <ManifestInput
                 onSubmit={handleManifestSubmit}
                 title={t('entryTitle')}

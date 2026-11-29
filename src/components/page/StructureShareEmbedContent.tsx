@@ -186,7 +186,7 @@ export default function StructureShareEmbedContent() {
     <CommonLayout>
       <PageContainer className="space-y-12">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('title')}</h1>
           <p className={muted}>{t('lead')}</p>
           <ul className="flex flex-wrap gap-4 text-sm">
             <li><a href="#structure" className={link}>{t('structureHeading')}</a></li>

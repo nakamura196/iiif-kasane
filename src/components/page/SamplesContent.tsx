@@ -24,7 +24,7 @@ export default function SamplesContent() {
     <CommonLayout>
       <PageContainer className="space-y-8">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('own.title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('own.title')}</h1>
           <p className="mt-2 text-sm text-[var(--ds-fg-muted)]">{t('own.lead')}</p>
           <p className="mt-2 text-sm">
             <Link href={SAMPLE_PAGES.cookbook} className="text-[var(--ds-primary)] hover:underline">

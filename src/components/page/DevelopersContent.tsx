@@ -156,7 +156,7 @@ export default function Page() {
     <CommonLayout>
       <PageContainer className="space-y-12">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('title')}</h1>
           <P>{t('lead')}</P>
           <P>{t('tabsHint')}</P>
           <nav className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">

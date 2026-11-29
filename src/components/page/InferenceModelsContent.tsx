@@ -73,7 +73,7 @@ export default function InferenceModelsContent() {
     <CommonLayout>
       <PageContainer className="space-y-8">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('title')}</h1>
           <p className="text-sm text-[var(--ds-fg-muted)]">{t('lead', { count: INFERENCE_MODELS.length })}</p>
           <p className="text-sm text-[var(--ds-fg-muted)]">{t('howTo')}</p>
           <p className="text-sm text-[var(--ds-fg-muted)]">{t('backend')}</p>
