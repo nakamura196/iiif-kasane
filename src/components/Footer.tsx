@@ -17,6 +17,7 @@ export default function Footer() {
   return (
     <DsFooter
       title={t('title')}
+      homeHref="/"
       description={t('description')}
       LinkComponent={Link}
       copyright={`© ${new Date().getFullYear()} ${t('developers')}`}
