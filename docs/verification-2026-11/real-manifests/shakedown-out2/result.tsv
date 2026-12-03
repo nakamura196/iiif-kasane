@@ -1,0 +1,38 @@
+k	host	source	version	canvases	bodyType	status	cause	retried	imageOk	stddev	manifestStatus	acao	pager	labelShown	ms	manifest
+0	api-iiif.db.kemco.keio.ac.jp	B:keioobjecthub	2	1	dctypes:Image	OK		false	13	45.5	200	*		true	16468	https://api-iiif.db.kemco.keio.ac.jp/iiif/object/1811/2.1/manifest.json
+1	archives.ichigaya-letterpress.jp	B:ichigaya_letterpress	3	19	Image	OK		false	7	91.2	200	*	1 / 19	true	9582	https://archives.ichigaya-letterpress.jp/api/presentation/3/b502603954af/manifest.json
+2	archives.tuat-museum.org	B:TUAT_kiito	2	1	dctypes:Image	OK		false	7	66.2	200	*		true	9406	https://archives.tuat-museum.org/iiif/kiito/manifest/2021-k-0046.json
+3	catalog.lib.kyushu-u.ac.jp	B:kyudai	3	56	Image	OK		false	15	33.5	200	*	1 / 56	true	12506	https://catalog.lib.kyushu-u.ac.jp/image/manifest/1/820/6631228.json
+4	cudl.lib.cam.ac.uk	A:Cambridge University Library IIIF Collections	2	2	dctypes:Image	OK		false	7	53.8	200	*	1 / 2	true	9396	http://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00075
+5	d-archive.u-gakugei.ac.jp	B:gakugei_archive	2	63	dctypes:Image	OK		false	5	42.8	200	*	1 / 63	true	9433	https://d-archive.u-gakugei.ac.jp/iiif/item/10901434/manifest.json
+6	da.adm.thers.ac.jp	B:THERS_da	3	1	Image	OK		false	8	27.3	200	*		true	9507	https://da.adm.thers.ac.jp/iiif/1/classic_books/N002-20230901-08599/manifest.json
+7	da.lib.kobe-u.ac.jp	B:ukobe	3	1	Image	OK		false	9	36.2	200	*	14094/0100318340	true	9289	https://da.lib.kobe-u.ac.jp/files/manifest/1/20000/0100318340.json
+8	da.lib.shimane-u.ac.jp	B:shimane_u	2	31	dctypes:Image	OK		false	7	58.9	200	*	1 / 31	true	9421	https://da.lib.shimane-u.ac.jp/content/iiif/open/5775/manifest
+9	da.library.ryukoku.ac.jp	B:ryukoku	2	30	dctypes:Image	OK		false	13	74.8	200	*	1 / 30	true	9436	https://da.library.ryukoku.ac.jp/iiif/230368/1/manifest.json
+10	da.plib.pref.aomori.lg.jp	B:aomori	2	1	oa:Annotation	FAIL	nonconformant-body	true	1	0	200	*		true	9154	https://da.plib.pref.aomori.lg.jp/iiif/manifest/00000501/manifest_00000515.json
+11	da.shudo-u.ac.jp	B:shudo	2	251	dctypes:Image	OK		false	7	47	200	*	1 / 251	true	9488	https://da.shudo-u.ac.jp/iiif/135/manifest
+12	das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com	B:bungakukan_yamanashi	3	19	Image	OK		false	2	21	200	*	1 / 19	true	9364	https://das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com/das-bungakukan-yamanashi_geoa_tech/iiif/1000/collection_271.json
+13	das-osaka-treasure.s3.ap-northeast-1.amazonaws.com	B:ocm_osaka	3	27	Image	OK		false	9	23	200	*	1 / 27	true	9547	https://das-osaka-treasure.s3.ap-northeast-1.amazonaws.com/das-osaka-treasure_geoa_tech/iiif/1000/collection_208.json
+14	das-sagamihara.s3.ap-northeast-1.amazonaws.com	B:sagamihara_archives	3	1	Image	OK		false	9	63.7	200	*		true	9434	https://das-sagamihara.s3.ap-northeast-1.amazonaws.com/das-sagamihara_geoa_tech/iiif/17000/collection_16208.json
+15	das-sekigahara.s3.ap-northeast-1.amazonaws.com	B:sekigahara_archive	3	2	Image	OK		false	2	27.4	200	*	1 / 2	true	9278	https://das-sekigahara.s3.ap-northeast-1.amazonaws.com/das-sekigahara_geoa_tech/iiif/9000/collection_8832.json
+16	dc-iiif.lib.ibaraki.ac.jp	B:ibaraki_u	2	1	dctypes:Image	OK		false	8	22.3	200	*		true	9430	https://dc-iiif.lib.ibaraki.ac.jp/iiif/manifest/nagai/001000900120.json
+17	dc.lib.hiroshima-u.ac.jp	B:hiroshima_u_7540	2	22	dctypes:Image	OK		false	13	46	200	*	1 / 22	true	9375	https://dc.lib.hiroshima-u.ac.jp/da/iiif/3195/manifest
+18	dgcl.doshisha.ac.jp	B:doshisha	3	10	Image	OK		false	9	29.1	200	*	1 / 10	true	9476	https://dgcl.doshisha.ac.jp/images/manifest/1/50000/MD00001632.json
+19	digital-collection.pref.tottori.lg.jp	B:tdc_muse	2	1	dctypes:Image	OK		false	7	59	200	*		true	9425	https://digital-collection.pref.tottori.lg.jp/iiif/presentation/oahdzvtmqwskty3nnc4n2/manifest
+20	figgy.princeton.edu	A:Princeton University Library	2	16	dctypes:Image	OK		false	7	35	200	https://kasane.ldas.jp	1 / 16	true	9390	https://figgy.princeton.edu/concern/scanned_resources/19472e5c-0b0e-47fa-ba80-decb677fc2c5/manifest
+21	iiif.durham.ac.uk	A:Durham University IIIF Collections	2	1	dctypes:Image	OK		false	13	30.7	200	*		true	9425	https://iiif.durham.ac.uk/manifests/trifle/32150/t2/mk/d1/t2mkd17cs89g/manifest
+22	iiif.ll.chiba-u.jp	B:chiba_u	2	21	dctypes:Image	OK		false	8	63.1	200	*	1 / 21	true	9495	https://iiif.ll.chiba-u.jp/mmd/manifest/150/2414.json
+23	iiif.umic.jp	B:u003	2	1	dctypes:Image	OK		false	13	37	200	*		true	9380	https://iiif.umic.jp/yamamotokanae/019/manifest.json
+24	jpsearch.go.jp	B:nier_rare		0		FAIL	manifest-http	true	0	0	403				48302	https://jpsearch.go.jp/api/iiif/nier_rare-R100000106_I000000097_00/manifest.json
+25	m-archives.meiji.jp	B:meiji_u	3	125	Image	OK		false	10	27.8	200	*	1 / 125	true	9255	https://m-archives.meiji.jp/api/meiji-da/items/LI00001174/manifest.json
+26	meta01.library.pref.nara.jp	B:narabook	3	8	Image	OK		false	8	14.3	200	*	1 / 8	true	9284	https://meta01.library.pref.nara.jp/mmd/manifest/1/300/138251.json
+27	shimuchi.lib.u-ryukyu.ac.jp	B:uryukyu	2	3	dctypes:Image	OK		false	5	24.2	200	*	1 / 3	true	9423	https://shimuchi.lib.u-ryukyu.ac.jp/collection/miyara/mi20401/manifest.json
+28	textgridlab.org	A:TextGrid	2	4	dctypes:Image	OK		false	5	64.3	200	*	1 / 4	true	9523	https://textgridlab.org/1.0/iiif/manifests/textgrid:40jgr.2/manifest.json
+29	view.nls.uk	A:National Library of Scotland	2	1	dctypes:Image	OK		false	7	26.2	200	*		true	9379	https://view.nls.uk/manifest/1447/8240/144782404/manifest.json
+30	www.archives-hiroshima.city.anege.jp	B:Koubun_das		0		FAIL	manifest-parse	true	0	0	202	*			48205	https://www.archives-hiroshima.city.anege.jp/iiif/2/181177/manifest
+31	www.dh-jac.net	B:ARC_maps	3	1	Image	OK		false	7	25.3	200	*		false	9350	https://www.dh-jac.net/db/maps/1-0213255_21/portal/iiif/3/manifest/info.json
+32	www.iiif.ku-orcas.kansai-u.ac.jp	B:ukansai	2	21	dctypes:Image	OK		false	5	44.5	200	*	1 / 21	true	9502	https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/200898663/manifest.json
+33	www.sagalibdb.jp	B:saga	2	1	dctypes:Image	OK		false	5	54.6	200	*		true	9308	https://www.sagalibdb.jp/02000413/manifest
+34	wwwa6.musetheque.jp	B:oitadigital_sages	2	1	oa:Annotation	FAIL	nonconformant-body	true	1	0	200	*	09/07	true	9138	https://wwwa6.musetheque.jp/data/iiif/manifest/00088001/manifest_00088280.json
+35	wwwb1.musetheque.jp	B:tpada_kenmei	2	4	oa:Annotation	FAIL	nonconformant-body	true	1	0	200	*	1 / 4		9156	https://wwwb1.musetheque.jp/data/iiif/manifest/00096501/manifest_00096951.json
+36	wwwb7.musetheque.jp	B:aichi	2	1	oa:Annotation	FAIL	nonconformant-body	true	1	0	200	*		true	9115	https://wwwb7.musetheque.jp/data/iiif/manifest/00000001/manifest_00000310.json

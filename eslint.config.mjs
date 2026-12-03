@@ -24,6 +24,8 @@ export default defineConfig([
   globalIgnores(['.next/**', 'out/**', 'packages/*/dist/**', 'build/**', 'vercel-static/**', 'next-env.d.ts',
     // Copied from node_modules at build time (scripts/copy-maplibre-worker.mjs)
     'public/maplibre/**',
+    // Measurement scripts kept as published with the paper; not part of the app
+    'docs/verification-*/**',
     // IIIF VR Gallery の描画部分。元リポジトリ(nakamura196/iiif-vr-gallery)の素の JavaScript をそのまま移したもの
     'src/components/gallery/engine/**']),
 ]);

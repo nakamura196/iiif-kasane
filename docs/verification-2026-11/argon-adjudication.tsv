@@ -1,0 +1,20 @@
+recipe	api_version	paper_verdict	argon_verdict	category	first_pass_note
+0005-image-service	v3	YES	UNJUDGEABLE	判定不能	静止画ではタイル要求の有無が分からない。DOM・通信の条件では info.json とタイルの要求を確認済み
+0006-text-language	v3	YES	PARTIAL	静止画に写らない	画面の言語は日本語と英語のみで，フランス語を選ぶ操作は無い。2 言語の値を持つ項目の表示までを確認
+0011-book-3-behavior	v3	YES	NO	静止画に写らない	連続表示は先頭の範囲だけが写る。DOM では複数 Canvas の横の連続を確認
+0025-newspaper-article-index	v3	YES	PARTIAL	静止画に写らない	目次からの移動は操作後の DOM で確認
+0027-alternative-page-order	v3	YES	PARTIAL	静止画に写らない	別の順への切り替えは操作後の DOM で確認
+0035-foldouts	v3	YES	NO	静止画に写らない	Argon に渡した写真は表紙のみ。4/9 での単独表示は別の画面で確認済み
+0040-image-rotation-service	v3	PARTIAL	NO	Argon の読み違い	写真の文字は正立しており向きは正しい。Argon は縦長を期待した。論文では代用のため PARTIAL
+0064-opera-one-canvas	v3	PARTIAL	YES	静止画に写らない	Argon は YES。目次を押しても再生位置が動かないことは操作後の値で確認（論文は PARTIAL）
+0074-multiple-language-captions	v3	YES	PARTIAL	静止画に写らない	言語の選択肢は閉じた状態で写る。DOM で en・it の track を確認
+0118-multivalue	v3	YES	NO	提供側	レシピの画像が Wikimedia で読めず（ERR_BLOCKED_BY_ORB）画像は出ない。主題の複数値は確認。基準の「提供側」に従い YES のまま
+0139-geolocate-canvas-fragment	v3	YES	PARTIAL	静止画に写らない	写真は別のタブ。DOM で多角形の描画を確認
+0230-navdate	v3	YES	PARTIAL	静止画に写らない	年代順の操作は DOM で確認
+0299-region	v3	YES	NO	Argon の読み違い	指定領域 1768,2423,1768,2080 を Image API で取得した画像と画面が同じ内容であることを確認
+0318-navPlace-navDate	v3	YES	PARTIAL	静止画に写らない	写真は別のタブ。DOM で一覧・日付・地図を確認
+0326-annotating-image-layer	v3	YES	PARTIAL	静止画に写らない	レイヤー切替後の写真なし。DOM で注釈の一覧のみ確認（領域の枠の描画は未確認）
+0346-multilingual-annotation-body	v3	YES	PARTIAL	静止画に写らない	言語切替の写真なし。DOM で日本語の本文のみが出ることを確認
+0466-link-for-loading-manifest	v3	YES	UNJUDGEABLE	判定不能	リンクの渡し方は画面に写らない。自動測定では未エンコードの URL で開くことを確認済み
+0540-link-for-opening-multiple-canvases	v3	YES	NO	Argon の読み違い	URL 0 の content state では 2 枚が並ぶ。URL 1・2 は材料の Manifest で，1 枚の表示で正しい
+0253-using-transcript-file	v4	YES	NO	静止画に写らない	写真は別のタブ。DOM で文字起こしの本文を確認

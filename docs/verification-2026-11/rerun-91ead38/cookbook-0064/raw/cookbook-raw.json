@@ -1,0 +1,239 @@
+[
+ {
+  "recipe": "0064-opera-one-canvas",
+  "api": "v3",
+  "idx": 0,
+  "url": "https://iiif.io/api/cookbook/recipe/0064-opera-one-canvas/manifest.json",
+  "kasane": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif.io%2Fapi%2Fcookbook%2Frecipe%2F0064-opera-one-canvas%2Fmanifest.json",
+  "verdict": "YES",
+  "conds": [
+   {
+    "level": "base",
+    "name": "ページが開き本文が出る",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "level": "base",
+    "name": "資料のタイトルが画面に出る",
+    "pass": true,
+    "detail": "L'Elisir D'Amore"
+   },
+   {
+    "level": "base",
+    "name": "動画の要素が出る",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "level": "core",
+    "name": "総再生時間が 2:01:18 と出る",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "level": "core",
+    "name": "目次に部分の名前が出る",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "level": "core",
+    "name": "「Atto Secondo」を押すと、その時刻（3971.24）へ移る（画面の時刻と、第 2 幕のファイルへの切り替え）",
+    "pass": true,
+    "detail": "画面 1:06:11、-elixir/vae0637_accessH264_low_act_2.mp4"
+   }
+  ],
+  "capture": {
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif.io%2Fapi%2Fcookbook%2Frecipe%2F0064-opera-one-canvas%2Fmanifest.json",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": [
+     "FAILED(net::ERR_ABORTED) https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+     "FAILED(net::ERR_ABORTED) https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_2.mp4"
+    ]
+   },
+   "tabs": {
+    "資料情報": {
+     "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n▶\n▶\n0:00 / 2:01:18\n資料情報\n目次\n表示中のページ\nサムネイル\nこの資料\nタイトル\nThe Elixir of Love\nメタデータ\nDate Issued\n2019\nPublisher\nIndiana University Jacobs School of Music",
+     "shapes": {
+      "rect": 0,
+      "polygon": 0,
+      "circle": 1,
+      "path": 3,
+      "ellipse": 0,
+      "line": 0,
+      "polyline": 0
+     },
+     "imgs": 2,
+     "imgList": [
+      "https://fixtures.iiif.io/video/indiana/donizetti-elixir/act1-thumbnail.png",
+      "https://fixtures.iiif.io/video/indiana/donizetti-elixir/act1-thumbnail.png"
+     ],
+     "overlayKids": 0,
+     "links": [
+      {
+       "t": "IIIF Kasane",
+       "h": "https://kasane.ldas.jp/ja/"
+      },
+      {
+       "t": "",
+       "h": "https://github.com/nakamura196/iiif-kasane"
+      },
+      {
+       "t": "ダウンロード",
+       "h": "https://iiif.io/api/cookbook/recipe/0064-opera-one-canvas/manifest.json"
+      }
+     ],
+     "media": [
+      {
+       "tag": "video",
+       "src": "https://fixtures.iiif.io/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+       "readyState": 4,
+       "duration": 3971.244567,
+       "currentTime": 0.001,
+       "paused": true,
+       "error": null,
+       "tracks": [],
+       "textTracks": []
+      }
+     ],
+     "canvas": [],
+     "overlays": []
+    },
+    "目次": {
+     "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n▶\n▶\n0:00 / 2:01:18\n資料情報\n目次\nGaetano Donizetti, L'Elisir D'Amore\n0:00\nAtto Primo\n0:00\nPreludio e Coro d'introduzione – Bel conforto al mietitore\n0:00\nRemainder of Atto Primo\n5:02\nAtto Secondo\n1:06:11",
+     "shapes": {
+      "rect": 0,
+      "polygon": 0,
+      "circle": 1,
+      "path": 3,
+      "ellipse": 0,
+      "line": 0,
+      "polyline": 0
+     },
+     "imgs": 1,
+     "imgList": [
+      "https://fixtures.iiif.io/video/indiana/donizetti-elixir/act1-thumbnail.png"
+     ],
+     "overlayKids": 0,
+     "links": [
+      {
+       "t": "IIIF Kasane",
+       "h": "https://kasane.ldas.jp/ja/"
+      },
+      {
+       "t": "",
+       "h": "https://github.com/nakamura196/iiif-kasane"
+      },
+      {
+       "t": "ダウンロード",
+       "h": "https://iiif.io/api/cookbook/recipe/0064-opera-one-canvas/manifest.json"
+      }
+     ],
+     "media": [
+      {
+       "tag": "video",
+       "src": "https://fixtures.iiif.io/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+       "readyState": 4,
+       "duration": 3971.244567,
+       "currentTime": 0.001,
+       "paused": true,
+       "error": null,
+       "tracks": [],
+       "textTracks": []
+      }
+     ],
+     "canvas": [],
+     "overlays": []
+    }
+   },
+   "loadMs": 599,
+   "requests": [
+    "https://fixtures.iiif.io/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+    "https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+    "https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+    "https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+    "https://fixtures.iiif.io/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_2.mp4",
+    "https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_2.mp4",
+    "https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_2.mp4",
+    "https://iiif-fixtures.s3.amazonaws.com/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_2.mp4"
+   ],
+   "labels": [
+    "資料情報",
+    "目次"
+   ],
+   "initial": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n▶\n▶\n0:00 / 2:01:18\n資料情報\n目次\n表示中のページ\nサムネイル\nこの資料\nタイトル\nThe Elixir of Love\nメタデータ\nDate Issued\n2019\nPublisher\nIndiana University Jacobs School of Music",
+    "imgs": [
+     {
+      "src": "https://fixtures.iiif.io/video/indiana/donizetti-elixir/act1-thumbnail.png",
+      "w": 640
+     },
+     {
+      "src": "https://fixtures.iiif.io/video/indiana/donizetti-elixir/act1-thumbnail.png",
+      "w": 640
+     }
+    ],
+    "imgsBroken": [],
+    "media": [
+     {
+      "tag": "video",
+      "src": "https://fixtures.iiif.io/video/indiana/donizetti-elixir/vae0637_accessH264_low_act_1.mp4",
+      "readyState": 4,
+      "duration": 3971.244567,
+      "currentTime": 0.001,
+      "paused": true,
+      "error": null,
+      "tracks": [],
+      "textTracks": []
+     }
+    ],
+    "canvas": [],
+    "shapes": {
+     "rect": 0,
+     "polygon": 0,
+     "circle": 1,
+     "path": 3,
+     "ellipse": 0,
+     "line": 0,
+     "polyline": 0
+    },
+    "overlays": [],
+    "overlayKids": 0,
+    "links": [
+     {
+      "t": "IIIF Kasane",
+      "h": "https://kasane.ldas.jp/ja/"
+     },
+     {
+      "t": "",
+      "h": "https://github.com/nakamura196/iiif-kasane"
+     },
+     {
+      "t": "ダウンロード",
+      "h": "https://iiif.io/api/cookbook/recipe/0064-opera-one-canvas/manifest.json"
+     }
+    ],
+    "title": "IIIF Kasane",
+    "pager": "00 / 2"
+   },
+   "after": {
+    "media": [
+     {
+      "t": 0.002,
+      "src": "-elixir/vae0637_accessH264_low_act_2.mp4"
+     }
+    ],
+    "leaf": {
+     "label": "Atto Secondo",
+     "canvasIdx": 0,
+     "t0": 3971.24
+    },
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n▶\n1:06:11 / 2:01:18\n資料情報\n目次\nGaetano Donizetti, L'Elisir D'Amore\n0:00\nAtto Primo\n0:00\nPreludio e Coro d'introduzione – Bel conforto al mietitore\n0:00\nRemainder of Atto Primo\n5:02\nAtto Secondo\n1:06:11"
+   }
+  },
+  "ref": null
+ }
+]

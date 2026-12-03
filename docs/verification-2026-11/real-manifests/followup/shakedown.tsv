@@ -1,0 +1,37 @@
+host	source	manifest
+api-iiif.db.kemco.keio.ac.jp	B:keioobjecthub	https://api-iiif.db.kemco.keio.ac.jp/iiif/object/1811/2.1/manifest.json
+archives.ichigaya-letterpress.jp	B:ichigaya_letterpress	https://archives.ichigaya-letterpress.jp/api/presentation/3/a41c431f50ad/manifest.json
+archives.tuat-museum.org	B:TUAT_kiito	https://archives.tuat-museum.org/iiif/kiito/manifest/2021-k-0046.json
+catalog.lib.kyushu-u.ac.jp	B:kyudai	https://catalog.lib.kyushu-u.ac.jp/image/manifest/1/820/6631228.json
+cudl.lib.cam.ac.uk	A:Cambridge University Library IIIF Collections	http://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00075
+d-archive.u-gakugei.ac.jp	B:gakugei_archive	https://d-archive.u-gakugei.ac.jp/iiif/item/10908392/manifest.json
+da.adm.thers.ac.jp	B:THERS_da	https://da.adm.thers.ac.jp/iiif/1/classic_books/N002-20230901-08599/manifest.json
+da.lib.kobe-u.ac.jp	B:ukobe	https://da.lib.kobe-u.ac.jp/files/manifest/1/20000/0100240882.json
+da.lib.shimane-u.ac.jp	B:shimane_u	https://da.lib.shimane-u.ac.jp/content/iiif/open/6518/manifest
+da.library.ryukoku.ac.jp	B:ryukoku	https://da.library.ryukoku.ac.jp/iiif/250016/1/manifest.json
+da.plib.pref.aomori.lg.jp	B:aomori	https://da.plib.pref.aomori.lg.jp/iiif/manifest/00000501/manifest_00000515.json
+da.shudo-u.ac.jp	B:shudo	https://da.shudo-u.ac.jp/iiif/135/manifest
+das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com	B:bungakukan_yamanashi	https://das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com/das-bungakukan-yamanashi_geoa_tech/iiif/1000/collection_271.json
+das-osaka-treasure.s3.ap-northeast-1.amazonaws.com	B:ocm_osaka	https://das-osaka-treasure.s3.ap-northeast-1.amazonaws.com/das-osaka-treasure_geoa_tech/iiif/1000/collection_208.json
+das-sagamihara.s3.ap-northeast-1.amazonaws.com	B:sagamihara_archives	https://das-sagamihara.s3.ap-northeast-1.amazonaws.com/das-sagamihara_geoa_tech/iiif/17000/collection_16092.json
+das-sekigahara.s3.ap-northeast-1.amazonaws.com	B:sekigahara_archive	https://das-sekigahara.s3.ap-northeast-1.amazonaws.com/das-sekigahara_geoa_tech/iiif/9000/collection_8832.json
+dc-iiif.lib.ibaraki.ac.jp	B:ibaraki_u	https://dc-iiif.lib.ibaraki.ac.jp/iiif/manifest/edure/edure-3.json
+dc.lib.hiroshima-u.ac.jp	B:hiroshima_u_7540	https://dc.lib.hiroshima-u.ac.jp/da/iiif/4313/manifest
+dgcl.doshisha.ac.jp	B:doshisha	https://dgcl.doshisha.ac.jp/images/manifest/1/50000/MD00000197.json
+digital-collection.pref.tottori.lg.jp	B:tdc_muse	https://digital-collection.pref.tottori.lg.jp/iiif/presentation/oahdzvtmqwskty3nnc4n2/manifest
+figgy.princeton.edu	A:Princeton University Library	https://figgy.princeton.edu/concern/scanned_resources/19472e5c-0b0e-47fa-ba80-decb677fc2c5/manifest
+iiif.durham.ac.uk	A:Durham University IIIF Collections	https://iiif.durham.ac.uk/manifests/trifle/32150/t2/mk/d1/t2mkd17cs89g/manifest
+iiif.ll.chiba-u.jp	B:chiba_u	https://iiif.ll.chiba-u.jp/mmd/manifest/150/2414.json
+iiif.umic.jp	B:u003	https://iiif.umic.jp/yamamotokanae/019/manifest.json
+jpsearch.go.jp	B:nier_rare	https://jpsearch.go.jp/api/iiif/nier_rare-R100000106_I000000097_00/manifest.json
+m-archives.meiji.jp	B:meiji_u	https://m-archives.meiji.jp/api/meiji-da/items/LI00001195/manifest.json
+meta01.library.pref.nara.jp	B:narabook	https://meta01.library.pref.nara.jp/mmd/manifest/1/400/139005.json
+textgridlab.org	A:TextGrid	https://textgridlab.org/1.0/iiif/manifests/textgrid:40jgr.2/manifest.json
+view.nls.uk	A:National Library of Scotland	https://view.nls.uk/manifest/1447/8240/144782404/manifest.json
+www.archives-hiroshima.city.anege.jp	B:Koubun_das	https://www.archives-hiroshima.city.anege.jp/iiif/2/181177/manifest
+www.dh-jac.net	B:arc_books	https://www.dh-jac.net/db1/books/shiBK03-0096-12/portal/manifest.json
+www.iiif.ku-orcas.kansai-u.ac.jp	B:ukansai	https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/200898663/manifest.json
+www.sagalibdb.jp	B:saga	https://www.sagalibdb.jp/03000054/manifest
+wwwa6.musetheque.jp	B:oitadigital_sages	https://wwwa6.musetheque.jp/data/iiif/manifest/00088001/manifest_00088280.json
+wwwb1.musetheque.jp	B:tpada_kenmei	https://wwwb1.musetheque.jp/data/iiif/manifest/00096501/manifest_00096951.json
+wwwb7.musetheque.jp	B:aichi	https://wwwb7.musetheque.jp/data/iiif/manifest/00003501/manifest_00003776.json
