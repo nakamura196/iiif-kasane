@@ -1,0 +1,3 @@
+mirador start 2026-11-30T20:30:40Z
+{"FAIL:manifest-http":92,"OK":165,"FAIL:viewer-or-unknown":31,"FAIL:no-first-body":19,"FAIL:manifest-cors":12,"FAIL:manifest-parse":29,"FAIL:image-http":13,"FAIL:image-cors":15,"FAIL:mixed-content":4}
+mirador exit 0 2026-11-30T22:55:51Z

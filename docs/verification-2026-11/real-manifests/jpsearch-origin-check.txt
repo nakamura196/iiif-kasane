@@ -1,0 +1,10 @@
+2026-11-09T18:38:01Z
+https://jpsearch.go.jp/api/iiif/KGU_koko-156285/manifest.json
+ no-origin: 200 application/json;charset=UTF-8 1636
+ origin:    403  20
+https://jpsearch.go.jp/api/iiif/nier_rare-R100000106_I000000169_00/manifest.json
+ no-origin: 200 application/json;charset=UTF-8 54670
+ origin:    403  20
+https://jpsearch.go.jp/api/iiif/gunma-R100000104_I000000053_00/manifest.json
+ no-origin: 200 application/json;charset=UTF-8 444426
+ origin:    403  20

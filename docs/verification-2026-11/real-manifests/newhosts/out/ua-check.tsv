@@ -1,0 +1,214 @@
+k	host	cause	headless_status	headless_acao	chrome_status	chrome_acao
+0	213.21.172.25	manifest-http	ERR		ERR	
+1	213.21.172.25	manifest-http	ERR		ERR	
+2	213.21.172.25	manifest-http	ERR		ERR	
+7	anet.be	manifest-http	410	*	410	*
+8	api-zbiory.mnk.pl	no-first-body	200	*	200	*
+9	api-zbiory.mnk.pl	no-first-body	200	*	200	*
+10	api-zbiory.mnk.pl	no-first-body	200	*	200	*
+11	api.artic.edu	viewer-or-unknown	403		200	*
+12	api.artic.edu	viewer-or-unknown	403		200	*
+13	api.artic.edu	viewer-or-unknown	403		200	*
+14	api.bl.uk	manifest-http	ERR		ERR	
+15	api.bl.uk	manifest-http	ERR		ERR	
+16	api.bl.uk	manifest-http	ERR		ERR	
+17	api.fitz.ms	viewer-or-unknown	200	*	200	*
+18	api.fitz.ms	viewer-or-unknown	200	*	200	*
+19	api.fitz.ms	viewer-or-unknown	200	*	200	*
+23	api.nakala.fr	no-first-body	200	https://kasane.ldas.jp	200	https://kasane.ldas.jp
+28	api.pop.culture.gouv.fr	manifest-cors	200		200	
+29	api.pop.culture.gouv.fr	manifest-cors	200		200	
+30	api.pop.culture.gouv.fr	manifest-cors	200		200	
+31	api.smk.dk	no-first-body	200	*	200	*
+32	api.smk.dk	no-first-body	200	*	200	*
+37	archive.org	manifest-parse	200		200	
+38	ark.digitalcommonwealth.org	manifest-http	200	*	200	*
+39	ark.digitalcommonwealth.org	manifest-http	200	*	200	*
+40	ark.digitalcommonwealth.org	manifest-http	200	*	200	*
+41	art.nelson-atkins.org	manifest-http	404		404	
+42	art.nelson-atkins.org	manifest-http	404		404	
+43	art.nelson-atkins.org	manifest-http	404		404	
+44	artera.ae	manifest-parse	403	*	200	*
+45	arthub.vlaamsekunstcollectie.be	manifest-http	403		403	
+46	arthub.vlaamsekunstcollectie.be	manifest-http	403		403	
+47	arthub.vlaamsekunstcollectie.be	manifest-http	403		403	
+48	bawue.museum-digital.de	no-first-body	200	*	200	*
+49	bibliotheque-numerique.inha.fr	manifest-cors	ERR		200	
+50	bibnum.explore.psl.eu	manifest-parse	200	*	200	*
+51	bibnum.institutdefrance.fr	image-http	ERR		200	*
+52	bremen.museum-digital.de	manifest-http	404		404	
+56	casanatense.contentdm.oclc.org	manifest-http	403		403	
+57	catalogo.museivaticani.va	manifest-http	403		403	
+58	catalogo.museivaticani.va	manifest-http	403		403	
+59	catalogo.museivaticani.va	manifest-http	403		403	
+66	cdm21059.contentdm.oclc.org	manifest-http	403		403	
+68	cecilia.mediatheques.grand-albigeois.fr	image-http	ERR		200	*
+69	cecilia.mediatheques.grand-albigeois.fr	image-http	ERR		200	*
+70	cecilia.mediatheques.grand-albigeois.fr	image-http	ERR		200	*
+71	colenda.library.upenn.edu	manifest-http	ERR		ERR	
+72	colenda.library.upenn.edu	manifest-http	500		ERR	
+73	colenda.library.upenn.edu	manifest-http	ERR		ERR	
+74	collection.mam.org	manifest-parse	200		200	
+75	collection.sciencemuseum.org.uk	manifest-http	403		200	*
+76	collections.ed.ac.uk	viewer-or-unknown	ERR		200	*
+77	collections.ed.ac.uk	viewer-or-unknown	ERR		200	*
+78	collections.frick.org	manifest-http	400		418	
+79	collections.frick.org	manifest-http	400		418	
+80	collections.frick.org	manifest-parse	200		418	
+81	collections.hammer.ucla.edu	manifest-http	429		429	
+82	collections.hammer.ucla.edu	manifest-http	429		429	
+83	collections.hammer.ucla.edu	manifest-http	429		429	
+87	collections.louvre.fr	manifest-cors	200		200	
+90	collections.newberry.org	no-first-body	200	https://kasane.ldas.jp	200	https://kasane.ldas.jp
+91	collections.st-andrews.ac.uk	viewer-or-unknown	200	*	200	*
+92	compass.fivecolleges.edu	manifest-cors	200		200	
+93	compass.fivecolleges.edu	manifest-cors	200		200	
+94	compass.fivecolleges.edu	manifest-cors	200		200	
+95	content.staatsbibliothek-berlin.de	viewer-or-unknown	200	*	200	*
+96	content.staatsbibliothek-berlin.de	viewer-or-unknown	200	*	200	*
+97	content.staatsbibliothek-berlin.de	viewer-or-unknown	200	*	200	*
+99	dam.museabrugge.be	image-http	200	*	200	*
+100	dam.museabrugge.be	manifest-http	500		500	
+101	dam.museabrugge.be	image-http	200	*	200	*
+107	dams.llgc.org.uk	manifest-http	403		403	
+108	dams.llgc.org.uk	manifest-http	403		403	
+109	dams.llgc.org.uk	manifest-http	403		403	
+110	damsssl.llgc.org.uk	manifest-http	403		403	
+111	damsssl.llgc.org.uk	manifest-http	403		403	
+112	damsssl.llgc.org.uk	manifest-http	403		403	
+113	data.getty.edu	manifest-http	404		404	
+115	dhb.thulb.uni-jena.de	manifest-parse	200		200	
+116	digi.ub.uni-heidelberg.de	image-cors	200		200	*
+117	digi.ub.uni-heidelberg.de	image-cors	200		200	*
+118	digi.ub.uni-heidelberg.de	image-cors	200		200	*
+122	digicoll.lib.berkeley.edu	image-cors	403		202	*
+123	digicoll.lib.berkeley.edu	image-cors	403		202	*
+124	digicoll.lib.berkeley.edu	image-cors	403		202	*
+125	digicult2.thulb.uni-jena.de	manifest-parse	200		200	
+135	digital.library.unt.edu	no-first-body	200	*	200	*
+138	digital.zlb.de	image-http	403	*	200	*
+139	digital.zlb.de	image-http	403	*	200	*
+140	digitalarchive.npm.gov.tw	manifest-http	500		500	
+141	digitalarchive.npm.gov.tw	manifest-http	500		500	
+148	digitalcollections.tcd.ie	manifest-parse	200		200	
+154	e-codices.ch	viewer-or-unknown	ERR		200	*
+155	e-codices.unifr.ch	viewer-or-unknown	ERR		200	*
+156	edh.ub.uni-heidelberg.de	image-cors	200		200	
+157	edh.ub.uni-heidelberg.de	image-cors	200		200	
+158	edh.ub.uni-heidelberg.de	image-cors	200		200	
+159	emuseum.huntington.org	manifest-http	403		202	*
+160	emuseum.huntington.org	manifest-http	403		202	*
+161	emuseum.huntington.org	manifest-http	403		202	*
+162	emuseum.toledomuseum.org	manifest-http	403		403	
+163	emuseum.toledomuseum.org	manifest-http	403		403	
+164	expo.bsz-bw.de	manifest-parse	200		200	
+165	expo.bsz-bw.de	manifest-parse	200		200	
+166	expodelivery.bsz-bw.de	no-first-body	200	*	200	*
+167	expodelivery.bsz-bw.de	no-first-body	200	*	200	*
+168	expodelivery.bsz-bw.de	no-first-body	200	*	200	*
+172	foto.munchmuseet.no	manifest-parse	200		200	
+177	gallerycollections.courtauld.ac.uk	viewer-or-unknown	200	*	200	*
+178	gallerycollections.courtauld.ac.uk	viewer-or-unknown	200	*	200	*
+180	gallica.bnf.fr	manifest-http	403		403	
+181	gallica.bnf.fr	manifest-http	403		403	
+182	gallica.bnf.fr	manifest-http	403		403	
+186	genovefa.bsg.univ-paris3.fr	viewer-or-unknown	200		200	
+187	genovefa.bsg.univ-paris3.fr	viewer-or-unknown	200		200	
+188	genovefa.bsg.univ-paris3.fr	viewer-or-unknown	200		200	
+189	glagoljica.hr	manifest-parse	200		200	
+193	goethehaus.museum-digital.de	no-first-body	200	*	200	*
+196	hdl.huntington.org	manifest-parse	200	*	200	*
+200	id.lib.harvard.edu	manifest-parse	200		200	
+201	idb.ub.uni-tuebingen.de	manifest-http	ERR		ERR	
+202	idb.ub.uni-tuebingen.de	manifest-http	ERR		ERR	
+203	idb.ub.uni-tuebingen.de	manifest-http	ERR		ERR	
+204	ids.si.edu	no-first-body	200		200	*
+205	ids.si.edu	no-first-body	200		200	*
+206	ids.si.edu	manifest-http	200		404	*
+207	iiif-collection.lib.uchicago.edu	viewer-or-unknown	200	*	200	*
+208	iiif-manifest.library.nd.edu	manifest-http	ERR		ERR	
+215	iiif.archivelab.org	manifest-http	ERR		ERR	
+216	iiif.archivelab.org	manifest-http	ERR		ERR	
+217	iiif.archivelab.org	manifest-http	ERR		ERR	
+221	iiif.harvardartmuseums.org	viewer-or-unknown	200	*	200	*
+222	iiif.harvardartmuseums.org	no-first-body	200	*	200	*
+223	iiif.harvardartmuseums.org	viewer-or-unknown	200	*	200	*
+230	iiif.lib.harvard.edu	manifest-parse	200		200	
+231	iiif.lib.harvard.edu	manifest-parse	200		200	
+232	iiif.lib.harvard.edu	manifest-parse	200		200	
+233	iiif.library.utoronto.ca	image-cors	200	*	200	*
+235	iiif.library.utoronto.ca	image-cors	200	*	200	*
+240	iiif.ub.uni-leipzig.de	manifest-http	ERR		ERR	
+241	iiif.ub.uni-leipzig.de	manifest-http	ERR		ERR	
+242	iiif.ub.uni-leipzig.de	manifest-http	ERR		ERR	
+249	images.iiifhosting.com	no-first-body	200	*	200	*
+256	libmma.contentdm.oclc.org	manifest-http	403		403	
+257	libmma.contentdm.oclc.org	manifest-http	403		403	
+258	libmma.contentdm.oclc.org	manifest-http	403		403	
+260	libraryimage.nga.gov	manifest-http	404		404	
+264	manifests.britishart.yale.edu	manifest-http	ERR		ERR	
+265	manifests.britishart.yale.edu	manifest-http	ERR		ERR	
+266	manifests.britishart.yale.edu	manifest-http	ERR		ERR	
+270	mannix.org.au	image-cors	200	*	200	*
+275	marble.nd.edu	manifest-http	404		404	
+283	ms01.nasjonalmuseet.no	no-first-body	200	*	200	*
+284	munch.emuseum.com	manifest-http	ERR		ERR	
+285	munch.emuseum.com	manifest-http	ERR		ERR	
+286	munch.emuseum.com	manifest-http	ERR		ERR	
+287	nationalmuseum.iiifhosting.com	manifest-http	ERR		ERR	
+288	nationalmuseum.iiifhosting.com	manifest-http	ERR		ERR	
+289	nationalmuseum.iiifhosting.com	manifest-http	ERR		ERR	
+297	omnes.dbseret.com	viewer-or-unknown	200	*	200	*
+298	omnes.dbseret.com	viewer-or-unknown	200	*	200	*
+299	omnes.dbseret.com	viewer-or-unknown	200	*	200	*
+300	opendigi.ub.uni-tuebingen.de	manifest-http	ERR		ERR	
+301	polona.pl	manifest-http	404	*	404	*
+302	polona.pl	viewer-or-unknown	200	*	200	*
+303	polona.pl	viewer-or-unknown	200	*	200	*
+304	preserve.lehigh.edu	manifest-cors	200		200	
+305	preserve.lehigh.edu	manifest-cors	200		200	
+306	preserve.lehigh.edu	manifest-cors	200		200	
+307	purl.pt	manifest-parse	502		200	
+315	repository.wellesley.edu	manifest-parse	200		200	
+316	repository.wellesley.edu	manifest-parse	200		200	
+317	repository.wellesley.edu	manifest-parse	200		200	
+319	sammlung.belvedere.at	manifest-http	403		403	
+320	sammlung.belvedere.at	manifest-http	403		403	
+321	sammlung.belvedere.at	manifest-http	403		403	
+323	sammlungen.ulb.uni-muenster.de	image-cors	200		200	
+324	sammlungen.uni-goettingen.de	image-http	403	*	200	*
+325	sammlungen.uni-goettingen.de	image-http	403	*	200	*
+326	sammlungen.uni-goettingen.de	image-http	403	*	200	*
+333	search.artsmia.org	no-first-body	200	*	200	*
+334	sempub.ub.uni-heidelberg.de	manifest-parse	200		200	
+341	slaveryimages.org	manifest-http	404		404	
+342	tafelmalerei.gnm.de	image-cors	200	*	200	*
+343	tafelmalerei.gnm.de	image-cors	200	*	200	*
+344	tecabml.contentdm.oclc.org	manifest-http	403		403	
+345	tecabml.contentdm.oclc.org	manifest-http	403		403	
+346	tecabml.contentdm.oclc.org	manifest-http	403		403	
+347	tudigit.ulb.tu-darmstadt.de	mixed-content	403		200	
+348	uvaerfgoed.nl	viewer-or-unknown	403	*	200	*
+349	uvaerfgoed.nl	viewer-or-unknown	403	*	200	*
+350	view.collections.yale.edu	manifest-parse	200		200	
+351	viewer.cbl.ie	image-http	403	*	200	*
+352	viewer.cbl.ie	image-http	403	*	200	*
+355	www.archive.org	manifest-parse	200		200	
+356	www.archive.org	manifest-parse	200		200	
+357	www.archive.org	manifest-parse	200		200	
+358	www.beethoven.de	manifest-cors	200		200	
+360	www.e-codices.ch	viewer-or-unknown	ERR		200	*
+361	www.e-codices.ch	viewer-or-unknown	ERR		200	*
+362	www.e-codices.ch	viewer-or-unknown	ERR		200	*
+365	www.internetculturale.it	manifest-parse	ERR		ERR	
+369	www.liberabit.unisa.it	manifest-http	ERR		ERR	
+370	www.liberabit.unisa.it	manifest-http	ERR		ERR	
+371	www.mskgent.be	manifest-parse	200		200	
+372	www.nationalmuseum.se	manifest-parse	200		200	
+373	www.nb.no	manifest-parse	200	https://kasane.ldas.jp	200	https://kasane.ldas.jp
+374	www.nga.gov	manifest-http	403		403	
+375	www.nga.gov	manifest-http	403		403	
+376	www.nga.gov	manifest-http	403		403	
+377	www.wdl.org	manifest-http	403		403	
+378	www.wdl.org	manifest-http	403		403	
+379	www.wdl.org	manifest-http	403		403	
