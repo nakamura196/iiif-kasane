@@ -23,6 +23,7 @@ import {
   type LensPoint,
   type SwipeDirection,
 } from '../compare/CompareParts';
+import { useContentLocale } from '../env';
 import { ImageLayers } from './ImageTiles';
 import ImageView, { INITIAL_VIEW, OverlayLayer, stageStyleOf, zoomStageAt, type StageInfo, type ViewState } from './ImageView';
 import { useRawManifest } from './rawManifest';
@@ -60,10 +61,11 @@ const pct = (v: number) => `${v * 100}%`;
 /** The images of one Canvas, read from the manifest as served (undefined while loading). */
 export function useCanvasImages(iiifContent: string | null, canvasId: string | undefined): CanvasImages | undefined {
   const raw = useRawManifest(iiifContent);
+  const locale = useContentLocale();
   return useMemo(() => {
     const canvas = raw && canvasId ? rawCanvasOf(raw, canvasId) : undefined;
-    return canvas ? canvasImagesOf(canvas) : undefined;
-  }, [raw, canvasId]);
+    return canvas ? canvasImagesOf(canvas, locale) : undefined;
+  }, [raw, canvasId, locale]);
 }
 
 export interface ImageCompareViewProps {

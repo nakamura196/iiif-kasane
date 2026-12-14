@@ -288,6 +288,7 @@ const layerOf = (
   body: Json,
   annotation: Json | undefined,
   canvas: { width?: number; height?: number },
+  locale = 'en',
 ): ImageLayer | null => {
   let source = body;
   let rotation = 0;
@@ -329,7 +330,7 @@ const layerOf = (
     ...(declared ? { service: declared } : guessed ? { service: { id: guessed, version: 3 as const } } : {}),
     ...(regionSpec ? { regionSpec } : {}),
   };
-  const auth = probeServiceOf(source);
+  const auth = probeServiceOf(source, locale);
   if (auth) layer.auth = auth;
   const w = num(source.width);
   const h = num(source.height);
@@ -394,6 +395,7 @@ const optionOf = (
   body: Json,
   annotation: Json,
   canvas: { width?: number; height?: number },
+  locale = 'en',
 ): PaintingOption | null => {
   const inner = body.type === 'SpecificResource' ? asList(body.source).find(isObj) ?? body : body;
   const kind = kindOf(inner.type);
@@ -402,7 +404,7 @@ const optionOf = (
   if (!url) return null;
   const option: PaintingOption = { kind, url, label: body.label ?? inner.label };
   if (kind === 'Image') {
-    const layer = layerOf(body, annotation, canvas);
+    const layer = layerOf(body, annotation, canvas, locale);
     if (!layer) return null;
     option.layer = layer;
   } else if (kind === 'Video') {
@@ -416,6 +418,7 @@ const hasMotivation = (anno: Json, m: string) => asList(anno.motivation).include
 const paintingsOf = (
   canvas: Json,
   size: { width?: number; height?: number },
+  locale = 'en',
 ): CanvasPainting[] => {
   const out: CanvasPainting[] = [];
   for (const page of asList(canvas.items)) {
@@ -425,7 +428,7 @@ const paintingsOf = (
       bodies.forEach((body, j) => {
         const isChoice = body.type === 'Choice';
         const options = (isChoice ? asList(body.items).filter(isObj) : [body])
-          .map((b) => optionOf(b, rawAnno, size))
+          .map((b) => optionOf(b, rawAnno, size, locale))
           .filter((o): o is PaintingOption => o !== null);
         if (options.length === 0) return;
         const annoId = String(rawAnno.id ?? `painting-${out.length}`);
@@ -481,13 +484,13 @@ export const layerThumbnailUrl = (layer: ImageLayer, height = 160): string => {
 
 // ---------------------------------------------------------------- canvas
 
-const companionOf = (raw: unknown): CompanionImage | undefined => {
+const companionOf = (raw: unknown, locale = 'en'): CompanionImage | undefined => {
   const canvas = asList(raw).find(isObj);
   if (!canvas) return undefined;
   const w = num(canvas.width);
   const h = num(canvas.height);
   const size = { width: w, height: h };
-  for (const p of paintingsOf(canvas, size)) {
+  for (const p of paintingsOf(canvas, size, locale)) {
     for (const o of p.options) {
       if (o.kind === 'Image' && o.layer) return { layer: o.layer, width: w ?? o.layer.width, height: h ?? o.layer.height };
     }
@@ -527,12 +530,12 @@ export const detailWidthOf = (layers: ImageLayer[]): number | undefined =>
   Math.max(0, ...layers.filter((l) => !isVideoLayer(l)).map((l) => l.width ?? 0)) || undefined;
 
 /** What a Canvas (as in the source manifest) paints and shows around its painting. */
-export const canvasImagesOf = (canvas: unknown): CanvasImages => {
+export const canvasImagesOf = (canvas: unknown, locale = 'en'): CanvasImages => {
   const c = (isObj(canvas) ? canvas : {}) as Json;
   const width = num(c.width);
   const height = num(c.height);
   const size = { width, height };
-  const paintings = paintingsOf(c, size);
+  const paintings = paintingsOf(c, size, locale);
 
   const out: CanvasImages = { id: String(c.id ?? ''), paintings, annotations: [] };
   if (width !== undefined && height !== undefined) {
@@ -554,8 +557,8 @@ export const canvasImagesOf = (canvas: unknown): CanvasImages => {
     (t) => t.region ?? (out.width && out.height ? { x: 0, y: 0, w: out.width, h: out.height } : undefined),
     true,
   );
-  out.placeholder = companionOf(c.placeholderCanvas);
-  out.accompanying = companionOf(c.accompanyingCanvas);
+  out.placeholder = companionOf(c.placeholderCanvas, locale);
+  out.accompanying = companionOf(c.accompanyingCanvas, locale);
   out.thumbnail = thumbnailUrlOf(c.thumbnail);
   return out;
 };

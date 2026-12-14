@@ -52,7 +52,7 @@ class Controller {
   private clickWaiter: ((win: Window | null) => void) | null = null;
 
   constructor(
-    readonly probe: AuthProbeRef,
+    public probe: AuthProbeRef,
     private locale: string,
   ) {}
 
@@ -62,6 +62,23 @@ class Controller {
   }
   setLocale(locale: string) {
     this.locale = locale;
+  }
+  /** Updates the probe metadata and locale (e.g. when the reader switches content language), refreshing active prompt/logout labels. */
+  update(probe: AuthProbeRef, locale: string) {
+    this.locale = locale;
+    this.probe = probe;
+    const matchAccess = (cur: AuthAccessRef | undefined) =>
+      cur && probe.access.find((a) => a.tokenId === cur.tokenId && a.id === cur.id && a.profile === cur.profile);
+    const nextAccess = matchAccess(this.state.access);
+    const nextLogout = matchAccess(this.state.logoutOf);
+    const accessChanged = nextAccess && !sameAccessText(this.state.access, nextAccess);
+    const logoutChanged = nextLogout && !sameAccessText(this.state.logoutOf, nextLogout);
+    if (accessChanged || logoutChanged) {
+      this.set({
+        ...(accessChanged ? { access: nextAccess } : {}),
+        ...(logoutChanged ? { logoutOf: nextLogout } : {}),
+      });
+    }
   }
 
   subscribe = (fn: () => void) => {
@@ -218,6 +235,7 @@ class Controller {
   }
 
   private fetchToken(a: AuthAccessRef): Promise<{ ok: true; token: string } | { ok: false; heading?: string; note?: string }> {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return Promise.resolve({ ok: false });
     return new Promise((resolve) => {
       const messageId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
       const iframe = document.createElement('iframe');
@@ -264,6 +282,17 @@ class Controller {
   }
 }
 
+const sameAccessText = (a: AuthAccessRef | undefined, b: AuthAccessRef | undefined): boolean =>
+  !!a &&
+  !!b &&
+  a.label === b.label &&
+  a.heading === b.heading &&
+  a.note === b.note &&
+  a.confirmLabel === b.confirmLabel &&
+  a.tokenErrorHeading === b.tokenErrorHeading &&
+  a.tokenErrorNote === b.tokenErrorNote &&
+  a.logout?.label === b.logout?.label;
+
 const accessUrl = (a: AuthAccessRef) => `${a.id}${a.id?.includes('?') ? '&' : '?'}origin=${encodeURIComponent(location.origin)}`;
 
 // poll until the window closes (capped)
@@ -294,8 +323,8 @@ function wakeWaiting(from: Controller, accessId: string) {
 export function useAuth(probe: AuthProbeRef | undefined, locale: string): { state: AuthState; controller: Controller } | undefined {
   const c = probe ? getController(probe, locale) : undefined;
   useEffect(() => {
-    c?.setLocale(locale);
-  }, [c, locale]);
+    if (c && probe) c.update(probe, locale);
+  }, [c, probe, locale]);
   useEffect(() => {
     if (!c) return;
     c.retain();
@@ -332,8 +361,11 @@ export function useAuthStates(probes: (AuthProbeRef | undefined)[], locale: stri
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the probe ids (key) decide which controllers are used
   const cs = useMemo(() => probes.map((p) => (p ? getController(p, locale) : undefined)), [key, locale]);
   useEffect(() => {
-    cs.forEach((c) => c?.setLocale(locale));
-  }, [cs, locale]);
+    cs.forEach((c, i) => {
+      const p = probes[i];
+      if (c && p) c.update(p, locale);
+    });
+  }, [cs, probes, locale]);
   useEffect(() => {
     const used = cs.filter((c): c is Controller => !!c);
     used.forEach((c) => c.retain());
