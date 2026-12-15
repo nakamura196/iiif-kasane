@@ -13,7 +13,13 @@
     "youTubeErrorGone": "The video has been removed or made private.",
     "youTubeErrorEmbed": "The owner does not allow this video to be played on other sites, or it has been removed or made private. Please check it on YouTube.",
     "youTubeErrorOther": "YouTube could not play the video. Try again in a moment, or watch it on YouTube.",
-    "youTubeOpen": "Watch on YouTube"
+    "youTubeOpen": "Watch on YouTube",
+    "vimeoError": "This video could not be played here",
+    "vimeoErrorBlocked": "The Vimeo player could not be loaded. Check that an ad blocker or other extension is not blocking it, and that you are online.",
+    "vimeoErrorGone": "The video has been removed or made private.",
+    "vimeoErrorEmbed": "The owner does not allow this video to be played on other sites, or it is private. Please check it on Vimeo.",
+    "vimeoErrorOther": "Vimeo could not play the video. Try again in a moment, or watch it on Vimeo.",
+    "vimeoOpen": "Watch on Vimeo"
   },
   "Transcript": {
     "language": "Language"

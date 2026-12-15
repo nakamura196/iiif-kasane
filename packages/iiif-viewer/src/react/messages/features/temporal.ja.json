@@ -13,7 +13,13 @@
     "youTubeErrorGone": "動画が削除されたか、非公開になっています。",
     "youTubeErrorEmbed": "この動画は、ほかのサイトでは再生できない設定か、削除・非公開になっています。YouTube で直接お確かめください。",
     "youTubeErrorOther": "YouTube 側で再生に失敗しました。少し待ってから開き直すか、YouTube で直接ご覧ください。",
-    "youTubeOpen": "YouTube で見る"
+    "youTubeOpen": "YouTube で見る",
+    "vimeoError": "この動画をここでは再生できませんでした",
+    "vimeoErrorBlocked": "Vimeo の再生部品を読み込めませんでした。広告ブロッカーなどの拡張機能が止めていないか、ネットワークにつながっているかを確かめてください。",
+    "vimeoErrorGone": "動画が削除されたか、非公開になっています。",
+    "vimeoErrorEmbed": "この動画は、ほかのサイトでは再生できない設定か、非公開になっています。Vimeo で直接お確かめください。",
+    "vimeoErrorOther": "Vimeo 側で再生に失敗しました。少し待ってから開き直すか、Vimeo で直接ご覧ください。",
+    "vimeoOpen": "Vimeo で見る"
   },
   "Transcript": {
     "language": "言語"
