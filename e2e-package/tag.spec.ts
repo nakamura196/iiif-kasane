@@ -61,8 +61,72 @@ const manifest = () => ({
   ],
 });
 
+const authManifest = () => ({
+  '@context': 'http://iiif.io/api/presentation/3/context.json',
+  id: `${origin}/auth-manifest.json`,
+  type: 'Manifest',
+  label: { en: ['Auth smoke manifest'], ja: ['認証テスト資料'] },
+  items: [
+    {
+      id: `${origin}/auth-canvas/1`,
+      type: 'Canvas',
+      width: 800,
+      height: 600,
+      items: [
+        {
+          id: `${origin}/auth-canvas/1/page`,
+          type: 'AnnotationPage',
+          items: [
+            {
+              id: `${origin}/auth-canvas/1/page/image`,
+              type: 'Annotation',
+              motivation: 'painting',
+              body: {
+                id: `${origin}/image.png`,
+                type: 'Image',
+                format: 'image/png',
+                width: 800,
+                height: 600,
+                service: [
+                  {
+                    id: `${origin}/auth-probe`,
+                    type: 'AuthProbeService2',
+                    service: [
+                      {
+                        id: `${origin}/auth-login`,
+                        type: 'AuthAccessService2',
+                        profile: 'active',
+                        label: { en: ['Log in'], ja: ['ログイン'] },
+                        heading: { en: ['Sign in required'], ja: ['ログインが必要です'] },
+                        note: { en: ['Please sign in to view.'], ja: ['閲覧にはサインインが必要です。'] },
+                        confirmLabel: { en: ['Proceed to login'], ja: ['ログインへ進む'] },
+                        service: [{ id: `${origin}/auth-token`, type: 'AuthAccessTokenService2' }],
+                      },
+                    ],
+                  },
+                ],
+              },
+              target: `${origin}/auth-canvas/1`,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+
 const pageHtml = () => `<!doctype html><html><head><meta charset="utf-8"><style>iiif-kasane{display:block;height:480px}</style></head><body>
 <iiif-kasane iiif-content="${origin}/manifest.json" locale="en" theme="light"></iiif-kasane>
+<script type="module" src="/dist/iiif-kasane.js"></script></body></html>`;
+
+const pageWithStyleHtml = () => `<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/dist/style.css" data-iiif-viewer-style>
+<style>iiif-kasane{display:block;height:480px}</style></head><body>
+<iiif-kasane iiif-content="${origin}/manifest.json" locale="en" theme="light"></iiif-kasane>
+<script type="module" src="/dist/iiif-kasane.js"></script></body></html>`;
+
+const authPageHtml = (locale: string) => `<!doctype html><html><head><meta charset="utf-8"><style>iiif-kasane{display:block;height:480px}</style></head><body>
+<iiif-kasane iiif-content="${origin}/auth-manifest.json" locale="${locale}" theme="light"></iiif-kasane>
 <script type="module" src="/dist/iiif-kasane.js"></script></body></html>`;
 
 
@@ -84,7 +148,18 @@ test.beforeAll(async () => {
       res.end(body);
     };
     if (url === '/') return send('text/html', pageHtml());
+    if (url === '/with-style') return send('text/html', pageWithStyleHtml());
+    if (url === '/auth-ja') return send('text/html', authPageHtml('ja'));
+    if (url === '/auth-en') return send('text/html', authPageHtml('en'));
     if (url === '/manifest.json') return send('application/json', JSON.stringify(manifest()));
+    if (url === '/auth-manifest.json') return send('application/json', JSON.stringify(authManifest()));
+    if (url === '/auth-probe') return send('application/json', JSON.stringify({ type: 'AuthProbeResult2', status: 401 }));
+    if (url === '/auth-token') {
+      return send(
+        'text/html',
+        '<!doctype html><script>const p=new URLSearchParams(location.search);parent.postMessage({type:"AuthAccessTokenError2",messageId:p.get("messageId"),profile:"missingCredentials"},"*");</script>',
+      );
+    }
     if (url === '/image.png') return send('image/png', image);
     const type = mimeTypes[extname(url)];
     if (url.startsWith('/dist/') && !url.includes('..') && type) {
@@ -136,4 +211,69 @@ test('the <iiif-kasane> tag from the packed package shows a manifest', async ({ 
   expect(missing).toEqual([]);
   expect(outside).toEqual([]);
   expect(failed).toEqual([]);
+});
+
+test('waits for style.css before rendering the viewer (no unstyled flash)', async ({ page }) => {
+  let releaseCss!: () => void;
+  const cssRequested = new Promise<void>((resolve) => {
+    void page.route('**/dist/style.css', async (route) => {
+      resolve();
+      await new Promise<void>((r) => {
+        releaseCss = r;
+      });
+      await route.continue();
+    });
+  });
+
+  await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
+  await cssRequested;
+
+  // Give the module script time to connect the custom element; it must not render before style.css loads.
+  await page.waitForTimeout(300);
+  const tag = page.locator('iiif-kasane');
+  await expect(tag.locator('[data-iiif-stage]')).toHaveCount(0);
+  await expect(tag.locator('button')).toHaveCount(0);
+
+  releaseCss();
+
+  const img = tag.locator('[data-iiif-stage] img');
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((e) => (e as HTMLImageElement).naturalWidth)).toBe(800);
+});
+
+test('still renders if style.css fails to load', async ({ page }) => {
+  await page.route('**/dist/style.css', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.goto(origin + '/');
+  const tag = page.locator('iiif-kasane');
+  await expect(tag.getByText('Smoke test manifest').first()).toBeAttached();
+  await expect(tag.locator('button').first()).toBeAttached();
+});
+
+test('reuses an existing data-iiif-viewer-style link from the host page', async ({ page }) => {
+  await page.goto(origin + '/with-style');
+  const img = page.locator('iiif-kasane [data-iiif-stage] img');
+  await expect(img).toBeVisible();
+  await expect(page.locator('link[data-iiif-viewer-style]')).toHaveCount(1);
+});
+
+test('shows the Auth 2.0 prompt in Japanese when locale="ja"', async ({ page }) => {
+  await page.goto(origin + '/auth-ja');
+  const prompt = page.locator('iiif-kasane [data-auth-panel="prompt"]');
+  await expect(prompt).toBeVisible();
+  await expect(prompt).toContainText('ログインが必要です');
+  await expect(prompt).toContainText('閲覧にはサインインが必要です。');
+  await expect(prompt.getByRole('button', { name: 'ログインへ進む' })).toBeVisible();
+});
+
+test('shows the Auth 2.0 prompt in English when locale="en" and updates when locale changes to "ja"', async ({ page }) => {
+  await page.goto(origin + '/auth-en');
+  const tag = page.locator('iiif-kasane');
+  const prompt = tag.locator('[data-auth-panel="prompt"]');
+  await expect(prompt).toBeVisible();
+  await expect(prompt).toContainText('Sign in required');
+  await expect(prompt.getByRole('button', { name: 'Proceed to login' })).toBeVisible();
+
+  await tag.evaluate((el) => el.setAttribute('locale', 'ja'));
+  await expect(prompt).toContainText('ログインが必要です');
+  await expect(prompt.getByRole('button', { name: 'ログインへ進む' })).toBeVisible();
 });

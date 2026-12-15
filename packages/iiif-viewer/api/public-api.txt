@@ -1833,7 +1833,7 @@ export [value] candidatesOfManifest: (raw: unknown, locale: string, fallbackLabe
 export [value] canvasAnnotationTags: (a: Pick<CanvasAnnotation, "bodies">, locale: string) => string[]
 export [value] canvasBehaviorsOf: (manifest: unknown) => Map<string, string[]>
 export [value] canvasIdsOf: (manifest: unknown) => Set<string>
-export [value] canvasImagesOf: (canvas: unknown) => CanvasImages
+export [value] canvasImagesOf: (canvas: unknown, locale?: string) => CanvasImages
 export [value] canvasParamTarget: (value: null | string | undefined, containers: ContainerInfo[]) => (CanvasTarget & { index: number; }) | null
 export [value] canvasRectToLayer: (p: Placement, rect: ImageRegion) => ImageRegion
 export [value] canvasTagFacets: (groups: { annotations: Pick<CanvasAnnotation, "bodies">[]; }[], locale: string) => Facet[]

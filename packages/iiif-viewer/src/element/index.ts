@@ -8,6 +8,14 @@ import { Viewer, type ViewerProps } from '../react/Viewer';
 // The tag shows every kind of item, 3D Scenes included.
 import '../react/scene';
 import type { InfoTab } from '../react/layout/panels/Info';
+import { ensureStyle } from './styleReady';
+
+// Load style.css from the same directory as this module, once per page.
+// (If the page already links it by hand, add data-iiif-viewer-style to that <link> to skip adding another.)
+const styleState = ensureStyle(
+  typeof document === 'undefined' ? undefined : document,
+  new URL('style.css', import.meta.url).href,
+);
 
 const TABS: readonly InfoTab[] = ['metadata', 'annotations'];
 
@@ -79,7 +87,14 @@ export class IiifViewerElement extends HTMLElement {
     if (!this.contentLanguageByReader) this.contentLanguage = this.getAttribute('content-language')?.trim() ?? '';
     // After a reconnect the old root is gone; create a new one.
     this.root ??= createRoot(this.container);
-    this.render();
+    if (styleState.ready) {
+      this.render();
+    } else {
+      // Wait for style.css before the first render so controls do not flash unstyled.
+      void styleState.promise.then(() => {
+        if (this.isConnected && this.root) this.render();
+      });
+    }
   }
 
   disconnectedCallback() {
@@ -94,7 +109,7 @@ export class IiifViewerElement extends HTMLElement {
       this.contentLanguage = this.getAttribute('content-language')?.trim() ?? ''; // absent or empty: automatic
     }
     if (name === 'options') this.tab = parseOptions(this.getAttribute('options')).tab;
-    if (this.root) this.render();
+    if (this.root && styleState.ready) this.render();
   }
 
   private render() {
@@ -150,21 +165,6 @@ export class IiifViewerElement extends HTMLElement {
     );
   }
 }
-
-// Load style.css from the same directory as this module, once per page.
-// (If the page already links it by hand, add data-iiif-viewer-style to that <link> to skip this.)
-function ensureStyle() {
-  if (typeof document === 'undefined') return;
-  if (document.querySelector('link[data-iiif-viewer-style]')) return;
-  const href = new URL('style.css', import.meta.url).href;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = href;
-  link.setAttribute('data-iiif-viewer-style', '');
-  document.head.appendChild(link);
-}
-
-ensureStyle();
 
 // The tag is <iiif-kasane>. <iiif-viewer> is the name before 0.3.0; it stays so that pages that already
 // embed it keep working. A tag name can be defined only once per page, and the same class cannot be

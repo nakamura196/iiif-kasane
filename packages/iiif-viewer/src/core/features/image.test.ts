@@ -27,7 +27,7 @@ import {
 // Cookbook recipes (Presentation 3), saved from iiif.io on 2026-10-12.
 const manifest = (n: string): { items: unknown[]; thumbnail?: unknown } =>
   JSON.parse(readFileSync(fileURLToPath(new URL(`./__fixtures__/${n}.json`, import.meta.url)), 'utf8'));
-const canvases = (n: string): CanvasImages[] => manifest(n).items.map(canvasImagesOf);
+const canvases = (n: string): CanvasImages[] => manifest(n).items.map((c: unknown) => canvasImagesOf(c));
 const first = (n: string): CanvasImages => canvases(n)[0];
 const layerOf = (c: CanvasImages, p = 0, o = 0) => c.paintings[p].options[o].layer!;
 
@@ -365,5 +365,94 @@ describe('smallerBaseWidths', () => {
 
   it('has nothing to offer on a level 0 service', () => {
     expect(smallerBaseWidths(info({ level: 0, tiles: [] }), 2000, 1024)).toEqual([]);
+  });
+});
+
+describe('canvasImagesOf: Auth 2.0 locale', () => {
+  const bilingualCanvas = {
+    id: 'https://example.org/canvas/1',
+    type: 'Canvas',
+    width: 1000,
+    height: 800,
+    items: [
+      {
+        id: 'https://example.org/canvas/1/page',
+        type: 'AnnotationPage',
+        items: [
+          {
+            id: 'https://example.org/canvas/1/page/1',
+            type: 'Annotation',
+            motivation: 'painting',
+            body: {
+              id: 'https://example.org/img/full/max/0/default.jpg',
+              type: 'Image',
+              width: 1000,
+              height: 800,
+              service: [
+                {
+                  id: 'https://example.org/img',
+                  type: 'ImageService3',
+                  profile: 'level2',
+                  service: [
+                    {
+                      id: 'https://example.org/probe',
+                      type: 'AuthProbeService2',
+                      errorHeading: { en: ['Unavailable'], ja: ['表示できません'] },
+                      errorNote: { en: ['Access denied.'], ja: ['閲覧権限がありません。'] },
+                      service: [
+                        {
+                          id: 'https://example.org/login',
+                          type: 'AuthAccessService2',
+                          profile: 'active',
+                          label: { en: ['Log in'], ja: ['ログイン'] },
+                          heading: { en: ['Sign in required'], ja: ['ログインが必要です'] },
+                          note: { en: ['Please sign in.'], ja: ['サインインしてください。'] },
+                          confirmLabel: { en: ['Proceed to login'], ja: ['ログインへ進む'] },
+                          service: [
+                            { id: 'https://example.org/token', type: 'AuthAccessTokenService2' },
+                            {
+                              id: 'https://example.org/logout',
+                              type: 'AuthLogoutService2',
+                              label: { en: ['Log out'], ja: ['ログアウト'] },
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            target: 'https://example.org/canvas/1',
+          },
+        ],
+      },
+    ],
+  };
+
+  it('reads Auth 2.0 labels in the requested locale (and defaults to en)', () => {
+    const en = canvasImagesOf(bilingualCanvas);
+    expect(en.paintings[0].options[0].layer?.auth?.access[0]).toMatchObject({
+      heading: 'Sign in required',
+      note: 'Please sign in.',
+      confirmLabel: 'Proceed to login',
+      logout: { label: 'Log out' },
+    });
+    expect(en.paintings[0].options[0].layer?.auth).toMatchObject({
+      errorHeading: 'Unavailable',
+      errorNote: 'Access denied.',
+    });
+
+    const ja = canvasImagesOf(bilingualCanvas, 'ja');
+    expect(ja.paintings[0].options[0].layer?.auth?.access[0]).toMatchObject({
+      heading: 'ログインが必要です',
+      note: 'サインインしてください。',
+      confirmLabel: 'ログインへ進む',
+      logout: { label: 'ログアウト' },
+    });
+    expect(ja.paintings[0].options[0].layer?.auth).toMatchObject({
+      errorHeading: '表示できません',
+      errorNote: '閲覧権限がありません。',
+    });
   });
 });

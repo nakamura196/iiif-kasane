@@ -386,13 +386,14 @@ function MediaBody({ props, images, kind }: { props: DisplayProps; images: Canva
 
 function ImageCanvasDisplay(props: DisplayProps) {
   const t = useTranslations('Viewer');
+  const locale = useContentLocale();
   const raw = useRawManifest(props.shownUrl ?? props.iiifContent);
   const { container } = props;
 
   // before the source manifest arrives, a converted Canvas (a Scene) is not yet known to be flat
   const waiting = raw === undefined && container.kind === 'Scene';
   const source = useMemo(() => rawCanvasOf(raw ?? props.manifest, container.id), [raw, props.manifest, container.id]);
-  const images = useMemo(() => canvasImagesOf(source), [source]);
+  const images = useMemo(() => canvasImagesOf(source, locale), [source, locale]);
   const physdim = useMemo(() => physdimOf(source), [source]);
   // the images, and the videos placed with them (recipe 0036 with a clip): all drawn as layers
   const imagePaintings = useMemo(() => layerPaintingsOf(images.paintings), [images]);

@@ -64,11 +64,12 @@ export function pagePaintOf(
   container: ContainerInfo | undefined,
   settings: Record<string, LayerSetting> = {},
   order?: string[],
+  locale = 'en',
 ): PagePaint | null {
   if (!container) return null;
   const source = rawSource ? rawCanvasOf(rawSource, container.id) : undefined;
   if (source && source.type !== 'Scene') {
-    const images = canvasImagesOf(source);
+    const images = canvasImagesOf(source, locale);
     const paintings = images.paintings.filter(paintsImage);
     const items = layerItemsOf(paintings);
     if (items.length > 0) {
@@ -553,6 +554,7 @@ function RegionHighlight({
 function PagedDisplay(props: DisplayProps) {
   const { container, manifest, containers, selectedIndex, select } = props;
   const t = useTranslations('Structure');
+  const locale = useContentLocale();
   const { viewing, order, groups } = usePageOrder(manifest, containers);
   const host = useRef<HTMLDivElement>(null);
   useSeekOnFocus(container);
@@ -598,17 +600,17 @@ function PagedDisplay(props: DisplayProps) {
       multiItems
         ? multiItems.map((m) => {
             const mRaw = multi?.raws?.[m.sourceIndex] ?? (m.sourceIndex === 0 ? rawSource : undefined);
-            return pagePaintOf(mRaw, m.container, settings, orderMap[m.container.id]);
+            return pagePaintOf(mRaw, m.container, settings, orderMap[m.container.id], locale);
           })
-        : pages.map((c) => pagePaintOf(rawSource, c, settings, orderMap[c.id])),
-    [multiItems, multi?.raws, pages, rawSource, settings, orderMap],
+        : pages.map((c) => pagePaintOf(rawSource, c, settings, orderMap[c.id], locale)),
+    [multiItems, multi?.raws, pages, rawSource, settings, orderMap, locale],
   );
   const stripPaints = useMemo(
     () =>
       viewing.mode === 'continuous'
-        ? containers.map((c) => pagePaintOf(rawSource, c, settings, orderMap[c.id]))
+        ? containers.map((c) => pagePaintOf(rawSource, c, settings, orderMap[c.id], locale))
         : [],
-    [viewing.mode, containers, rawSource, settings, orderMap],
+    [viewing.mode, containers, rawSource, settings, orderMap, locale],
   );
 
   const hasImage = (c: ContainerInfo, p: PagePaint | null) =>

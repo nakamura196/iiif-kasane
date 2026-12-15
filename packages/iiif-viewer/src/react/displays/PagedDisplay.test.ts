@@ -395,6 +395,72 @@ describe('pagePaintOf', () => {
     expect(paint?.layers[0].layer.rotation).toBe(90);
     expect(paint?.layers[0].layer.regionSpec).toBe('0,0,800,1200');
   });
+
+  it('passes locale through to Auth 2.0 probe labels', () => {
+    const raw = {
+      '@context': 'http://iiif.io/api/presentation/3/context.json',
+      id: ID,
+      type: 'Manifest',
+      items: [
+        {
+          id: 'https://example.org/auth/canvas',
+          type: 'Canvas',
+          width: 800,
+          height: 600,
+          items: [
+            {
+              id: 'https://example.org/auth/canvas/page',
+              type: 'AnnotationPage',
+              items: [
+                {
+                  id: 'https://example.org/auth/canvas/page/1',
+                  type: 'Annotation',
+                  motivation: 'painting',
+                  body: {
+                    id: 'https://example.org/auth/img.jpg',
+                    type: 'Image',
+                    width: 800,
+                    height: 600,
+                    service: [
+                      {
+                        id: 'https://example.org/auth/probe',
+                        type: 'AuthProbeService2',
+                        service: [
+                          {
+                            id: 'https://example.org/auth/login',
+                            type: 'AuthAccessService2',
+                            profile: 'active',
+                            heading: { en: ['Sign in'], ja: ['ログイン'] },
+                            confirmLabel: { en: ['Continue'], ja: ['進む'] },
+                            service: [{ id: 'https://example.org/auth/token', type: 'AuthAccessTokenService2' }],
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                  target: 'https://example.org/auth/canvas',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const container = {
+      id: 'https://example.org/auth/canvas',
+      kind: 'Canvas' as const,
+      label: {},
+      width: 800,
+      height: 600,
+      painting: [],
+      supplementing: [],
+    };
+    const ja = pagePaintOf(raw, container, {}, undefined, 'ja');
+    expect(ja?.staged).toBe(true);
+    expect(ja?.layers[0].layer.auth?.access[0]).toMatchObject({ heading: 'ログイン', confirmLabel: '進む' });
+    const en = pagePaintOf(raw, container, {}, undefined, 'en');
+    expect(en?.layers[0].layer.auth?.access[0]).toMatchObject({ heading: 'Sign in', confirmLabel: 'Continue' });
+  });
 });
 
 describe('level 0 thumbnails without sizes', () => {

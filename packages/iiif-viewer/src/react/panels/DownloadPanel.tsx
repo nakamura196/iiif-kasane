@@ -310,7 +310,10 @@ function DownloadTab({ container, manifest, shown }: PanelContext) {
   // converted one and not from what the display last wrote, which may be another Canvas. Which of them are on screen
   // comes from the Layers settings.
   const raw = shown?.raw ?? m;
-  const images = useMemo(() => (container?.kind === 'Canvas' ? canvasImagesOf(rawCanvasOf(raw, container.id)) : null), [raw, container]);
+  const images = useMemo(
+    () => (container?.kind === 'Canvas' ? canvasImagesOf(rawCanvasOf(raw, container.id), locale) : null),
+    [raw, container, locale],
+  );
   const items = useMemo(() => layerItemsOf(images?.paintings ?? []), [images]);
   // The layers on screen now, the one in front first (all of them when none is shown)
   const candidates: LayerItem[] = useMemo(() => {
