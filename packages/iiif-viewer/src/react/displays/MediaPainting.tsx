@@ -10,6 +10,8 @@ import {
   rawContainerOf,
   timedCaptionsOf,
   toWebVtt,
+  vimeoRefOf,
+  vimeoStartOf,
   youTubeIdOf,
   youTubeStartOf,
   type ContainerInfo,
@@ -22,6 +24,7 @@ import { usePlayback } from '../playback';
 import MediaView, { type CaptionTrack } from './MediaView';
 import { useReferencedPages } from './useReferencedPages';
 import VideoAnnotations from './VideoAnnotations';
+import VimeoView from './VimeoView';
 import YouTubeView from './YouTubeView';
 
 // Shows video and audio (the chosen content). Captions go to <track>.
@@ -83,6 +86,23 @@ export default function MediaPainting({
         tracks={tracks}
         mediaRef={mediaRef}
         onTimeUpdate={setCurrentTime}
+      />
+    );
+  }
+
+  const vimeo = option.kind === 'Video' ? vimeoRefOf(option.url) : null;
+  if (vimeo) {
+    return (
+      <VimeoView
+        videoId={vimeo.id}
+        hash={vimeo.hash}
+        start={vimeoStartOf(option.url)}
+        width={container.width}
+        height={container.height}
+        tracks={tracks}
+        mediaRef={mediaRef}
+        onTimeUpdate={setCurrentTime}
+        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : undefined}
       />
     );
   }

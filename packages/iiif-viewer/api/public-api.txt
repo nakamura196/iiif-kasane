@@ -1762,6 +1762,10 @@ export [type] interface ViewingInfo {
     behavior: string[];
 }
 export [type] type ViewingMode = 'individuals' | 'paged' | 'continuous' | 'unordered';
+export [type] interface VimeoRef {
+    id: string;
+    hash?: string;
+}
 export [type] interface VisibleGraph {
     nodes: GraphNode[];
     edges: GraphEdge[];
@@ -2213,6 +2217,10 @@ export [value] upgradeToV3: (json: unknown) => unknown
 export [value] upgradeUrl: (model: PaintedModel, choices: Record<string, number>) => null | string
 export [value] valuesIn: (map: unknown, locale: string) => string[]
 export [value] viewingOf: (manifest: unknown) => ViewingInfo
+export [value] vimeoEmbedUrl: (id: string, hash?: string | undefined) => string
+export [value] vimeoPageUrl: (id: string, hash?: string | undefined, start?: number) => string
+export [value] vimeoRefOf: (url: string) => VimeoRef | null
+export [value] vimeoStartOf: (url: string) => number
 export [value] visibleSubgraph: (graph: AnnotationGraph, rootId: string, expanded: ReadonlySet<string>, limit?: number) => VisibleGraph
 export [value] warpAt: (w: AlignWarp, x: number, y: number) => [number, number]
 export [value] wikidataIdOf: (url: string | undefined) => string | undefined

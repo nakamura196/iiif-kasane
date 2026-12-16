@@ -17,6 +17,7 @@ export * from './thumbnail';
 export * from './georefOverlay';
 export * from './vtt';
 export * from './youtube';
+export * from './vimeo';
 export * from './types/iiif';
 export * from './types/main';
 export * from './contentState';
