@@ -71,6 +71,15 @@ export const SAMPLES: Sample[] = [
     manifest: withBasePath('/manifests/sample-manifest-video-objects.json'), tab: 'canvasAnnotations',
   },
   {
+    id: 'vimeo-video', media: 'video',
+    title: { ja: 'Vimeo の動画をマニフェストから再生', en: 'Play a Vimeo video from a manifest' },
+    note: {
+      ja: 'Vimeo に置いた動画（沖縄アーカイブ研究所、CC BY 4.0）の URL を body に書くだけで、映像ファイルを複製せずに Vimeo の埋め込みプレーヤーで再生できます。時刻つき注釈や動画上の枠の重ね描きにも対応しています',
+      en: 'Put a Vimeo URL as the painting body to play the video in Vimeo\'s embedded player without copying the file (Okinawa Archives Laboratory, CC BY 4.0). Timed annotations and spatial boxes over the video stay synchronized',
+    },
+    manifest: withBasePath('/manifests/sample-manifest-vimeo.json'),
+  },
+  {
     id: 'physdim-hyakki', media: 'image',
     title: { ja: '実寸の物差し: 百鬼夜行図', en: 'Physical ruler: Hyakki Yagyo scroll' },
     note: {

@@ -1,0 +1,86 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/sample-manifest-vimeo.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "1846-00 久茂地小学校 運動会（Vimeo の動画）"
+    ],
+    "en": [
+      "1846-00 Kumoji Elementary School Sports Day (Vimeo video)"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "Vimeo に公開された動画を、映像ファイルを複製せずに IIIF Manifest から埋め込み再生する見本です。painting アノテーションの body.id に Vimeo の URL（format: text/html）を書いています。"
+    ],
+    "en": [
+      "A sample manifest that plays a video hosted on Vimeo in Vimeo's embedded player without copying the video file. The painting annotation body points to the Vimeo page URL with format text/html."
+    ]
+  },
+  "rights": "http://creativecommons.org/licenses/by/4.0/",
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "沖縄アーカイブ研究所（CC BY 4.0）"
+      ],
+      "en": [
+        "Okinawa Archives Laboratory (CC BY 4.0)"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://vimeo.com/1217635997",
+      "type": "Text",
+      "format": "text/html",
+      "label": {
+        "ja": [
+          "Vimeo の元ページ"
+        ],
+        "en": [
+          "Original Vimeo page"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/sample-manifest-vimeo.json/canvas",
+      "type": "Canvas",
+      "width": 854,
+      "height": 480,
+      "duration": 206,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-vimeo.json/canvas/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-vimeo.json/canvas/page/painting",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://vimeo.com/1217635997",
+                "type": "Video",
+                "format": "text/html",
+                "width": 854,
+                "height": 480,
+                "duration": 206
+              },
+              "target": "https://kasane.ldas.jp/manifests/sample-manifest-vimeo.json/canvas"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
