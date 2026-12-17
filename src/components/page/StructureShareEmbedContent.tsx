@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { contentParam } from '@nakamura196/iiif-viewer/core';
+import { contentParam } from 'iiif-kasane/core';
 import CommonLayout from '@/components/layout/Common';
 import PageContainer from '@/components/layout/PageContainer';
 import { SITE_URL } from '@/lib/site';
@@ -14,8 +14,8 @@ import viewerPkg from '../../../packages/iiif-viewer/package.json';
 
 type L = { ja: string; en: string };
 
-/** <iiif-viewer> の配布先。npm run build の copy-element.mjs が out/element/v<版>/ に置く */
-const ELEMENT_URL = `${SITE_URL}/element/v${viewerPkg.version}/iiif-viewer.js`;
+/** <iiif-kasane> の配布先。npm run build の copy-element.mjs が out/element/v<版>/ に置く */
+const ELEMENT_URL = `${SITE_URL}/element/v${viewerPkg.version}/iiif-kasane.js`;
 
 const WELLCOME_BOOK = 'https://iiif.wellcomecollection.org/presentation/v3/b18035723';
 const WELLCOME_MULTIPART = 'https://iiif.wellcomecollection.org/presentation/v3/b2178081x';
@@ -151,12 +151,12 @@ export default function StructureShareEmbedContent() {
 
   const embedCode = `<script type="module" src="${ELEMENT_URL}"></script>
 
-<iiif-viewer
+<iiif-kasane
   iiif-content="${SAMPLE_3D}"
   locale="${locale}"
   theme="auto"
   style="display: block; height: 32rem"
-></iiif-viewer>`;
+></iiif-kasane>`;
   const srcDoc = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>${embedCode}</body></html>`;
 
   const attrs: { name: string; body: L }[] = [
@@ -186,7 +186,7 @@ export default function StructureShareEmbedContent() {
     <CommonLayout>
       <PageContainer className="space-y-12">
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('title')}</h1>
           <p className={muted}>{t('lead')}</p>
           <ul className="flex flex-wrap gap-4 text-sm">
             <li><a href="#structure" className={link}>{t('structureHeading')}</a></li>

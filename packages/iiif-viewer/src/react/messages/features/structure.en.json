@@ -11,7 +11,14 @@
     "spread": "{from}, {to} / {total}",
     "pages": "Pages",
     "pageLabel": "Page {index}",
+    "pagesLayout": "Layout",
+    "pagesList": "List",
+    "pagesGrid": "Grid",
     "noImage": "No image",
+    "mediaModel": "3D model",
+    "mediaImage": "Image",
+    "mediaVideo": "Video",
+    "mediaAudio": "Audio",
     "toc": "Table of contents",
     "order": "Page order",
     "orderDefault": "Manifest order",
@@ -24,14 +31,17 @@
     "back": "Back to the previous collection",
     "opening": "Opening...",
     "openError": "Could not open it",
+    "backError": "Could not go back: the earlier pages could not be read",
     "dropHint": "Drop an iiif-content link here to open it",
     "region": "Target region",
+    "clearRegion": "Hide the box (Esc)",
     "continuous": "Continuous pages",
     "collectionOrder": "Order",
     "orderCollection": "As listed",
     "orderDate": "By date",
     "undated": "No date",
     "itemCount": "{count} items",
-    "timeline": "Timeline"
+    "timeline": "Timeline",
+    "compareFailed": "Some manifests could not be loaded (showing the rest): {urls}"
   }
 }

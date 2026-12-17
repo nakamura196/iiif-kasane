@@ -43,7 +43,7 @@ export default function RecipeDetailContent({ id }: { id: string }) {
         </p>
         <header className="space-y-2">
           <p className="font-mono text-sm text-[var(--ds-fg-muted)]">{r.id}</p>
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{r.title[locale]}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{r.title[locale]}</h1>
           {locale === 'ja' && <p className="text-sm text-[var(--ds-fg-muted)]">{r.title.en}</p>}
           <p className="flex flex-wrap items-center gap-2 text-xs text-[var(--ds-fg-muted)]">
             <span>{t(`category.${r.category}`)}</span>

@@ -16,6 +16,19 @@ import type {
 } from '../types/iiif';
 import type { Annotation, AnnotationImage, AnnotationTag } from '../types/main';
 import { sceneOf } from './containers';
+import {
+  annotationTitleOf,
+  imageOfBody,
+  isImageBody,
+  isTagBody,
+  localizedString,
+  mainTextBody,
+  pickBodies,
+  readAnnotationBodies,
+  tagOfBody,
+  type AnnotationBodyItem,
+} from '../features/annotationBody';
+import { readAnnotationResources } from '../features/annotationResources';
 import { labelIn, paintedModelsOf } from './paintedModels';
 
 export interface GeoFeatureName {
@@ -35,23 +48,23 @@ export interface GeoFeatureDepiction {
 
 export interface GeoFeature {
   '@id': string;
-  /** GeoJSON の id（`@id` が無い地物で使う）。 */
+  /** The GeoJSON id (used when the feature has no `@id`). */
   id?: string;
   type: 'Feature';
   geometry: { coordinates: [number, number]; type: 'Point' };
-  /** resourceCoords: 3D の模型なら [x, y, z]、画像なら Canvas 座標の [x, y]。 */
+  /** resourceCoords: [x, y, z] on a 3D model, or [x, y] in Canvas coordinates on a picture. */
   properties: {
     title: string;
     resourceCoords: [number, number] | [number, number, number];
     tags?: string[];
-    /** geo.ldas.jp の古い形式。links が無いときの「詳細」のリンク。 */
+    /** geo.ldas.jp's older form: the 'detail' link used when there are no links. */
     url?: string;
-    /** 画像上の範囲（Canvas 座標の "x,y,w,h"）。geo.ldas.jp は四角で描く。 */
+    /** The area on the picture ("x,y,w,h" in Canvas coordinates). geo.ldas.jp draws it as a box. */
     xywh?: string;
   };
-  /** geo.ldas.jp の古い形式。タグや範囲を properties ではなくここに書いていた。 */
-  metadata?: { tags?: string[]; xywh?: string };
-  /** geo.ldas.jp のさらに古い形式（範囲を地物の直下に書く）。 */
+  /** geo.ldas.jp's older form: the name, tags and box were written here instead of in properties. */
+  metadata?: { label?: string | Record<string, string[]>; tags?: string[]; url?: string; xywh?: string };
+  /** geo.ldas.jp's even older form (the area written directly on the feature). */
   xywh?: string;
   names?: GeoFeatureName[];
   links?: GeoFeatureLink[];
@@ -64,7 +77,7 @@ export interface ParsedManifest {
   modelBody?: unknown;
   annotations: Annotation[];
   geoFeatures: GeoFeature[];
-  /** 地点が画像（Canvas）に付いているとき、その Canvas の id。3D の Scene に付いているときは無い。 */
+  /** The id of the Canvas when the places are on a picture (Canvas); absent when they are on a 3D Scene. */
   geoCanvasId?: string;
 }
 
@@ -130,6 +143,7 @@ const flattenAllPages = (pages: AnnotationPageV4[] | undefined): AnnotationV4[] 
 interface CameraView {
   position: [number, number, number];
   lookAt: [number, number, number] | null;
+  fieldOfView?: number;
 }
 
 const pointOf = (sel: unknown): [number, number, number] | null => {
@@ -171,7 +185,8 @@ const cameraIndex = (annos: AnnotationV4[]): Map<string, CameraView> => {
     if (!body) continue;
     const position = targetSelectors(anno).map(pointOf).find(Boolean);
     if (!position) continue;
-    map.set(anno.id, { position, lookAt: lookAtOf(body, annos) });
+    const fov = Number(body.fieldOfView);
+    map.set(anno.id, { position, lookAt: lookAtOf(body, annos), ...(Number.isFinite(fov) && fov > 0 ? { fieldOfView: fov } : {}) });
   }
   return map;
 };
@@ -195,11 +210,15 @@ const extractModel = (scene: SceneV4 | undefined): { url: string | null; body?: 
 };
 
 // A place name may be a IIIF language map instead of a string: pick the reader's language.
+// When properties.title gives no name (missing, null, '' or an empty map), the name comes from
+// metadata.label (geo.ldas.jp's older form, which its README still supports).
 const withTitleIn = (feature: GeoFeature, locale: string): GeoFeature => {
-  const title: unknown = feature.properties?.title;
-  return title === undefined || typeof title === 'string'
-    ? feature
-    : { ...feature, properties: { ...feature.properties, title: labelIn(title, locale) } };
+  const nameOf = (v: unknown): string => (typeof v === 'number' ? String(v) : labelIn(v, locale));
+  const own: unknown = feature.properties?.title;
+  const name = nameOf(own) || nameOf(feature.metadata?.label);
+  // Unchanged when the title is already the name, or when there is no name anywhere.
+  if (name === own || (name === '' && own === undefined)) return feature;
+  return { ...feature, properties: { ...feature.properties, title: name } };
 };
 
 const extractGeoFeatures = (annos: AnnotationV4[], locale: string): GeoFeature[] => {
@@ -214,68 +233,21 @@ const extractGeoFeatures = (annos: AnnotationV4[], locale: string): GeoFeature[]
   return out;
 };
 
-// A label may be a plain string or a IIIF language map: the reader's locale first.
-const localizedString = (label: unknown, locale: string): string =>
-  Array.isArray(label) ? label.map(String).join(' ') : labelIn(label, locale);
-
-const hasPurpose = (body: Record<string, unknown>, purpose: string): boolean => {
-  const p = body.purpose;
-  return Array.isArray(p) ? p.includes(purpose) : p === purpose;
-};
-
-const firstOf = (v: unknown): Record<string, unknown> | undefined => {
-  const item = Array.isArray(v) ? v[0] : v;
-  return item && typeof item === 'object' ? (item as Record<string, unknown>) : undefined;
-};
-
-// An Image body (§5 Images in an annotation, Region & Tag extension draft).
-const parseImage = (body: Record<string, unknown>, locale: string): AnnotationImage | null => {
-  if (typeof body.id !== 'string') return null;
-  const service = firstOf(body.service);
-  const homepage = firstOf(body.homepage);
-  const serviceId = service?.id ?? service?.['@id'];
-  return {
-    id: body.id,
-    ...(body.label ? { label: localizedString(body.label, locale) } : {}),
-    ...(typeof body.format === 'string' ? { format: body.format } : {}),
-    ...(hasPurpose(body, 'linking') ? { purpose: 'linking' } : hasPurpose(body, 'describing') ? { purpose: 'describing' } : {}),
-    ...(typeof serviceId === 'string' ? { service: serviceId.replace(/\/info\.json$/, '') } : {}),
-    ...(typeof homepage?.id === 'string' ? { homepage: homepage.id } : {}),
-    ...(homepage?.label ? { homepageLabel: localizedString(homepage.label, locale) } : {}),
-  };
-};
-
-// The first non-tagging, non-Image body is the description. Tagging bodies become tags,
-// with the body's label as the tag's key (Keyed Tag extension). Image bodies are
-// pictures of the annotated place.
+// The description is the first text body that is not a tag, in the reader's language when a Choice offers
+// several. Tagging bodies become tags, with the body's label as the tag's key (Keyed Tag extension). Image
+// bodies are pictures of the annotated place. How a body is read is shared with the 2D annotation list.
 const parseBodies = (
   anno: AnnotationV4,
   locale: string,
-): { value: string; label: string; tags: AnnotationTag[]; images: AnnotationImage[] } => {
+): { value: string; label: string; tags: AnnotationTag[]; images: AnnotationImage[]; items: AnnotationBodyItem[] } => {
   if (typeof anno.bodyValue === 'string') {
-    return { value: anno.bodyValue, label: anno.bodyValue, tags: [], images: [] };
+    return { value: anno.bodyValue, label: anno.bodyValue, tags: [], images: [], items: [] };
   }
-  const raw = anno.body;
-  const bodies = (Array.isArray(raw) ? raw : raw ? [raw] : []) as Record<string, unknown>[];
-  const tags: AnnotationTag[] = [];
-  const images: AnnotationImage[] = [];
-  let main: Record<string, unknown> | undefined;
-  for (const body of bodies) {
-    if (!body || typeof body !== 'object') continue;
-    if (hasPurpose(body, 'tagging')) {
-      if (typeof body.value !== 'string' || body.value === '') continue;
-      const key = localizedString(body.label, locale);
-      tags.push(key ? { key, value: body.value } : { value: body.value });
-    } else if (body.type === 'Image') {
-      const image = parseImage(body, locale);
-      if (image) images.push(image);
-    } else if (!main) {
-      main = body;
-    }
-  }
-  const value = typeof main?.value === 'string' ? main.value : '';
-  const label = localizedString(main?.label, locale);
-  return { value, label, tags, images };
+  const items = pickBodies(readAnnotationBodies({ body: anno.body, motivation: anno.motivation }), locale);
+  const tags = items.filter(isTagBody).map((b) => tagOfBody(b, locale));
+  const images = items.filter((b) => isImageBody(b) && b.url).map((b) => imageOfBody(b, locale));
+  const main = mainTextBody(items);
+  return { value: main?.value ?? '', label: localizedString(main?.label, locale), tags, images, items };
 };
 
 const creatorName = (creator: AnnotationV4['creator']): string => {
@@ -325,10 +297,13 @@ const buildAnnotation = (
     : undefined;
 
   const bodies = parseBodies(anno, locale);
-  const { value, tags, images } = bodies;
+  const { value, tags, images, items } = bodies;
+  const resources = readAnnotationResources(items, anno.seeAlso);
   // The Annotation's own label is the heading; a body label is the older convention.
-  const label = localizedString(anno.label, locale) || bodies.label;
+  const label =
+    localizedString(anno.label, locale) || localizedString(annotationTitleOf({ body: anno.body, motivation: anno.motivation }), locale) || bodies.label;
   const regionId = typeof anno.target === 'object' ? anno.target.id : undefined;
+  const motivations = motivationsOf(anno).filter((m): m is string => typeof m === 'string' && m !== '');
 
   return {
     id: anno.id || `annotation-${fallbackIndex}`,
@@ -341,8 +316,11 @@ const buildAnnotation = (
     position: { x: position[0], y: position[1], z: position[2] },
     seeAlso: anno.seeAlso as AnnotationLinkV4[] | undefined,
     ...(regionId ? { regionId } : {}),
+    ...(motivations.length > 0 ? { motivations } : {}),
     ...(tags.length > 0 ? { tags } : {}),
     ...(images.length > 0 ? { images } : {}),
+    ...(items.length > 0 ? { bodies: items } : {}),
+    ...(resources.length > 0 ? { resources } : {}),
     ...(anno.created ? { created: anno.created } : {}),
     data: {
       body: { value, label },
@@ -418,13 +396,13 @@ export const geoFeatureIdOf = (feature: GeoFeature, idx: number): string =>
 export const geoFeatureTagsOf = (feature: GeoFeature): string[] =>
   (feature.properties.tags ?? feature.metadata?.tags ?? []).filter((t): t is string => typeof t === 'string' && t !== '');
 
-/** 地点のリンク。type は Linked Places の関係（primaryTopicOf など）。properties.url から作ったものは 'detail'。 */
+/** A link of a place. type is the Linked Places relation (primaryTopicOf etc.); 'detail' for one made from properties.url or metadata.url. */
 export interface GeoFeatureLinkView {
   type: string;
   href: string;
 }
 
-// http(s) のリンクだけ通す（javascript: などをポップアップの href に入れない）
+// Lets only http(s) links through (keeps javascript: and the like out of the popup's href).
 const httpUrl = (s: unknown): string | null => {
   if (typeof s !== 'string') return null;
   try {
@@ -435,14 +413,15 @@ const httpUrl = (s: unknown): string | null => {
   }
 };
 
-// The links of a feature: links (Linked Places), or properties.url (geo.ldas.jp's older form) as 'detail'.
+// The links of a feature: links (Linked Places), or properties.url / metadata.url (geo.ldas.jp's
+// older forms) as 'detail'.
 export const geoFeatureLinksOf = (feature: GeoFeature): GeoFeatureLinkView[] => {
   const links = (Array.isArray(feature.links) ? feature.links : []).flatMap((link) => {
     const href = httpUrl(link?.identifier);
     return href ? [{ type: typeof link.type === 'string' && link.type ? link.type : 'detail', href }] : [];
   });
   if (links.length > 0) return links;
-  const url = httpUrl(feature.properties.url);
+  const url = httpUrl(feature.properties.url) ?? httpUrl(feature.metadata?.url);
   return url ? [{ type: 'detail', href: url }] : [];
 };
 
@@ -565,7 +544,7 @@ export const geoAnnotations = (features: GeoFeature[], annotations: Annotation[]
   return features.map((feature, idx) => {
     const id = plain[idx].id;
     const match = annotations.find((a) => describes(a, id));
-    // 説明の注釈にタグが無ければ、地物のタグを使う
+    // When the describing annotation has no tags, use the feature's tags.
     const base = match ? { ...match, id, tags: match.tags?.length ? match.tags : plain[idx].tags } : plain[idx];
     const depictions = (feature.depictions ?? []).filter((d) => typeof d['@id'] === 'string');
     return !base.images?.length && depictions.length > 0
@@ -584,3 +563,40 @@ export const geoFeaturesNamedBy = (features: GeoFeature[], annotations: Annotati
       ? { ...feature, properties: { ...feature.properties, title } }
       : feature;
   });
+
+/** A step of a story told in a Scene: a describing or commenting Annotation, and the Camera to see it from. */
+export interface SceneStoryAnnotation {
+  anno: AnnotationV4;
+  camera: DefaultCamera | null;
+  /** The notes of the Scene that the step's `scope` also names: the step selects them (opens their label). */
+  notes: string[];
+}
+
+const STORY_MOTIVATIONS = ['describing', 'commenting'];
+const isSequencePage = (page: AnnotationPageV4): boolean =>
+  [(page as { behavior?: unknown }).behavior].flat().includes('sequence');
+
+// Presentation 4.0 (Interactivity, Guided Viewing and Storytelling): the steps of a story in a Scene
+// are its non-painting Annotations, and `scope` names the Camera of a step (a short-hand for an
+// activating Annotation that shows, enables and selects that Camera). An Annotation Page with the
+// behavior `sequence` is explicitly a narrative: when the Scene has one, its Annotations are the
+// steps, with or without a Camera. Without one, only the Annotations that name a Camera are steps,
+// so that notes on a model do not become a tour unless they were given viewpoints.
+// A `scope` may also name notes of the Scene (non-painting Annotations that are not steps): the step
+// selects them, as a Voyager tour step opens its active annotation (svx `viewer/activeAnnotation`).
+export const sceneStoryAnnotationsOf = (scene: SceneV4 | undefined): SceneStoryAnnotation[] => {
+  if (!scene) return [];
+  const pages = scene.annotations ?? [];
+  const sequence = pages.filter(isSequencePage);
+  const all = [...flattenAllPages(scene.items), ...flattenAllPages(pages)];
+  const cameras = cameraIndex(all);
+  const ids = new Set(all.map((a) => a.id));
+  const steps = flattenAllPages(sequence.length > 0 ? sequence : pages)
+    .filter((a) => !cameras.has(a.id) && motivationsOf(a).some((m) => STORY_MOTIVATIONS.includes(m)))
+    .map((anno) => {
+      const scope = [anno.scope ?? []].flat().map((s) => (typeof s === 'string' ? s : s?.id));
+      const notes = scope.filter((id): id is string => !!id && id !== anno.id && ids.has(id) && !cameras.has(id));
+      return { anno, camera: cameraFor(anno, cameras) ?? null, notes };
+    });
+  return sequence.length > 0 ? steps : steps.filter((s) => s.camera);
+};

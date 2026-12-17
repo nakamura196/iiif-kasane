@@ -1,7 +1,7 @@
 'use client';
 
 import type { NextPage } from 'next';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -19,10 +19,11 @@ import {
   type CompareBlend,
   type CompareMode,
   type SwipeDirection,
-} from '@nakamura196/iiif-viewer';
+} from 'iiif-kasane';
 import Header from '@/components/Header';
 import { Link } from '@/i18n/routing';
 import ManifestInput from '@/components/Input';
+import ManifestParamWatcher from '@/components/ManifestParamWatcher';
 import CompareView, { type CompareMode3D } from '@/components/three/CompareView';
 import {
   alignmentOf,
@@ -35,8 +36,8 @@ import {
   parseAlignment,
   probeServiceOf,
   type Alignment,
-} from '@nakamura196/iiif-viewer/core';
-import { manifestFromParams } from '@nakamura196/iiif-viewer/core';
+} from 'iiif-kasane/core';
+import { manifestFromParams } from 'iiif-kasane/core';
 
 const MODES: CompareMode[] = ['side', 'swipe', 'spyglass', 'overlay'];
 // overlay fades one picture into the other: images only
@@ -186,7 +187,8 @@ const CompareContent: NextPage = () => {
   // b= was given: keep it (otherwise two sources of the same size open at their first pair)
   const pickGiven = useRef(false);
 
-  useEffect(() => {
+  // 開いたとき、また入口の事例のリンクで URL の資料が変わったときに読む
+  const readUrl = useCallback(() => {
     const params = new URLSearchParams(window.location.search);
     const m = manifestFromParams(params);
     if (m) setManifestUrl(m);
@@ -394,6 +396,9 @@ const CompareContent: NextPage = () => {
 
   return (
     <div className="flex flex-col h-dvh">
+      <Suspense fallback={null}>
+        <ManifestParamWatcher onChange={readUrl} />
+      </Suspense>
       <Header compact />
       <main className="flex-1 flex overflow-hidden">
         {manifestUrl || srcs.length > 0 ? (
@@ -557,10 +562,10 @@ const CompareContent: NextPage = () => {
             )}
           </div>
         ) : (
-          <div className="w-full h-full overflow-y-auto flex px-4 py-8">
-            {/* 入口の画面。中身が画面より高いときは上から並べてスクロールさせ（真ん中寄せだと上が切れる）、幅はトップに近い 768px まで */}
-            <div className="m-auto w-full max-w-3xl">
-              <ManifestInput onSubmit={(url: string) => setManifestUrl(url)} />
+          <div className="w-full h-full overflow-y-auto flex py-8">
+            {/* Entry screen. When the content is taller than the screen, lay it out from the top and scroll (centering would cut off the top). The frame matches the header and footer */}
+            <div className="m-auto container px-4">
+              <ManifestInput onSubmit={(url: string) => setManifestUrl(url)} history={false} />
             </div>
           </div>
         )}

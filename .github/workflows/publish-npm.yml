@@ -1,0 +1,126 @@
+# Publishes the viewer package (packages/iiif-viewer, npm name iiif-kasane) to npm
+# when a GitHub Release tagged iiif-kasane-v<version> is published.
+# Uses npm Trusted Publishing (OIDC): no npm token is stored in this repository,
+# and npm attaches a provenance statement linking the tarball to this workflow run.
+# The trusted publisher on npmjs.com must name this file: publish-npm.yml.
+#
+# Two jobs, so that the job that can publish runs no install of third-party code:
+#   smoke    (no id-token) installs, tests, packs the package, smoke-tests THAT tarball, uploads it.
+#   publish  (id-token)    downloads that exact tarball and publishes it. No checkout, no npm install.
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: startsWith(github.event.release.tag_name, 'iiif-kasane-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Check that the tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          v=$(node -p "require('./packages/iiif-viewer/package.json').version")
+          if [ "$TAG" != "iiif-kasane-v$v" ]; then echo "Tag $TAG does not match version $v"; exit 1; fi
+          npm -v
+
+      - name: Install
+        run: npm ci
+
+      - name: Test the package
+        run: npx vitest run packages/iiif-viewer
+
+      # The package alone (not the whole site): its own type check and the public API baseline.
+      - name: Check the public API
+        run: npm run typecheck:package
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Builds and packs the package, checks the tarball, and leaves the tested tarball in pack/.
+      - name: Smoke test the packed package
+        run: npm run test:package -- --pack-dir "$RUNNER_TEMP/pack"
+
+      # Hands the tested tarball to npm the way the publish job does, without publishing.
+      # Same version source (the release tag), same dist-tag rule, absolute path; --provenance is left out
+      # because it needs the id-token, which this job deliberately does not have.
+      # npm reads a relative "pack/x.tgz" as the GitHub repository pack/x.tgz (0.5.0 failed so).
+      - name: Dry-run the publish command
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          v="${TAG#iiif-kasane-v}"
+          if [[ "$v" == *-* ]]; then dist=(--tag next); else dist=(); fi
+          npm publish "$RUNNER_TEMP/pack/iiif-kasane-$v.tgz" --access public --dry-run "${dist[@]}"
+
+      - name: Upload the tested tarball
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: iiif-kasane-tarball
+          path: ${{ runner.temp }}/pack/*.tgz
+          retention-days: 30 # keep the exact published file for a month
+          overwrite: true # "Re-run all jobs" uploads under the same name again
+          if-no-files-found: error
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: package-smoke-traces
+          overwrite: true
+          path: test-results/
+          retention-days: 3
+
+  publish:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # npm Trusted Publishing
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Download the tested tarball
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          name: iiif-kasane-tarball
+          path: pack
+
+      # Provenance is made by npm from the OIDC token and the digest of the file it uploads,
+      # so publishing a tarball path keeps it. --provenance makes npm fail instead of skipping it.
+      - name: Publish
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          v="${TAG#iiif-kasane-v}"
+          # An absolute path: npm reads a relative "pack/x.tgz" as the GitHub repository pack/x.tgz (0.5.0 failed so).
+          tgz="$GITHUB_WORKSPACE/pack/iiif-kasane-$v.tgz"
+          ls "$GITHUB_WORKSPACE/pack"
+          [ "$(ls "$GITHUB_WORKSPACE/pack" | wc -l)" = 1 ] || { echo "expected exactly one tarball"; exit 1; }
+          [ -f "$tgz" ] || { echo "the tarball does not match tag $TAG"; exit 1; }
+          # A version with a prerelease part (0.6.0-rc.1) goes to the "next" dist-tag, so that it never becomes "latest".
+          # The smoke job dry-runs this same command; keep the two in step.
+          if [[ "$v" == *-* ]]; then dist=(--tag next); else dist=(); fi
+          npm publish "$tgz" --access public --provenance "${dist[@]}"

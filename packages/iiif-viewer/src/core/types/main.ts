@@ -1,4 +1,6 @@
 import type { Vector3 } from 'three';
+import type { AnnotationBodyItem } from '../features/annotationBody';
+import type { AnnotationResource } from '../features/annotationResources';
 
 export interface AnnotationLink {
   id: string;
@@ -46,10 +48,17 @@ export interface Annotation {
   // id of the target Specific Resource. Annotations with the same regionId
   // annotate the same region (Shared Region extension).
   regionId?: string;
+  // The annotation's motivations (W3C / IIIF), when it has any. The list filters by kind with them.
+  motivations?: string[];
   // Tagging bodies. `key` comes from the body's label (Keyed Tag extension).
   tags?: AnnotationTag[];
   // Image bodies (pictures of the annotated place)
   images?: AnnotationImage[];
+  // Every body, in the reader's language (one item of each Choice). The description, the tags and the
+  // images above are read from them; the card shows the others (otherBodies).
+  bodies?: AnnotationBodyItem[];
+  // Related resources (pictures, Wikidata, Wikipedia, references) from the resource bodies and `seeAlso`.
+  resources?: AnnotationResource[];
   created?: string;
   data: {
     body: {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { StageInfo } from '../displays/ImageView';
-import { overlaps, pixelsPerUnit, visibleBoxOf } from './annotationMarks';
+import { numberSideOf, overlaps, pixelsPerUnit, visibleBoxOf } from './annotationMarks';
 
 // A 2000 x 1000 Canvas fitted into a 1000 x 500 box: the stage is the box, half a Canvas unit per pixel.
 const stage = (scale: number, tx = 0, ty = 0): StageInfo => ({
@@ -54,5 +54,26 @@ describe('overlaps', () => {
   it('counts a point on the box', () => {
     expect(overlaps({ x: 10, y: 10, w: 0, h: 0 }, { x: 0, y: 0, w: 10, h: 10 })).toBe(true);
     expect(overlaps({ x: 11, y: 10, w: 0, h: 0 }, { x: 0, y: 0, w: 10, h: 10 })).toBe(false);
+  });
+});
+
+describe('annotationNumbers', () => {
+  it('numbers annotations from 1 in list order', async () => {
+    const { annotationNumbers } = await import('./annotationMarks');
+    const m = annotationNumbers([{ id: 'a' }, { id: 'b' }]);
+    expect(m?.get('a')).toBe(1);
+    expect(m?.get('b')).toBe(2);
+  });
+  it('gives no numbers when there are too many', async () => {
+    const { annotationNumbers, NUMBER_LIMIT } = await import('./annotationMarks');
+    expect(annotationNumbers(Array.from({ length: NUMBER_LIMIT + 1 }, (_, i) => ({ id: String(i) })))).toBeNull();
+  });
+});
+
+describe('numberSideOf', () => {
+  it('puts the number above a tall box and to the left of a wide or square one', () => {
+    expect(numberSideOf(20, 300)).toBe('top');
+    expect(numberSideOf(300, 20)).toBe('left');
+    expect(numberSideOf(100, 100)).toBe('left');
   });
 });

@@ -1,10 +1,10 @@
-import { contentParam } from '@nakamura196/iiif-viewer/core';
+import { contentParam } from 'iiif-kasane/core';
 import { withBasePath } from '@/lib/basePath';
 import type { ViewerTab } from '@/lib/viewerTabs';
 
 export interface Sample {
   id: string;
-  media: 'image' | 'audio' | 'video' | '3d';
+  media: 'image' | 'audio' | 'video' | '3d' | 'mixed';
   title: { ja: string; en: string };
   note: { ja: string; en: string };
   manifest: string;
@@ -35,6 +35,24 @@ export const SAMPLES: Sample[] = [
     manifest: withBasePath('/manifests/sample-manifest-viewpoints.json'),
   },
   {
+    id: 'spacesuit-story', media: '3d',
+    title: { ja: '宇宙服の 3D ツアー', en: '3D tour of a spacesuit' },
+    note: {
+      ja: 'IIIF 3D 作業部会の例の宇宙服に、隠した視点（Camera）と順に進む注釈の頁（behavior: sequence）でツアーを書いた検証用の例。「次へ」で視点が全体・手袋・ヘルメット・背中と移ります。段の本文は仮のものです',
+      en: 'A test of a tour on the spacesuit from the IIIF 3D TSG examples, written with hidden Cameras and an annotation page with behavior "sequence". "Next" moves the view through the whole suit, the glove, the helmet and the back. The step texts are placeholders',
+    },
+    manifest: withBasePath('/manifests/sample-manifest-story-3d.json'), tab: 'story',
+  },
+  {
+    id: 'smithsonian-triceratops', media: '3d',
+    title: { ja: 'スミソニアンのトリケラトプス（Voyager のツアー）', en: 'Smithsonian Triceratops (Voyager tour)' },
+    note: {
+      ja: 'スミソニアン（国立自然史博物館）の Voyager のシーンを、scripts/svx-to-iiif.mjs で IIIF に変換した例。8 段のツアーと 9 件の注釈が、視点ごと移ります。模型はスミソニアンの配信元から直接読みます（CC0）',
+      en: 'A Smithsonian Voyager scene (National Museum of Natural History) converted to IIIF with scripts/svx-to-iiif.mjs. The 8-step tour and 9 annotations keep their viewpoints. The model is loaded straight from the Smithsonian (CC0)',
+    },
+    manifest: withBasePath('/manifests/si-triceratops.json'), tab: 'story',
+  },
+  {
     id: 'video-transcript', media: 'video',
     title: { ja: '動画と時刻つき文字起こし', en: 'Video with timed transcript' },
     note: {
@@ -53,6 +71,15 @@ export const SAMPLES: Sample[] = [
     manifest: withBasePath('/manifests/sample-manifest-video-objects.json'), tab: 'canvasAnnotations',
   },
   {
+    id: 'vimeo-video', media: 'video',
+    title: { ja: 'Vimeo の動画をマニフェストから再生', en: 'Play a Vimeo video from a manifest' },
+    note: {
+      ja: 'Vimeo に置いた動画（沖縄アーカイブ研究所、CC BY 4.0）の URL を body に書くだけで、映像ファイルを複製せずに Vimeo の埋め込みプレーヤーで再生できます。時刻つき注釈や動画上の枠の重ね描きにも対応しています',
+      en: 'Put a Vimeo URL as the painting body to play the video in Vimeo\'s embedded player without copying the file (Okinawa Archives Laboratory, CC BY 4.0). Timed annotations and spatial boxes over the video stay synchronized',
+    },
+    manifest: withBasePath('/manifests/sample-manifest-vimeo.json'),
+  },
+  {
     id: 'physdim-hyakki', media: 'image',
     title: { ja: '実寸の物差し: 百鬼夜行図', en: 'Physical ruler: Hyakki Yagyo scroll' },
     note: {
@@ -60,6 +87,15 @@ export const SAMPLES: Sample[] = [
       en: 'A long handscroll (about 7.9 m). The Canvas carries its physical size (physdim), so a ruler appears along the top and left edges and its ticks get finer as you zoom. The gear at the top left changes the unit (mm, cm, in) and colours',
     },
     manifest: withBasePath('/manifests/physdim-hyakki.json'),
+  },
+  {
+    id: 'mixed-containers', media: 'mixed',
+    title: { ja: '画像・3D・動画・音声を 1 つに', en: 'Image, 3D, video and audio in one manifest' },
+    note: {
+      ja: 'IIIF Presentation 4 では、1 つのマニフェストに Canvas（画像・動画）、Scene（3D）、Timeline（音声）を並べられます。IIIF Cookbook の 4 つのレシピのコンテンツを組み合わせた見本です。次へ送ると、件ごとに表示が切り替わります',
+      en: 'In IIIF Presentation 4, one manifest can hold Canvases (image, video), a Scene (3D) and a Timeline (audio). A sample combining the content of four IIIF Cookbook recipes. Step through it and the display switches with each item',
+    },
+    manifest: withBasePath('/manifests/sample-manifest-mixed.json'), tab: 'pages',
   },
 ];
 

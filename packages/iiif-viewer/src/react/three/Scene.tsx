@@ -3,7 +3,7 @@
 import { memo, startTransition, Suspense, useEffect, useImperativeHandle, useMemo, useRef, type Ref, type RefObject } from 'react';
 import { Clone, useAnimations, useGLTF, Bounds } from '@react-three/drei';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
-import { Box3, Group, PerspectiveCamera, Points, PointsMaterial, Sphere, Vector3, type AnimationClip, type Material, type Object3D } from 'three';
+import { Box3, Group, Matrix4, PerspectiveCamera, type Camera, Points, PointsMaterial, Sphere, Vector3, type AnimationClip, type Material, type Object3D } from 'three';
 import gsap from 'gsap';
 import Annotations from '../three/Annotations';
 import ModelErrorBoundary from './ModelErrorBoundary';
@@ -20,12 +20,14 @@ import {
   paintedModelsAtom,
   sceneIdAtom,
   showAnnotationsAtom,
+  showGridAtom,
 } from '../atoms';
 import MeasureMarks, { useMeasure } from './MeasureTool';
 import { createBasisMaterialPool, type BasisMaterialPool } from './modelPartsThree';
 import {
   applyBasisColoring,
   applyPartVisibility,
+  chosenOption,
   createBasisColorState,
   initialHiddenPartsOf,
   inspectModelScene,
@@ -35,9 +37,11 @@ import {
   type SceneNodeLike,
 } from '../../core';
 import { defaultCameraOf, type DefaultCamera } from '../../core';
+import { storyCameraAtom, storyCameraDoneAtom } from '../overlays/storyState';
 import { runFocusFlight, type Vec3 } from '../../core';
 import { fitView, topView } from '../../core';
 import { ZOOM_MAX_FACTOR } from '../../core';
+import { useTheme } from '../env';
 
 // Place the camera where the manifest's default Camera says (Presentation 4.0:
 // the first Camera painted into the Scene). Without `lookAt`, look at the model's center.
@@ -74,26 +78,29 @@ export interface ViewHandle {
   goTo: (cam: DefaultCamera) => void; // a Camera from the manifest
 }
 
+// Flies `camera` to `position`, looking at `target`, keeping the whole model (centre `c`, `radius`)
+// inside the clipping range at the new distance.
+function flyTo(camera: Camera, controls: unknown, c: Vec3, radius: number, position: Vec3, target: Vec3) {
+  if (camera instanceof PerspectiveCamera) {
+    const reach = Math.hypot(position[0] - c[0], position[1] - c[1], position[2] - c[2]) + radius;
+    camera.near = Math.max(reach / 10000, 0.01);
+    camera.far = Math.max(camera.far, reach * 2);
+    camera.updateProjectionMatrix();
+  }
+  const orbit = controls as { target: Vector3; update?: () => void; enabled?: boolean } | null;
+  runFocusFlight({ camera, controls: orbit, gsap }, position, target);
+}
+
 // Flies the camera for the view buttons. Lives inside the Canvas (needs the camera and
 // the OrbitControls) and next to the model (needs its bounding sphere).
 function ViewController({ handle, center, radius }: { handle: Ref<ViewHandle>; center: Vector3; radius: number }) {
   const { camera, controls, size } = useThree();
-  useImperativeHandle(handle, () => {
+  const views = useMemo((): ViewHandle => {
     const c: Vec3 = [center.x, center.y, center.z];
     // read at click time: the manifest's default Camera may have set the fov after mount
     const fov = () => (camera instanceof PerspectiveCamera ? camera.fov : 50);
     const aspect = size.height > 0 ? size.width / size.height : 1;
-    const fly = (position: Vec3, target: Vec3) => {
-      if (camera instanceof PerspectiveCamera) {
-        // keep the whole model inside the clipping range at the new distance
-        const reach = Math.hypot(position[0] - c[0], position[1] - c[1], position[2] - c[2]) + radius;
-        camera.near = Math.max(reach / 10000, 0.01);
-        camera.far = Math.max(camera.far, reach * 2);
-        camera.updateProjectionMatrix();
-      }
-      const orbit = controls as unknown as { target: Vector3; update?: () => void; enabled?: boolean } | null;
-      runFocusFlight({ camera, controls: orbit, gsap }, position, target);
-    };
+    const fly = (position: Vec3, target: Vec3) => flyTo(camera, controls, c, radius, position, target);
     const here: () => Vec3 = () => [camera.position.x, camera.position.y, camera.position.z];
     return {
       fit: () => {
@@ -107,7 +114,40 @@ function ViewController({ handle, center, radius }: { handle: Ref<ViewHandle>; c
       goTo: (cam) => fly(cam.position, cam.lookAt ?? c),
     };
   }, [camera, controls, size, center, radius]);
+  useImperativeHandle(handle, () => views, [views]);
+  // A story step in this Scene flies to its Camera (Presentation 4.0 `scope`). A request made before this
+  // 3D view existed (the step opened another Scene) is flown to once the model is here.
+  const request = useAtomValue(storyCameraAtom);
+  const sceneId = useAtomValue(sceneIdAtom);
+  const [done, setDone] = useAtom(storyCameraDoneAtom);
+  useEffect(() => {
+    if (!request || request.seq === done || request.sceneId !== sceneId) return;
+    setDone(request.seq);
+    views.goTo(request.camera);
+  }, [request, done, sceneId, views, setDone]);
   return null;
+}
+
+// A floor grid under the model, sized to it: one cell is a power of ten in the model's units
+// (1 cm, 10 cm, 1 m ... whatever the model uses), laid at the bottom of its bounding box.
+function floorGridLayout(box: Box3, radius: number) {
+  const r = radius > 0 && Number.isFinite(radius) ? radius : 1;
+  const cell = 10 ** Math.floor(Math.log10(r));
+  const divisions = Math.max(2, Math.ceil((3 * r) / cell));
+  const center = box.getCenter(new Vector3());
+  return { size: divisions * cell, divisions, position: [center.x, box.min.y, center.z] as Vec3 };
+}
+
+function FloorGrid({ box, radius }: { box: Box3; radius: number }) {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+  const { size, divisions, position } = useMemo(() => floorGridLayout(box, radius), [box, radius]);
+  return (
+    <gridHelper
+      args={[size, divisions, isDark ? 0x374151 : 0x9ca3af, isDark ? 0x1f2937 : 0xe5e7eb]}
+      position={position}
+    />
+  );
 }
 
 // A glTF point cloud without a material is drawn by three.js one pixel per point,
@@ -144,16 +184,29 @@ function Upgrade({ url, onReady }: { url: string; onReady: () => void }) {
 export interface PlacedModel {
   url: string;
   position: [number, number, number];
+  // the painting body's transform (column-major 4x4), applied before the position
+  matrix?: number[];
 }
+
+// A matrix from the manifest as a three.js Matrix4 (null when the model is painted as it is).
+const useMatrix4 = (elements: number[] | undefined): Matrix4 | null =>
+  useMemo(() => (elements ? new Matrix4().fromArray(elements) : null), [elements]);
 
 // A model painted into the Scene besides the main one (e.g. the ground). Each loads
 // in its own Suspense so that switching it does not hide the rest of the scene.
-function PlacedGLTF({ url, position, onClick }: PlacedModel & { onClick?: (e: ThreeEvent<MouseEvent>) => void }) {
+function PlacedGLTF({ url, position, matrix, onClick }: PlacedModel & { onClick?: (e: ThreeEvent<MouseEvent>) => void }) {
   const model = useGLTF(url);
   useSizedPoints(model.scene);
+  const m = useMatrix4(matrix);
   return (
     <group position={position} onClick={onClick}>
-      <Clone object={model.scene} />
+      {m ? (
+        <group matrix={m} matrixAutoUpdate={false}>
+          <Clone object={model.scene} />
+        </group>
+      ) : (
+        <Clone object={model.scene} />
+      )}
     </group>
   );
 }
@@ -192,16 +245,25 @@ function useModelAnimation(model: { animations: import('three').AnimationClip[] 
 // do not cause <Clone> to re-spread original `visible` / `material` props over the cloned meshes.
 const ModelBody = memo(function ModelBody({
   model,
+  mainMatrix,
   rootRef,
   onClickRef,
 }: {
   model: { scene: Object3D; animations: AnimationClip[] };
+  mainMatrix?: Matrix4 | null;
   rootRef: RefObject<Group | null>;
   onClickRef: RefObject<((e: ThreeEvent<MouseEvent>) => void) | undefined>;
 }) {
+  const drawn = model.animations.length > 0 ? <primitive object={model.scene} /> : <Clone object={model.scene} />;
   return (
     <group ref={rootRef} onClick={(e) => onClickRef.current?.(e)}>
-      {model.animations.length > 0 ? <primitive object={model.scene} /> : <Clone object={model.scene} />}
+      {mainMatrix ? (
+        <group matrix={mainMatrix} matrixAutoUpdate={false}>
+          {drawn}
+        </group>
+      ) : (
+        drawn
+      )}
     </group>
   );
 });
@@ -234,7 +296,17 @@ export default function Scene({
     [paintedModels, choices],
   );
   const cam = useMemo(() => defaultCameraOf(manifest, sceneId), [manifest, sceneId]);
-  const sphere = useMemo(() => new Box3().setFromObject(model.scene).getBoundingSphere(new Sphere()), [model]);
+  // The main model's transform (e.g. a RotateTransform that stands a scan upright).
+  const mainMatrix = useMatrix4(paintedModels[0] ? chosenOption(paintedModels[0], choices).matrix : undefined);
+  const box = useMemo(() => {
+    const b = new Box3().setFromObject(model.scene);
+    return mainMatrix ? b.applyMatrix4(mainMatrix) : b;
+  }, [model, mainMatrix]);
+  const sphere = useMemo(() => {
+    const s = new Box3().setFromObject(model.scene).getBoundingSphere(new Sphere());
+    return mainMatrix ? s.applyMatrix4(mainMatrix) : s;
+  }, [model, mainMatrix]);
+  const showGrid = useAtomValue(showGridAtom);
   const setModelRadius = useSetAtom(modelRadiusAtom);
   useEffect(() => {
     setModelRadius(sphere.radius);
@@ -255,7 +327,8 @@ export default function Scene({
   const basisPoolRef = useRef<BasisMaterialPool | null>(null);
 
   useEffect(() => {
-    const sceneRoot = animationRoot.current?.children[0] as unknown as SceneNodeLike<Material> | undefined;
+    const container = mainMatrix ? animationRoot.current?.children[0] : animationRoot.current;
+    const sceneRoot = container?.children[0] as unknown as SceneNodeLike<Material> | undefined;
     if (!sceneRoot) return;
 
     const inspection = inspectModelScene(sceneRoot);
@@ -279,21 +352,23 @@ export default function Scene({
       setColorByBasis(false);
       setHiddenParts({});
     };
-  }, [model, animationRoot, setModelInspection, setColorByBasis, setHiddenParts]);
+  }, [model, mainMatrix, animationRoot, setModelInspection, setColorByBasis, setHiddenParts]);
 
   // 推定根拠の色分け ON/OFF を実描画ツリーへ反映
   useEffect(() => {
-    const sceneRoot = animationRoot.current?.children[0] as unknown as SceneNodeLike<Material> | undefined;
+    const container = mainMatrix ? animationRoot.current?.children[0] : animationRoot.current;
+    const sceneRoot = container?.children[0] as unknown as SceneNodeLike<Material> | undefined;
     const colorState = basisColorStateRef.current;
     const pool = basisPoolRef.current;
     if (!sceneRoot || !colorState || !pool || !modelInspection) return;
     const colorMap = new Map(modelInspection.basis.map((b) => [b.key, b.color]));
     applyBasisColoring(sceneRoot, colorByBasis, colorState, pool.get, colorMap);
-  }, [model, animationRoot, colorByBasis, modelInspection]);
+  }, [model, mainMatrix, animationRoot, colorByBasis, modelInspection]);
 
   // パーツの ON/OFF を実描画ツリーへ反映
   useEffect(() => {
-    const sceneRoot = animationRoot.current?.children[0] as unknown as SceneNodeLike<Material> | undefined;
+    const container = mainMatrix ? animationRoot.current?.children[0] : animationRoot.current;
+    const sceneRoot = container?.children[0] as unknown as SceneNodeLike<Material> | undefined;
     if (!sceneRoot || !modelInspection) return;
     const hiddenSet = new Set(
       Object.entries(hiddenParts)
@@ -301,9 +376,9 @@ export default function Scene({
         .map(([id]) => id),
     );
     applyPartVisibility(sceneRoot, modelInspection.parts, hiddenSet);
-  }, [model, animationRoot, hiddenParts, modelInspection]);
+  }, [model, mainMatrix, animationRoot, hiddenParts, modelInspection]);
 
-  const body = <ModelBody model={model} rootRef={animationRoot} onClickRef={onClickRef} />;
+  const body = <ModelBody model={model} mainMatrix={mainMatrix} rootRef={animationRoot} onClickRef={onClickRef} />;
 
   return (
     <>
@@ -322,12 +397,13 @@ export default function Scene({
           {body}
         </Bounds>
       )}
+      {showGrid && <FloorGrid box={box} radius={sphere.radius} />}
       {viewRef && <ViewController handle={viewRef} center={sphere.center} radius={sphere.radius} />}
       {extraModels.map((m, i) => (
         // a model beside the main one that fails to load is left out; the rest stays
         <ModelErrorBoundary key={`${i}:${m.url}`}>
           <Suspense fallback={null}>
-            <PlacedGLTF url={m.url} position={m.position} onClick={measure.onClick} />
+            <PlacedGLTF url={m.url} position={m.position} matrix={m.matrix} onClick={measure.onClick} />
           </Suspense>
         </ModelErrorBoundary>
       ))}

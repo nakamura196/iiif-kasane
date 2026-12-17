@@ -11,7 +11,14 @@
     "spread": "{from}・{to} / {total}",
     "pages": "ページの一覧",
     "pageLabel": "{index}ページ目",
+    "pagesLayout": "並べ方",
+    "pagesList": "リスト",
+    "pagesGrid": "グリッド",
     "noImage": "画像なし",
+    "mediaModel": "3D モデル",
+    "mediaImage": "画像",
+    "mediaVideo": "動画",
+    "mediaAudio": "音声",
     "toc": "目次",
     "order": "ページ順",
     "orderDefault": "マニフェストの順",
@@ -24,14 +31,17 @@
     "back": "ひとつ前のコレクションに戻る",
     "opening": "開いています…",
     "openError": "開けませんでした",
+    "backError": "戻れませんでした（前のページを読み込めません）",
     "dropHint": "iiif-content のリンクをここに落とすと開きます",
     "region": "指定された場所",
+    "clearRegion": "枠を消す（Esc）",
     "continuous": "つながったページ",
     "collectionOrder": "並べ方",
     "orderCollection": "コレクションの順",
     "orderDate": "年代順",
     "undated": "日付なし",
     "itemCount": "{count} 件",
-    "timeline": "年表"
+    "timeline": "年表",
+    "compareFailed": "読み込めなかったマニフェストがあります（残りを表示しています）: {urls}"
   }
 }

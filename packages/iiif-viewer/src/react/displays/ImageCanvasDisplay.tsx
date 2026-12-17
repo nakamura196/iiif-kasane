@@ -4,15 +4,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
   canvasImagesOf,
+  choiceSidesOf,
   detailWidthOf,
   imageChoiceOf,
-  paintsImage,
   physdimOf,
   rawCanvasOf,
   type CanvasImages,
   type CanvasPainting,
   type ImageAnnotation,
   isLayerVisible,
+  isVideoLayer,
+  layerPaintingsOf,
+  labelIn,
   layerItemsOf,
   layerOpacity,
   nextPlaybackStep,
@@ -25,18 +28,22 @@ import {
 } from '../../core';
 import {
   canvasLayersAtom,
+  choiceCompareAtom,
   layerOrderAtom,
   layerPlaybackAtom,
   layerPlaybackOptionsAtom,
   layerSettingsAtom,
 } from '../atoms';
-import { useTranslations } from '../env';
+import { useContentLocale, useTranslations } from '../env';
 import { usePlayback } from '../playback';
-import ChoiceBar from './ChoiceBar';
+import ChoiceBar, { compareBIndex, type ChoiceCompareControls } from './ChoiceBar';
+import ImageCompareView from './ImageCompareView';
 import AuthPrompt from '../auth/AuthPrompt';
 import { useAuthPanels } from '../auth/authStore';
 import { AnnotationBoxes, MediaCover } from './ImageExtras';
 import ImageLayerView from './ImageTiles';
+import VideoLayerView from './VideoLayerView';
+import { LoadingChip, LoadingOverlay } from '../layout/Loading';
 import ImageView from './ImageView';
 import PhysicalRuler from './PhysicalRuler';
 import { useRawManifest } from './rawManifest';
@@ -45,14 +52,14 @@ import Waveform from './Waveform';
 import { DISPLAYS } from './registry';
 import type { Display, DisplayProps } from './types';
 
-// Canvas 全体を「元の manifest のまま」読んで表示する。
-// 画像の Image API による深いズーム・回転・合成・Choice・画像を持つ注釈・placeholderCanvas・
-// accompanyingCanvas・サムネイル・画像が無い Canvas を扱う。
-// 音声は accompanyingCanvas（無ければ placeholderCanvas）の絵を出し、どちらも無ければ波形を出す（Waveform.tsx）。
+// Shows a whole Canvas read from the source manifest as served.
+// It handles deep zoom through the Image API, rotation, compositing, Choice, annotations with images,
+// placeholderCanvas, accompanyingCanvas, thumbnails, and Canvases without an image.
+// Audio shows the picture of accompanyingCanvas (else placeholderCanvas), or a waveform without either (Waveform.tsx).
 //
-// なぜ元の manifest を取り直すか: 読み込み時の変換（convertToV4）と ContainerInfo は、Canvas の
-// 大きさ・Image API の service・SpecificResource（回転や領域）・注釈の位置を落とすため。
-// 取り直しはブラウザのキャッシュに当たる。取れなかったときは、変換後の manifest で続ける。
+// Why the source manifest: the conversion on load (convertToV4) and ContainerInfo drop the Canvas size,
+// the Image API service, SpecificResource (rotation, region) and the annotations' positions. The served JSON
+// is kept with the shown manifest (shownManifestAtom); without it, the display goes on with the converted one.
 
 
 const hasKind = (p: CanvasPainting, ...kinds: string[]) => p.options.some((o) => kinds.includes(o.kind));
@@ -75,9 +82,14 @@ function ImageBody({
   paintings: CanvasPainting[];
   physdim?: Physdim;
 }) {
+  const t = useTranslations('Viewer');
+  const locale = useContentLocale();
   const { container } = props;
   const [failedBase, setFailedBase] = useState(false);
-  // 認証の確認中・案内中は、画像が届かないのが当然なので「読み込めませんでした」を出さない
+  // the bottom image whose picture has come (until then the ring is shown), and its tiles still coming
+  const [shownBase, setShownBase] = useState<string | null>(null);
+  const [pendingTiles, setPendingTiles] = useState(0);
+  // while access is being checked or the login is offered, no image is expected, so no "could not load"
   const authPending = useAuthPanels().some(({ state }) => state.phase !== 'ok');
   const settings = useAtomValue(layerSettingsAtom);
   const setSettings = useSetAtom(layerSettingsAtom);
@@ -85,12 +97,12 @@ function ImageBody({
   const setCanvasLayers = useSetAtom(canvasLayersAtom);
 
   // every image (each option of a Choice too) is a layer; the Layers tab changes how they are drawn
-  const items = useMemo(() => layerItemsOf(paintings), [paintings]);
+  const items = useMemo(() => layerItemsOf(paintings, { videos: true }), [paintings]);
   useEffect(() => {
     setCanvasLayers({ canvasId: container.id, items });
   }, [container.id, items, setCanvasLayers]);
 
-  // レイヤーの再生（右パネルのレイヤーのタブで始める）。タブを閉じても、ここで進める
+  // layer playback (started in the Layers tab of the right panel). It goes on here even when the tab is closed
   const [playback, setPlayback] = useAtom(layerPlaybackAtom);
   const { seconds, loop } = useAtomValue(layerPlaybackOptionsAtom);
   const playing = playback && playback.canvasId === container.id ? playback : null;
@@ -104,12 +116,12 @@ function ImageBody({
         return;
       }
       setSettings((s) => playbackSettings(s, playing.ids, playing.groups, step, playing.direction));
-      // 繰り返さないときは、最後の段を出したところで止める
+      // without repeat, stop at the last step
       setPlayback(!loop && step === count - 1 ? null : { ...playing, step });
     }, seconds * 1000);
     return () => clearTimeout(timer);
   }, [playing, seconds, loop, setSettings, setPlayback]);
-  // 別の Canvas に移ったら止める
+  // stop when moving to another Canvas
   useEffect(
     () => () => setPlayback((p) => (p && p.canvasId === container.id ? null : p)),
     [container.id, setPlayback],
@@ -146,8 +158,37 @@ function ImageBody({
   const { width, height } = images;
   // the same for every visibility and order, so switching layers keeps the zoom
   const key = items.map((it) => it.layer.url).join('|');
-  const base = items[0]?.id;
+  // the base is the first image (a video may come first in the manifest)
+  const base = items.find((it) => !isVideoLayer(it.layer))?.id;
+  const baseLayer = drawn.find((it) => it.id === base)?.layer;
+  const baseShown = !!baseLayer && shownBase === baseLayer.url;
+  // only for an image that is drawn, has a size and is not waiting for a login
+  const waitingBase = !!baseLayer && !!width && !!height && !baseShown && !failedBase && !authPending;
   const compared = imageChoiceOf(images);
+
+  // in-place comparison (chosen in the Choice bar): A is the shown candidate, B another one (by default the next)
+  const [cmp, setCmp] = useAtom(choiceCompareAtom);
+  const comparedBar = compared ? bars.find((b) => b.painting.id === compared.id) : undefined;
+  const pickA = comparedBar ? choiceIndex(comparedBar.painting) : 0;
+  const optionCount = comparedBar?.painting.options.length ?? 0;
+  const storedB = compared ? cmp.b[compared.id] : undefined;
+  const pickB = compareBIndex(storedB, pickA, optionCount);
+  const compareControls: ChoiceCompareControls | undefined =
+    compared && optionCount > 1
+      ? {
+          mode: cmp.mode,
+          onModeChange: (mode) => setCmp((c) => ({ ...c, mode })),
+          b: pickB,
+          onBChange: (index) => setCmp((c) => ({ ...c, b: { ...c.b, [compared.id]: index } })),
+          opacity: cmp.opacity,
+          onOpacityChange: (opacity) => setCmp((c) => ({ ...c, opacity })),
+        }
+      : undefined;
+  const sides = compareControls && cmp.mode !== 'single' && compared ? choiceSidesOf(images, compared, [pickA, pickB]) : undefined;
+  const optionName = (i: number) => {
+    const o = comparedBar?.painting.options[i];
+    return o ? labelIn(o.label, locale) || decodeURIComponent(o.url.split('/').pop() ?? o.url) : '';
+  };
 
   return (
     <>
@@ -157,14 +198,31 @@ function ImageBody({
           painting={b.content}
           index={choiceIndex(b.painting)}
           onChange={(i) => choose(b.painting, i)}
+          compare={b.content.id === compared?.id ? compareControls : undefined}
         >
           {/* the Choice the comparison page compares */}
           {b.content.id === compared?.id &&
-            props.renderActions?.({ iiifContent: props.iiifContent, hasChoices: true, selectedIndex: props.selectedIndex })}
+            props.renderActions?.({
+              iiifContent: props.iiifContent,
+              shownUrl: props.shownUrl,
+              hasChoices: true,
+              selectedIndex: props.selectedIndex,
+            })}
         </ChoiceBar>
       ))}
       <div className="relative flex-1 min-h-0 min-w-0">
-        {width && height ? (
+        {sides && cmp.mode !== 'single' ? (
+          <ImageCompareView
+            sides={sides}
+            mode={cmp.mode}
+            labels={[optionName(pickA), optionName(pickB)]}
+            opacity={cmp.opacity}
+            swipeHandleLabel={t('choiceSwipeHandle')}
+            spyglassHint={t('choiceSpyglassHint')}
+            extra={<AnnotationBoxes annotations={annotations} canvasWidth={width!} canvasHeight={height!} />}
+            container={container}
+          />
+        ) : width && height ? (
           <ImageView
             key={key}
             canvasWidth={width}
@@ -179,7 +237,16 @@ function ImageBody({
             }
           >
             {(stage) =>
-              drawn.map((it) => (
+              drawn.map((it) => isVideoLayer(it.layer) ? (
+                <VideoLayerView
+                  key={it.id}
+                  layer={it.layer}
+                  canvasWidth={width}
+                  canvasHeight={height}
+                  stage={stage}
+                  opacity={layerOpacity(it, settings)}
+                />
+              ) : (
                 <ImageLayerView
                   key={it.id}
                   layer={it.layer}
@@ -188,18 +255,32 @@ function ImageBody({
                   stage={stage}
                   opacity={layerOpacity(it, settings)}
                   onFailed={it.id === base ? () => setFailedBase(true) : undefined}
-                  // ログイン前に失敗していても、ログイン後に読めたら「読み込めませんでした」を消す
-                  onLoaded={it.id === base ? () => setFailedBase(false) : undefined}
+                  // a failure before login is cleared when the image loads after login
+                  onLoaded={
+                    it.id === base
+                      ? () => {
+                          setFailedBase(false);
+                          setShownBase(it.layer.url);
+                        }
+                      : undefined
+                  }
+                  onTilesPending={it.id === base ? setPendingTiles : undefined}
+                  showLoading={false}
                 />
               ))
             }
           </ImageView>
         ) : (
           // neither the Canvas nor the image says how big it is: the plain image
-          drawn[0] && <ImageView key={drawn[0].layer.url} src={drawn[0].layer.url} container={container} />
+          (() => {
+            const first = drawn.find((it) => !isVideoLayer(it.layer));
+            return first && <ImageView key={first.layer.url} src={first.layer.url} container={container} />;
+          })()
         )}
         <AuthPrompt />
         {failedBase && items.length === 1 && !authPending && <FailedHint />}
+        {waitingBase && <LoadingOverlay label={t('imageLoading')} />}
+        {!waitingBase && baseShown && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
       </div>
     </>
   );
@@ -247,9 +328,9 @@ function MediaBody({ props, images, kind }: { props: DisplayProps; images: Canva
   const next = nextDisplay(props);
   const { mediaRef, currentTime } = usePlayback();
   const [dismissedId, setDismissedId] = useState<string | null>(null);
-  // 表紙が無い動画は、動画の途中から絵を取って表紙にする
+  // a video without a cover gets one from a frame inside the video
   const own = kind === 'Video' ? images.placeholder?.layer.url ?? images.thumbnail : undefined;
-  // YouTube の動画は YouTube のプレーヤーが自前の表紙と再生ボタンを出すので、表紙は重ねない
+  // the YouTube player shows its own cover and play button, so no cover over it
   const youTube = kind === 'Video' && images.paintings.some((p) => p.options.some((o) => o.kind === 'Video' && youTubeIdOf(o.url)));
   const video = kind === 'Video' && !youTube && !own && !images.accompanying
     ? images.paintings.flatMap((p) => p.options).find((o) => o.kind === 'Video')?.url
@@ -305,18 +386,24 @@ function MediaBody({ props, images, kind }: { props: DisplayProps; images: Canva
 
 function ImageCanvasDisplay(props: DisplayProps) {
   const t = useTranslations('Viewer');
-  const raw = useRawManifest(props.iiifContent);
+  const locale = useContentLocale();
+  const raw = useRawManifest(props.shownUrl ?? props.iiifContent);
   const { container } = props;
 
   // before the source manifest arrives, a converted Canvas (a Scene) is not yet known to be flat
   const waiting = raw === undefined && container.kind === 'Scene';
   const source = useMemo(() => rawCanvasOf(raw ?? props.manifest, container.id), [raw, props.manifest, container.id]);
-  const images = useMemo(() => canvasImagesOf(source), [source]);
+  const images = useMemo(() => canvasImagesOf(source, locale), [source, locale]);
   const physdim = useMemo(() => physdimOf(source), [source]);
-  const imagePaintings = useMemo(() => images.paintings.filter(paintsImage), [images]);
+  // the images, and the videos placed with them (recipe 0036 with a clip): all drawn as layers
+  const imagePaintings = useMemo(() => layerPaintingsOf(images.paintings), [images]);
 
   if (waiting) {
-    return <div className="p-4 text-sm text-[var(--ds-fg)]">{t('imageLoading')}</div>;
+    return (
+      <div className="relative flex-1 min-h-0 min-w-0">
+        <LoadingOverlay label={t('imageLoading')} />
+      </div>
+    );
   }
 
   const delegate = () => {
@@ -341,7 +428,7 @@ function ImageCanvasDisplay(props: DisplayProps) {
     return delegate();
   }
 
-  // ページの一覧は右パネルの「ページ一覧」タブ（panels/PagesPanel.tsx）にある
+  // the list of pages is the Pages tab of the right panel (panels/PagesPanel.tsx)
   return <>{body}</>;
 }
 

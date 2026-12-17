@@ -32,7 +32,7 @@ export default function NewsDetailContent({ id }: { id: string }) {
         </p>
         <header className="space-y-2">
           <time className="text-sm tabular-nums text-[var(--ds-fg-muted)]">{n.date}</time>
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{n.title[locale]}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{n.title[locale]}</h1>
         </header>
 
         {videoId && <VideoEmbed videoId={videoId} title={n.title[locale]} className="w-full" />}

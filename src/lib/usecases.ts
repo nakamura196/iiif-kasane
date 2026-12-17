@@ -1,6 +1,7 @@
-import type { CompareBlend, CompareMode } from '@nakamura196/iiif-viewer';
-import { contentParam } from '@nakamura196/iiif-viewer/core';
+import type { CompareBlend, CompareMode } from 'iiif-kasane';
+import { contentParam } from 'iiif-kasane/core';
 import { withBasePath } from '@/lib/basePath';
+import { BY_SOURCE } from '@/lib/browse';
 import { SITE_URL } from '@/lib/site';
 import type { ViewerTab } from '@/lib/viewerTabs';
 
@@ -15,7 +16,7 @@ export type Locale = keyof Localized;
  * 「Kasane で開く」で開く先。開くページごとに、URL に載せられる引数が違うので分けて書く。
  * 新しいページに開かせたいときは、ここに 1 種類足して hrefOf に分岐を足す。
  * georef は地図と並べて見るページ、search はキュレーション・コレクションを横断して検索するページ、
- * gallery は 3D の美術館として歩くページ。
+ * gallery は 3D の美術館として歩くページ、browse は資料の顔や画像を 3D の空間に並べて一覧するページ。
  */
 export type UseCaseOpen =
   | {
@@ -25,8 +26,8 @@ export type UseCaseOpen =
       tab?: ViewerTab;
       // キュレーションの何番目の項目を開くか（1 始まり）
       pos?: number;
-      // 何コマ目を開くか（1 始まり）
-      canvas?: number;
+      // The Canvas to open: a 1-based frame number, or a Canvas URI (with #xywh= it opens that region)
+      canvas?: number | string;
       // 文字の検索（tab: 'contentSearch'）で、開いたときに探しておく語
       query?: string;
     }
@@ -58,10 +59,19 @@ export type UseCaseOpen =
       url: string;
       // 最初から入れておく検索語
       query?: string;
+    }
+  | {
+      page: 'browse';
+      // 一覧にする Curation・Collection・マニフェストの URL（?u=）
+      url: string;
+      // 並べ方。table = 表、sphere = 球、helix = らせん、grid = 束ごとの板（既定は table）
+      layout?: 'table' | 'sphere' | 'helix' | 'grid';
+      // grid のときの束の分け方。メタデータの項目名。省略すると資料ごと
+      group?: string;
     };
 
 /** 何を見せる例か。一覧に札として出す。表示名は messages の UseCases.features */
-export const USE_CASE_FEATURES = ['image', '3d', 'annotations', 'compare', 'layers', 'georef', 'curation', 'search', 'ocr', 'auth', 'story', 'audio', 'video', 'measure', 'gallery', 'inference', 'puzzle'] as const;
+export const USE_CASE_FEATURES = ['image', '3d', 'annotations', 'compare', 'layers', 'georef', 'curation', 'search', 'ocr', 'auth', 'story', 'audio', 'video', 'measure', 'gallery', 'inference', 'puzzle', 'browse'] as const;
 export type UseCaseFeature = (typeof USE_CASE_FEATURES)[number];
 
 export interface UseCase {
@@ -87,7 +97,7 @@ export interface UseCase {
 
 /** 開く資料そのものの URL（マニフェスト、search ならキュレーション・コレクション）。compare では複数のことがある */
 export const sourcesOf = (open: UseCaseOpen): string[] =>
-  open.page === 'search' || open.page === 'gallery' ? [open.url] : typeof open.manifest === 'string' ? [open.manifest] : open.manifest;
+  open.page === 'search' || open.page === 'gallery' || open.page === 'browse' ? [open.url] : typeof open.manifest === 'string' ? [open.manifest] : open.manifest;
 
 export function hrefOf(open: UseCaseOpen): string {
   if (open.page === 'search') {
@@ -100,6 +110,12 @@ export function hrefOf(open: UseCaseOpen): string {
     if (open.mode) q.push(`mode=${open.mode}`);
     return `/gallery?${q.join('&')}`;
   }
+  if (open.page === 'browse') {
+    const q = [`u=${encodeURIComponent(open.url)}`];
+    if (open.layout && open.layout !== 'table') q.push(`layout=${open.layout}`);
+    if (open.layout === 'grid' && open.group && open.group !== BY_SOURCE) q.push(`group=${encodeURIComponent(open.group)}`);
+    return `/browse?${q.join('&')}`;
+  }
   const q =
     typeof open.manifest === 'string'
       ? [contentParam(open.manifest)]
@@ -108,7 +124,7 @@ export function hrefOf(open: UseCaseOpen): string {
     case 'viewer':
       if (open.tab) q.push(`tab=${open.tab}`);
       if (open.pos) q.push(`pos=${open.pos}`);
-      if (open.canvas) q.push(`canvas=${open.canvas}`);
+      if (open.canvas) q.push(`canvas=${encodeURIComponent(String(open.canvas))}`);
       if (open.query) q.push(`q=${encodeURIComponent(open.query)}`);
       break;
     case 'compare':
@@ -400,6 +416,22 @@ export const USE_CASES: UseCase[] = [
     site: 'https://www.ndl.go.jp/d_exhibitions/emaki/22',
   },
   {
+    id: 'smithsonian-triceratops-tour',
+    added: '2026-11-12',
+    title: {
+      ja: 'スミソニアンのトリケラトプスの 3D ツアー（ストーリー）',
+      en: '3D tour of the Smithsonian Triceratops (story)',
+    },
+    note: {
+      ja: 'スミソニアン国立自然史博物館が Voyager で公開しているトリケラトプスのツアーを、IIIF のマニフェストに変換しました。「次へ」を押すと、8 つの段ごとに視点が移り、その部位の注釈が開きます。記事のある段では、博物館の記事が右の欄にそのまま出ます。模型と記事は、スミソニアンの配信元から直接読み込みます（模型は CC0）。',
+      en: 'The Smithsonian National Museum of Natural History’s Voyager tour of its Triceratops, converted to a IIIF manifest. Press Next to move through eight steps: the view changes and the note on that part of the skeleton opens. Where a step has an article, the museum’s article appears as it is in the side panel. The model and the articles are loaded straight from the Smithsonian (the model is CC0).',
+    },
+    open: { page: 'viewer', manifest: `${SITE_URL}/manifests/si-triceratops.json`, tab: 'story' },
+    features: ['3d', 'annotations', 'story'],
+    video: { ja: 'LFyxu_WN9ZQ', en: 'Exb79TAWS7A' },
+    site: 'https://3d-api.si.edu/voyager/3d_package:d8c623be-4ebc-11ea-b77f-2e728ce88125',
+  },
+  {
     id: 'wellcome-auth',
     added: '2026-10-14',
     title: {
@@ -570,12 +602,69 @@ export const USE_CASES: UseCase[] = [
       en: 'A jigsaw puzzle of the Ōmi provincial map (a copy of the Tenpō kuniezu)',
     },
     note: {
-      ja: 'スタンフォード大学図書館が所蔵する近江国絵図（天保国絵図の写し）を、右の「パズル」タブでジグソーパズルにします。マスの数（3 × 3〜8 × 8）を選んで「はじめる」を押すと、画像が切り分けられて混ざります。2 つのピースを順に押すと入れ替わり、元の絵に戻せば完成です。ほかの資料でも、開いてこのタブを選べば同じように遊べます。所蔵: スタンフォード大学図書館。',
-      en: 'A copy of the Tenpō provincial map of Ōmi, held by Stanford University Libraries, turned into a jigsaw puzzle in the Puzzle tab on the right. Choose a grid (3 × 3 to 8 × 8) and press Start to cut up and shuffle the image. Click two pieces in turn to swap them, and finish by putting the picture back together. Any other image works the same way: open it and pick this tab. Holder: Stanford University Libraries.',
+      ja: 'スタンフォード大学図書館が所蔵する近江国絵図（天保国絵図の写し）を、右の「ほかの表示」タブの「パズルで遊ぶ」でジグソーパズルにします。マスの数（3 × 3〜8 × 8）を選んで「はじめる」を押すと、画像が切り分けられて混ざります。2 つのピースを順に押すと入れ替わり、元の絵に戻せば完成です。ほかの資料でも、開いて同じ欄を使えば遊べます。所蔵: スタンフォード大学図書館。',
+      en: 'A copy of the Tenpō provincial map of Ōmi, held by Stanford University Libraries, turned into a jigsaw puzzle under “Play a jigsaw puzzle” in the Other views tab on the right. Choose a grid (3 × 3 to 8 × 8) and press Start to cut up and shuffle the image. Click two pieces in turn to swap them, and finish by putting the picture back together. Any other image works the same way. Holder: Stanford University Libraries.',
     },
-    open: { page: 'viewer', manifest: 'https://purl.stanford.edu/hs631zg4177/iiif/manifest', tab: 'puzzle' },
+    open: { page: 'viewer', manifest: 'https://purl.stanford.edu/hs631zg4177/iiif/manifest', tab: 'views' },
     features: ['image', 'puzzle'],
     video: { ja: '-DT_kGvJOpU', en: 'zujWTk3s66U' },
+  },
+  {
+    id: 'bodleian-change-discovery',
+    added: '2026-10-22',
+    title: {
+      ja: 'ボドリアン図書館の更新一覧から、最近公開された資料を探す',
+      en: 'Recently published resources from the Bodleian Libraries’ change stream',
+    },
+    note: {
+      ja: 'オックスフォード大学ボドリアン図書館が公開する更新一覧（IIIF Change Discovery API）を、検索のページで開きます。2026 年 10 月時点で 2 万件を超える出来事が記録されています。そこから最近追加・更新された資料を新しい順に 100 件まで並べ、メタデータで絞り込めます。削除・移動された資料は除きます。',
+      en: 'The change stream (IIIF Change Discovery API) published by the Bodleian Libraries, University of Oxford, opened on the search page. As of October 2026 it records more than 20,000 events. Kasane lists up to 100 recently created or updated resources, newest first, which can be filtered by their metadata. Deleted and moved resources are left out.',
+    },
+    open: { page: 'search', url: 'https://iiif.bodleian.ox.ac.uk/iiif/activity/all-changes' },
+    features: ['image', 'search'],
+    video: { ja: 'c4EcFwjzrpo', en: 'u1Yj0v0nM-k' },
+    site: 'https://digital.bodleian.ox.ac.uk/',
+  },
+  {
+    id: 'browse-edonohanami',
+    added: '2026-10-25',
+    title: {
+      ja: '「江戸の花見」の顔 121 点を 3D の空間に並べる（3D で一覧する）',
+      en: 'The faces in the Edo hanami curation, laid out in 3D (Browse in 3D)',
+    },
+    note: {
+      ja: '江戸の花見を描いた絵を、国立国会図書館デジタルコレクションの 29 冊から集めたキュレーションです。その中の顔 121 点を、1 枚ずつのカードにして 3D の空間に並べます。テーブル・球・らせん・グループ（本ごと、またはメタデータの項目ごと）を切り替えると、カードが新しい位置へ飛んでいきます。カードを押すと大きく見られ、ダブルクリックで Keep（手元に取っておく）してビューアで開けます。',
+      en: 'A curation of Edo-period cherry-blossom viewing pictures from 29 books in the National Diet Library Digital Collections. The 121 faces in it become cards laid out in a 3D space. Switch between table, sphere, helix and groups (by book, or by a metadata field) and the cards fly to their new positions. Click a card to see it large, and double-click to Keep it and open it in the viewer.',
+    },
+    open: {
+      page: 'browse',
+      url: 'https://nakamura196.github.io/ndl-face-finder/curations/works/edonohanami.json',
+      layout: 'grid',
+    },
+    features: ['browse', 'curation'],
+    video: { ja: 'rF0KxUX2dl4', en: 'aHHVXY2dF-c' },
+    site: 'https://nakamura196.github.io/ndl-face-finder/',
+  },
+  {
+    id: 'hyakki-video-layers',
+    added: '2026-11-19',
+    title: {
+      ja: '『百鬼夜行図』の妖怪が動く（画像に動画をレイヤーとして重ねる）',
+      en: 'The Hyakki Yagyō scroll comes to life (videos as layers on an image)',
+    },
+    note: {
+      ja: '東京大学総合図書館が所蔵する『百鬼夜行図』に、AI で作った 19 本の短い動画を、切り出した元の場所へ重ねたマニフェストです。IIIF Cookbook の 0036（複数の画像を #xywh で 1 枚に組む例）の画像を、動画に置き換えた形をしています。拡大・移動すると、動画も絵に付いてきます。右の「レイヤー」タブで、動画ごとに表示・不透明度・重ね順を変えられ、「いちばん奥だけ表示」で元の絵だけに戻せます。動画は画面に入ったものだけを読み込みます。',
+      en: 'The Hyakki Yagyō scroll, held by the General Library, the University of Tokyo, with 19 short AI-generated clips placed back on the regions they were made from. The manifest has the shape of IIIF Cookbook recipe 0036 (several images composed onto one Canvas with #xywh), with videos in place of the images. The clips follow the picture as you zoom and pan. In the Layers tab on the right you can show or hide each clip, change its opacity and order, and go back to the original picture with “Show only the bottom layer”. Only the clips in view are loaded.',
+    },
+    open: {
+      page: 'viewer',
+      manifest: 'https://hyakki-video.ldas.jp/manifest.json',
+      canvas: 'https://example.org/hyakki/canvas/1#xywh=38500,0,6500,3082',
+      tab: 'layers',
+    },
+    features: ['image', 'video', 'layers'],
+    video: { ja: '8TKnhL9FOm4', en: 'aSfn6OeybyM' },
+    site: 'https://github.com/nakamura196/hyakki-video-layers',
   },
 ];
 

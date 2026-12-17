@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   probeServiceOf,
   substituteLayer,
@@ -13,19 +13,21 @@ import {
   placementOf,
   resolveRegion,
   singleImageUrl,
+  level0BaseTiles,
   tileSchemeOf,
   tilesForView,
+  smallerBaseWidths,
   type ImageInfo,
   type ImageLayer,
   type ImageServiceRef,
   type ImageRegion,
 } from '../../core';
 import { useAuth } from '../auth/authStore';
-import { useLocale, useTranslations } from '../env';
+import { useContentLocale, useTranslations } from '../env';
 import { rotatePoint, type StageInfo } from './ImageView';
 
-// Image API の深いズーム。info.json から「どの大きさの画像を、どの範囲だけ」取るかを決め、
-// 見えている範囲のタイルだけを <img> で並べる（依存なし・CSS の位置指定だけ）。
+// Deep zoom with the Image API. From info.json it decides which size of image to take and which part of it,
+// and lays out only the tiles in the visible area as <img> (no dependency; only CSS positioning).
 
 interface LoadedInfo {
   info: ImageInfo | null;
@@ -52,9 +54,9 @@ const loadInfo = (service: ImageServiceRef, withAuth: boolean, epoch: number): P
   return p;
 };
 
-type InfoState = { status: 'none' | 'loading' | 'error' } | { status: 'ready'; info: ImageInfo; json: unknown };
+export type InfoState = { status: 'none' | 'loading' | 'error' } | { status: 'ready'; info: ImageInfo; json: unknown };
 
-function useImageInfo(service: ImageServiceRef | undefined, withAuth: boolean, epoch: number): InfoState {
+export function useImageInfo(service: ImageServiceRef | undefined, withAuth: boolean, epoch: number): InfoState {
   const key = service ? `${imageInfoUrl(service)}#${withAuth ? epoch : 0}${withAuth ? 'c' : ''}` : null;
   const [res, setRes] = useState<{ key: string; info: ImageInfo | null; json: unknown } | null>(null);
   useEffect(() => {
@@ -92,6 +94,8 @@ export default function ImageLayerView({
   opacity = 1,
   onFailed,
   onLoaded,
+  onTilesPending,
+  showLoading = true,
 }: {
   layer: ImageLayer;
   canvasWidth: number;
@@ -102,9 +106,13 @@ export default function ImageLayerView({
   onFailed?: () => void;
   /** The image (the base image or one of its tiles) was read: clears an earlier failure, e.g. before signing in. */
   onLoaded?: () => void;
+  /** How many tiles for the current view have not come yet (0 once all are in). */
+  onTilesPending?: (count: number) => void;
+  /** Show the words while the image information is read (false when the parent shows its own sign). */
+  showLoading?: boolean;
 }) {
   const t = useTranslations('Viewer');
-  const locale = useLocale();
+  const locale = useContentLocale();
   // the probe the manifest declares; an info.json may declare one too (read once its first fetch is back)
   const [infoProbe, setInfoProbe] = useState<AuthProbeRef | undefined>();
   const probe = given.auth ?? infoProbe;
@@ -125,9 +133,25 @@ export default function ImageLayerView({
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   // the base image whose `full` request failed and is asked again as pixels (see below)
   const [retriedBase, setRetriedBase] = useState<string | null>(null);
+  // how many narrower widths have been tried for this base image (see `smallerBaseWidths`)
+  const [narrowed, setNarrowed] = useState<{ of: string; step: number } | null>(null);
+  // The tiles wait until the base image has come (or failed). Servers on HTTP/1.1 take 6 requests at a
+  // time, so a hundred tiles asked together hold the base image back and the picture shows late.
+  const [baseSettled, setBaseSettled] = useState(false);
+  // The base image that failed last. A failed <img> shows the browser's broken-image icon until the
+  // tiles cover it, so it is hidden. (Only on failure: a slow base image is still drawn as it comes.)
+  const [brokenBase, setBrokenBase] = useState<string | null>(null);
+  // base tiles of a level 0 service (see `level0BaseTiles`) that failed, by key
+  const [failedBaseTiles, setFailedBaseTiles] = useState<ReadonlySet<string>>(() => new Set());
+  // the same, at once (several tiles can fail before the next render)
+  const failedBaseRef = useRef(new Set<string>());
+  // tiles that have come (or failed), by key
+  const [settledTiles, setSettledTiles] = useState<ReadonlySet<string>>(() => new Set());
+  const settleTile = (key: string) => setSettledTiles((s) => (s.has(key) ? s : new Set(s).add(key)));
   const hidden = !!auth && !allowed && !location;
 
   if (state.status === 'loading') {
+    if (!showLoading) return null;
     return (
       <div className="absolute inset-0 grid place-items-center text-sm text-[var(--ds-fg)]">{t('imageLoading')}</div>
     );
@@ -193,20 +217,30 @@ export default function ImageLayerView({
 
   // the base image: the whole shown region, small
   const baseWidth = Math.min(region.w, Math.max(256, Math.ceil(region.w * place.k * (stage.stageW / canvasWidth) * dpr)), 1024);
+  // A static tile store (level 0, tiles but no sizes) has no small image of the whole: its coarsest tiles
+  // stand in for the base image.
+  const baseTiles = level0BaseTiles(service, info, region);
   const fullBase = fullRegion ? singleImageUrl(service, info, baseWidth) : null;
   // Some servers (e.g. the National Archives of Japan) answer 403 to the keyword `full` but serve the
   // same area given as pixels. When the `full` base image fails, ask once more with the explicit region.
   const retrying = fullBase !== null && retriedBase === fullBase;
-  const base = fullBase === null
-    ? imageRequestUrl(service, region, baseWidth)
-    : retrying
-      ? imageRequestUrl(service, { x: 0, y: 0, w: info.width, h: info.height }, baseWidth)
-      : fullBase;
+  const firstBase = fullBase ?? imageRequestUrl(service, region, baseWidth);
+  const narrower = smallerBaseWidths(info, region.w, baseWidth);
+  const step = narrowed?.of === firstBase ? narrowed.step : 0;
+  const base = step > 0
+    ? imageRequestUrl(service, region, narrower[step - 1])
+    : fullBase === null
+      ? firstBase
+      : retrying
+        ? imageRequestUrl(service, { x: 0, y: 0, w: info.width, h: info.height }, baseWidth)
+        : fullBase;
 
   // tiles for what is visible now
   let tiles: ReturnType<typeof tilesForView> = [];
   const scheme = tileSchemeOf(info);
-  if (scheme && stage.boxW > 0 && stage.stageW > 0) {
+  const baseTileKeys = baseTiles?.map((tile) => `${tile.key}:${epoch}`) ?? [];
+  const baseReady = baseTiles ? baseTileKeys.every((k) => settledTiles.has(k)) : baseSettled;
+  if (scheme && baseReady && stage.boxW > 0 && stage.stageW > 0) {
     const toCanvas = canvasWidth / stage.stageW;
     // the box seen from the stage: its centre turned back, and the bounds of the turned box
     const seen = (v: { scale: number; tx: number; ty: number }) => {
@@ -241,24 +275,87 @@ export default function ImageLayerView({
     const local = canvasRectToLayer(place, visibleCanvas);
     const visible = intersect({ x: local.x + region.x, y: local.y + region.y, w: local.w, h: local.h }, region);
     if (visible) {
-      tiles = tilesForView(service, info, scheme, screenPerSource, visible);
+      // nearest the middle of the view first: the browser asks for them in this order
+      const mx = visible.x + visible.w / 2;
+      const my = visible.y + visible.h / 2;
+      const away = (t: { x: number; y: number; w: number; h: number }) => Math.hypot(t.x + t.w / 2 - mx, t.y + t.h / 2 - my);
+      // the base tiles already draw the coarsest level: no second <img> of the same file
+      const drawn = new Set(baseTiles?.map((tile) => tile.url));
+      tiles = tilesForView(service, info, scheme, screenPerSource, visible)
+        .filter((tile) => !drawn.has(tile.url))
+        .sort((a, b) => away(a) - away(b));
     }
   }
 
+  const pending = tiles.filter((tile) => !settledTiles.has(`${tile.key}:${epoch}`)).length;
+  const baseSrc = bust(base, epoch);
+  const placeOf = (tile: { x: number; y: number; w: number; h: number }) => ({
+    left: pct((tile.x - region.x) / region.w),
+    top: pct((tile.y - region.y) / region.h),
+    width: pct(tile.w / region.w),
+    height: pct(tile.h / region.h),
+  });
+
   return (
     <div style={frame} data-auth-blurred={hidden || undefined}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {baseTiles ? (
+        baseTiles.map((tile, i) => {
+          const key = baseTileKeys[i];
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={key}
+              src={bust(tile.url, epoch)}
+              alt=""
+              draggable={false}
+              fetchPriority="high"
+              className="absolute"
+              data-base-tile=""
+              style={{ ...placeOf(tile), ...(failedBaseTiles.has(key) ? { visibility: 'hidden' as const } : {}) }}
+              onLoad={() => {
+                settleTile(key);
+                onLoaded?.();
+              }}
+              onError={() => {
+                settleTile(key);
+                const failed = failedBaseRef.current;
+                if (failed.has(key)) return;
+                failed.add(key);
+                setFailedBaseTiles(new Set(failed));
+                // the last of the base tiles failed: the image cannot be read (told once, as for the base image)
+                if (baseTileKeys.every((k) => failed.has(k))) onFailed?.();
+              }}
+            />
+          );
+        })
+      ) : (
+      // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={bust(base, epoch)}
+        src={baseSrc}
         alt=""
         draggable={false}
+        fetchPriority="high"
         className="absolute inset-0 w-full h-full"
-        onLoad={onLoaded}
+        style={brokenBase === baseSrc ? { visibility: 'hidden' } : undefined}
+        onLoad={() => {
+          setBaseSettled(true);
+          onLoaded?.();
+        }}
         onError={() => {
-          if (fullBase !== null && !retrying) setRetriedBase(fullBase);
-          else if (failedUrl !== base) onFailed?.();
+          setBrokenBase(baseSrc);
+          if (fullBase !== null && !retrying) {
+            setRetriedBase(fullBase);
+            return;
+          }
+          if (step < narrower.length) {
+            setNarrowed({ of: firstBase, step: step + 1 });
+            return;
+          }
+          setBaseSettled(true);
+          if (failedUrl !== base) onFailed?.();
         }}
       />
+      )}
       {tiles.map((tile) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -267,21 +364,30 @@ export default function ImageLayerView({
           alt=""
           draggable={false}
           className="absolute"
-          style={{
-            left: pct((tile.x - region.x) / region.w),
-            top: pct((tile.y - region.y) / region.h),
-            width: pct(tile.w / region.w),
-            height: pct(tile.h / region.h),
-          }}
+          style={placeOf(tile)}
           // a tile drawn means the image is there, even if the small base image failed
-          onLoad={onLoaded}
+          onLoad={() => {
+            settleTile(`${tile.key}:${epoch}`);
+            onLoaded?.();
+          }}
           onError={(e) => {
             e.currentTarget.style.display = 'none';
+            settleTile(`${tile.key}:${epoch}`);
           }}
         />
       ))}
+      {onTilesPending && <TellCount count={pending} onChange={onTilesPending} />}
     </div>
   );
+}
+
+/** Tells the parent a count after each change, and 0 when it goes away. */
+function TellCount({ count, onChange }: { count: number; onChange: (count: number) => void }) {
+  useEffect(() => {
+    onChange(count);
+  }, [count, onChange]);
+  useEffect(() => () => onChange(0), [onChange]);
+  return null;
 }
 
 /** The images of a Canvas, drawn in painting order. `onBaseFailed`: the first (bottom) image could not be read. */

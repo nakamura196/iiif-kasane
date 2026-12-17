@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 import ManifestInput from '@/components/Input';
 import PageContainer from '@/components/layout/PageContainer';
 import { SectionHeading, News, VideoEmbed } from '@nakamura196/react-ui';
-import { contentParam } from '@nakamura196/iiif-viewer/core';
+import { contentParam } from 'iiif-kasane/core';
 import { NEWS, NEWS_ON_HOME } from '@/lib/news';
 
 export default function HomeContent() {
@@ -36,8 +36,11 @@ export default function HomeContent() {
     { key: 'specPhysdim', href: 'https://iiif.io/api/annex/services/#physical-dimensions' },
     { key: 'specContentState', href: 'https://iiif.io/api/content-state/1.0/' },
     { key: 'specAuth', href: 'https://iiif.io/api/auth/2.0/' },
+    { key: 'specContentSearch', href: 'https://iiif.io/api/search/2.0/' },
+    { key: 'specDiscovery', href: 'https://iiif.io/api/discovery/1.0/' },
     { key: 'specGeoref', href: 'https://iiif.io/api/extension/georef/' },
     { key: 'specNavPlace', href: 'https://iiif.io/api/extension/navplace/' },
+    { key: 'specTextGranularity', href: 'https://iiif.io/api/extension/text-granularity/' },
     { key: 'specCuration', href: 'https://codh.rois.ac.jp/iiif/curation/' },
     // 研究段階のため公開ページには出さない（掲載の了承が得られたら戻す）
     // { key: 'specRegionTag', href: 'https://github.com/nakamura196/iiif-region-tag-extension' },

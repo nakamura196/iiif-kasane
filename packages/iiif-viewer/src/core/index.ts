@@ -1,8 +1,10 @@
-// Public API of @nakamura196/iiif-viewer/core: framework-free manifest reading.
+// Public API of iiif-kasane/core: framework-free manifest reading.
 export * from './services/containers';
 export * from './services/manifestConverter';
 export * from './services/manifestParser';
 export * from './services/paintedModels';
+export * from './services/contentLanguage';
+export * from './services/modelTransform';
 export * from './services/utils';
 export * from './services/upgradeV2';
 export * from './services/sharedServices';
@@ -15,6 +17,7 @@ export * from './thumbnail';
 export * from './georefOverlay';
 export * from './vtt';
 export * from './youtube';
+export * from './vimeo';
 export * from './types/iiif';
 export * from './types/main';
 export * from './contentState';

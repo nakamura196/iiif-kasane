@@ -1,41 +1,41 @@
 import { Canvas, useThree, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html, Environment } from '@react-three/drei';
+import { OrbitControls, Html } from '@react-three/drei';
+import SceneEnvironment from './SceneEnvironment';
 import { Suspense, useEffect, useState, useRef, useImperativeHandle, forwardRef, useCallback, useMemo } from 'react';
 import Scene, { type PlacedModel, type ViewHandle } from '../three/Scene';
 import ModelErrorBoundary from './ModelErrorBoundary';
 import { useAtom, useAtomValue } from 'jotai';
-import { manifestAtom, measuringAtom, modelAnimationAtom, modelRadiusAtom, sceneIdAtom } from '../atoms';
+import { manifestAtom, measuringAtom, modelAnimationAtom, modelRadiusAtom, sceneIdAtom, showGridAtom } from '../atoms';
 import { sceneCamerasOf, sceneSpatialScaleOf } from '../../core';
 import { nextZoomDistance, zoomLimitsFor } from '../../core';
 import { labelIn } from '../../core';
 import { useProgress } from '@react-three/drei';
 import { useTheme } from '../env';
-import { useLocale, useTranslations } from '../env';
+import { useContentLocale, useTranslations } from '../env';
 import * as THREE from 'three';
+import { Spinner } from '../layout/Loading';
 import type { OrbitControls as OrbitControlsType } from 'three-stdlib';
 
-// MapLibre風のイージング関数
+// MapLibre-like easing function
 const easeOutCubic = (t: number): number => {
   return 1 - Math.pow(1 - t, 3);
 };
-// ローディングコンポーネント
+// Loading component
 const LoadingScreen = ({ loadingText }: { loadingText: string }) => {
   const { progress, total, loaded } = useProgress();
 
   return (
     <Html center>
-      <div className="flex flex-col items-center bg-white/80 dark:bg-gray-800/80 p-6 rounded-lg backdrop-blur-sm">
-        <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-        <div className="text-gray-700 dark:text-gray-300 font-medium mb-2">
-          {loadingText}
-        </div>
-        <div className="w-48 bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 mb-2">
+      <div className="flex flex-col items-center gap-3 rounded-lg bg-[var(--ds-surface)]/80 px-6 py-5 backdrop-blur-sm" role="status">
+        <Spinner />
+        <div className="text-sm text-[var(--ds-fg)]">{loadingText}</div>
+        <div className="w-48 bg-[var(--ds-border)] rounded-full h-1.5">
           <div
-            className="bg-blue-500 h-2.5 rounded-full transition-all duration-300"
+            className="bg-[var(--ds-primary)] h-1.5 rounded-full transition-all duration-300"
             style={{ width: `${progress}%` }}
           ></div>
         </div>
-        <div className="text-sm text-gray-500 dark:text-gray-400">
+        <div className="text-xs text-[var(--ds-fg-muted)]">
           {Math.round(progress)}% ({(loaded / 1024 / 1024).toFixed(2)}MB /{' '}
           {(total / 1024 / 1024).toFixed(2)}MB)
         </div>
@@ -44,7 +44,7 @@ const LoadingScreen = ({ loadingText }: { loadingText: string }) => {
   );
 };
 
-// カメラズーム制御用のコンポーネント（MapLibre風スムーズズーム）
+// Component for camera zoom control (MapLibre-like smooth zoom)
 interface CameraControllerProps {
   controlsRef: React.RefObject<OrbitControlsType | null>;
 }
@@ -56,8 +56,8 @@ interface ZoomAnimation {
   targetDistance: number;
 }
 
-const ZOOM_DURATION = 300; // ミリ秒
-const ZOOM_FACTOR = 0.3; // ズーム量（割合）
+const ZOOM_DURATION = 300; // milliseconds
+const ZOOM_FACTOR = 0.3; // zoom amount (a fraction)
 
 const CameraController = forwardRef<{ zoomIn: () => void; zoomOut: () => void }, CameraControllerProps>(
   ({ controlsRef }, ref) => {
@@ -66,7 +66,7 @@ const CameraController = forwardRef<{ zoomIn: () => void; zoomOut: () => void },
     const targetRef = useRef(new THREE.Vector3(0, 0, 0));
     const modelRadius = useAtomValue(modelRadiusAtom);
 
-    // アニメーションフレーム処理
+    // animation frame handling
     useFrame(() => {
       if (!zoomAnimationRef.current || !controlsRef.current) return;
 
@@ -75,22 +75,22 @@ const CameraController = forwardRef<{ zoomIn: () => void; zoomOut: () => void },
       const progress = Math.min(elapsed / duration, 1);
       const easedProgress = easeOutCubic(progress);
 
-      // OrbitControlsのターゲットを取得
+      // get the target of OrbitControls
       const target = controlsRef.current.target;
       targetRef.current.copy(target);
 
-      // カメラからターゲットへの方向ベクトル
+      // direction vector from the camera to the target
       const direction = new THREE.Vector3();
       direction.subVectors(camera.position, targetRef.current).normalize();
 
-      // 現在の距離を補間
+      // interpolate the current distance
       const currentDistance = startDistance + (targetDistance - startDistance) * easedProgress;
 
-      // カメラ位置を更新
+      // update the camera position
       camera.position.copy(targetRef.current).addScaledVector(direction, currentDistance);
       controlsRef.current.update();
 
-      // アニメーション完了
+      // animation finished
       if (progress >= 1) {
         zoomAnimationRef.current = null;
       }
@@ -102,7 +102,7 @@ const CameraController = forwardRef<{ zoomIn: () => void; zoomOut: () => void },
       const target = controlsRef.current.target;
       const currentDistance = camera.position.distanceTo(target);
 
-      // 模型の大きさに合わせた距離の制限（単位が mm でも m でも効くように）
+      // limit the distance to the size of the model (so that it works whether the unit is mm or m)
       const targetDistance = nextZoomDistance(currentDistance, zoomIn, ZOOM_FACTOR, zoomLimitsFor(modelRadius ?? 1));
 
       zoomAnimationRef.current = {
@@ -143,14 +143,15 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
   const cameraControllerRef = useRef<{ zoomIn: () => void; zoomOut: () => void }>(null);
   const viewRef = useRef<ViewHandle>(null);
   const [autoRotate, setAutoRotate] = useState(false);
+  const [showGrid, setShowGrid] = useAtom(showGridAtom);
   const [manifest] = useAtom(manifestAtom);
   const sceneId = useAtomValue(sceneIdAtom);
   const [animation, setAnimation] = useAtom(modelAnimationAtom);
-  const locale = useLocale();
-  // 実寸（spatialScale）が分かる Scene だけ「測る」ボタンを出す
+  const locale = useContentLocale();
+  // show the "measure" button only for a Scene whose real size (spatialScale) is known
   const canMeasure = useMemo(() => !!sceneSpatialScaleOf(manifest, sceneId), [manifest, sceneId]);
   const [measuring, setMeasuring] = useAtom(measuringAtom);
-  // 別の Scene に移ったら、測るを切る（点も消える）
+  // when moving to another Scene, turn measuring off (the points go too)
   useEffect(() => {
     if (!canMeasure) setMeasuring(false);
   }, [canMeasure, setMeasuring]);
@@ -198,7 +199,7 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
         }}
         gl={{
           antialias: true,
-          // Voyager並みの質感に：物理ベースのフィルミックなトーンマッピング
+          // physically based filmic tone mapping, for a Voyager-like quality
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1,
         }}
@@ -228,12 +229,11 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
             autoRotate={autoRotate}
           />
           <CameraController ref={cameraControllerRef} controlsRef={controlsRef} />
-          <gridHelper args={[10, 10, isDark ? 0x374151 : 0x9ca3af, isDark ? 0x1f2937 : 0xe5e7eb]} />
-          {/* IBL(環境マップ)で PBR マテリアルに反射・陰影を与える＝Voyagerに近い質感の主因。
-              背景は差し替えず(テーマ色を維持)、ライティングのみ利用。 */}
-          <Environment preset="city" background={false} environmentIntensity={isDark ? 0.6 : 1} />
-          {/* フラットな環境光は最小限に(IBLと二重に効くと白飛びするため)、
-              directional は陰影の方向づけ用のキーライトとして残す。 */}
+          {/* IBL (environment map) gives reflections and shading to PBR materials = the main reason for a Voyager-like quality.
+              The background is not replaced (the theme color stays); only the lighting is used. */}
+          <SceneEnvironment isDark={isDark} />
+          {/* Keep the flat ambient light to a minimum (with IBL it would double up and blow out to white),
+              leave the directional light as a key light that gives the shading a direction. */}
           <ambientLight intensity={isDark ? 0.15 : 0.25} />
           <directionalLight position={[10, 10, 5]} intensity={isDark ? 0.5 : 0.7} />
         </Suspense>
@@ -246,7 +246,7 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
           </div>
         </div>
       )}
-      {/* ズームボタン（MapLibre GL風） */}
+      {/* Zoom buttons (MapLibre GL-like) */}
       <div className="absolute top-4 right-4 z-10 flex flex-col rounded overflow-hidden shadow">
         <button
           onClick={handleZoomIn}
@@ -267,7 +267,7 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
           </svg>
         </button>
       </div>
-      {/* 視点ボタン: ズームの下に、汎用の 3 つと、マニフェストのカメラごとに 1 つ */}
+      {/* Viewpoint buttons: below the zoom, three general ones and one for each camera of the manifest */}
       <div className="absolute top-[78px] right-4 z-10 flex flex-col items-end gap-2 max-w-[min(14rem,calc(100%-2rem))]">
         <div className="flex flex-col rounded overflow-hidden shadow">
           <button
@@ -287,9 +287,19 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
           </button>
           <button
             onClick={() => viewRef.current?.top()}
-            className={`${VIEW_BUTTON} ${VIEW_BUTTON_IDLE} ${canMeasure ? 'border-b border-gray-200 dark:border-gray-600' : ''}`}
+            className={`${VIEW_BUTTON} ${VIEW_BUTTON_IDLE} border-b border-gray-200 dark:border-gray-600`}
           >
             {t('topView')}
+          </button>
+          <button
+            onClick={() => setShowGrid((v) => !v)}
+            aria-pressed={showGrid}
+            title={t('gridHint')}
+            className={`${VIEW_BUTTON} ${canMeasure ? 'border-b border-gray-200 dark:border-gray-600' : ''} ${
+              showGrid ? 'bg-blue-600 text-white hover:bg-blue-700' : VIEW_BUTTON_IDLE
+            }`}
+          >
+            {t('grid')}
           </button>
           {canMeasure && (
             <button
@@ -333,7 +343,7 @@ const CanvasComponent = ({ glbUrl, extraModels, attribution }: CanvasComponentPr
           </div>
         )}
       </div>
-      {/* Attribution（MapLibre GL風） */}
+      {/* Attribution (MapLibre GL-like) */}
       {attribution && (
         <div className="absolute bottom-3 right-3 z-10 bg-white/90 dark:bg-gray-800/90 px-3 py-1.5 text-sm text-gray-800 dark:text-gray-200 rounded shadow-sm font-medium">
           {attribution}

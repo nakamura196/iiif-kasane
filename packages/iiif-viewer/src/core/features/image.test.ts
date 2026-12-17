@@ -14,17 +14,20 @@ import {
   rotationFromCss,
   serviceFromImageUrl,
   singleImageUrl,
+  level0BaseTiles,
+  smallerBaseWidths,
   thumbnailUrlOf,
   tileSchemeOf,
   tilesCovering,
   tilesForView,
+  mergedScheme,
   type CanvasImages,
 } from './image';
 
 // Cookbook recipes (Presentation 3), saved from iiif.io on 2026-10-12.
 const manifest = (n: string): { items: unknown[]; thumbnail?: unknown } =>
   JSON.parse(readFileSync(fileURLToPath(new URL(`./__fixtures__/${n}.json`, import.meta.url)), 'utf8'));
-const canvases = (n: string): CanvasImages[] => manifest(n).items.map(canvasImagesOf);
+const canvases = (n: string): CanvasImages[] => manifest(n).items.map((c: unknown) => canvasImagesOf(c));
 const first = (n: string): CanvasImages => canvases(n)[0];
 const layerOf = (c: CanvasImages, p = 0, o = 0) => c.paintings[p].options[o].layer!;
 
@@ -217,11 +220,91 @@ describe('tiles', () => {
     expect(tilesForView(service, big, scheme, 0.43, { x: 0, y: 0, w: 2000, h: 1500 })[0].key).toBe('2/0/0');
   });
 
+  it('asks for 2 x 2 declared tiles at once on servers that cut any region', () => {
+    // the University of Tokyo's server: level 2, 512 px tiles, 7442 x 5592
+    const ut = parseImageInfo({
+      '@context': 'http://iiif.io/api/image/2/context.json',
+      '@id': 'https://h/i',
+      width: 7442,
+      height: 5592,
+      profile: ['http://iiif.io/api/image/2/level2.json'],
+      tiles: [{ width: 512, height: 512, scaleFactors: [1, 2, 4, 8, 16] }],
+    })!;
+    const scheme = tileSchemeOf(ut)!;
+    const view = { x: 0, y: 0, w: 6600, h: 5000 };
+    // 13 x 10 = 130 declared tiles become 7 x 5 = 35 requests of the same sharpness
+    const tiles = tilesForView(service, ut, scheme, 1, view);
+    expect(tiles).toHaveLength(35);
+    expect(tiles[0].key).toBe('m1/0/0');
+    expect(tiles[0].url).toBe('https://h/i/0,0,1024,1024/1024,/0/default.jpg');
+    // a view of a few tiles keeps the declared ones
+    expect(tilesForView(service, ut, scheme, 1, { x: 0, y: 0, w: 1000, h: 1000 })[0].key).toBe('1/0/0');
+    // not on level 0, nor beyond the server's maxWidth
+    expect(tilesForView(service, { ...ut, level: 0 }, scheme, 1, view)).toHaveLength(130);
+    expect(mergedScheme({ ...ut, maxWidth: 800 }, scheme)).toBeNull();
+    expect(mergedScheme(ut, { width: 1024, height: 1024 })).toBeNull();
+  });
+
+  it('parseImageInfo reads maxWidth from the v2 profile and the v3 info.json', () => {
+    const v2 = parseImageInfo({ '@id': 'https://h/i', width: 10, height: 10, profile: ['level2', { maxWidth: 800 }] })!;
+    expect([v2.maxWidth, v2.maxHeight, v2.maxArea]).toEqual([800, 800, undefined]);
+    const v3 = parseImageInfo({ width: 10, height: 10, profile: 'level2', maxArea: 1000000 })!;
+    expect([v3.maxWidth, v3.maxArea]).toEqual([undefined, 1000000]);
+  });
+
   it('level 0 without tiles: a listed size, never a region', () => {
     const l0 = { ...info, level: 0, tiles: [], sizes: [{ width: 500, height: 375 }, { width: 1000, height: 750 }] };
     expect(tileSchemeOf(l0)).toBeNull();
     expect(singleImageUrl(service, l0, 600)).toBe('https://h/i/full/1000,750/0/default.jpg');
     expect(singleImageUrl(service, l0, 5000)).toBe('https://h/i/full/1000,750/0/default.jpg');
+  });
+
+  // A static tile store (projektemacher.org): level 0, tiles, no sizes. Asking for a width of the whole
+  // (`full/3509,`) is a resize the store does not have and answers 404, which showed a broken image.
+  const store = { width: 3509, height: 2506, version: 2 as const, level: 0, tiles: [{ width: 512, height: 512, scaleFactors: [1, 2, 4] }], sizes: [] };
+  const all = { x: 0, y: 0, w: 3509, h: 2506 };
+  const v2 = { id: 'https://h/i', version: 2 as const };
+
+  it('level 0 without sizes: the whole image by keyword, never a width', () => {
+    expect(singleImageUrl(v2, store, 600)).toBe('https://h/i/full/full/0/default.jpg');
+    expect(singleImageUrl({ id: 'https://h/i', version: 3 }, { ...store, version: 3 }, 600)).toBe('https://h/i/full/max/0/default.jpg');
+    expect(singleImageUrl({ id: 'https://h/i', version: 1 }, { ...store, version: 1 }, 600)).toBe('https://h/i/full/full/0/native.jpg');
+  });
+
+  it('level 0 without sizes: the coarsest tiles are the base image', () => {
+    const base = level0BaseTiles(v2, store, all)!;
+    expect(base.map((t) => t.url)).toEqual([
+      'https://h/i/0,0,2048,2048/512,/0/default.jpg',
+      'https://h/i/2048,0,1461,2048/366,/0/default.jpg',
+      'https://h/i/0,2048,2048,458/512,/0/default.jpg',
+      'https://h/i/2048,2048,1461,458/366,/0/default.jpg',
+    ]);
+    // they cover the image exactly
+    expect(base.reduce((a, t) => a + t.w * t.h, 0)).toBe(3509 * 2506);
+  });
+
+  it('level 0 in Image API 3: the tiles use the canonical w,h size', () => {
+    const v3 = { id: 'https://h/i', version: 3 as const };
+    const base = level0BaseTiles(v3, { ...store, version: 3 }, all)!;
+    expect(base[1].url).toBe('https://h/i/2048,0,1461,2048/366,512/0/default.jpg');
+  });
+
+  it('level0BaseTiles: a large store still gets coarse tiles, not the whole image at full size', () => {
+    // 12000 x 9000 with a 2048 px coarsest span: 6 x 5 tiles
+    expect(level0BaseTiles(v2, { ...store, width: 12000, height: 9000 }, { x: 0, y: 0, w: 12000, h: 9000 })).toHaveLength(30);
+  });
+
+  it('level0BaseTiles: a region ending on a tile edge does not take the next tile', () => {
+    expect(level0BaseTiles(v2, store, { x: 0, y: 0, w: 2048, h: 2048 })!.map((t) => t.key)).toEqual(['base:4/0/0']);
+  });
+
+  it('level0BaseTiles: not when the service has sizes or cuts regions, or would need too many tiles', () => {
+    expect(level0BaseTiles(v2, { ...store, sizes: [{ width: 877, height: 626 }] }, all)).toBeNull();
+    expect(level0BaseTiles(v2, { ...store, level: 1 }, all)).toBeNull();
+    expect(level0BaseTiles(v2, { ...store, tiles: [] }, all)).toBeNull();
+    expect(level0BaseTiles(v2, { ...store, tiles: [{ width: 256, height: 256, scaleFactors: [1] }] }, all)).toBeNull();
+    // a region outside the image: no tile, so not an empty list that reads as "all failed"
+    expect(level0BaseTiles(v2, store, { x: 4000, y: 0, w: 100, h: 100 })).toBeNull();
   });
 
   it('level 1 without tiles: 512 px tiles at powers of two', () => {
@@ -262,5 +345,114 @@ describe('placement', () => {
     const corner = canvasRectToLayer(p, { x: 0, y: 0, w: 10, h: 10 });
     expect(corner.x).toBeCloseTo(0);
     expect(corner.y + corner.h).toBeCloseTo(2105);
+  });
+});
+
+describe('smallerBaseWidths', () => {
+  const info = (over: object) => ({ version: 2, width: 2000, height: 1409, level: 2, sizes: [], tiles: [{ width: 512, height: 512, scaleFactors: [1, 2, 4, 8, 16] }], ...over }) as Parameters<typeof smallerBaseWidths>[0];
+
+  it('goes down the levels of the service, the largest first', () => {
+    expect(smallerBaseWidths(info({}), 2000, 1024)).toEqual([1000, 500, 250]);
+  });
+
+  it('skips the widths that are not narrower than what already failed', () => {
+    expect(smallerBaseWidths(info({}), 2000, 500)).toEqual([250, 125]);
+  });
+
+  it('does not round a level up to a sharper one', () => {
+    expect(smallerBaseWidths(info({ tiles: [{ width: 512, height: 512, scaleFactors: [1, 4] }] }), 2003, 1024)).toEqual([500]);
+  });
+
+  it('has nothing to offer on a level 0 service', () => {
+    expect(smallerBaseWidths(info({ level: 0, tiles: [] }), 2000, 1024)).toEqual([]);
+  });
+});
+
+describe('canvasImagesOf: Auth 2.0 locale', () => {
+  const bilingualCanvas = {
+    id: 'https://example.org/canvas/1',
+    type: 'Canvas',
+    width: 1000,
+    height: 800,
+    items: [
+      {
+        id: 'https://example.org/canvas/1/page',
+        type: 'AnnotationPage',
+        items: [
+          {
+            id: 'https://example.org/canvas/1/page/1',
+            type: 'Annotation',
+            motivation: 'painting',
+            body: {
+              id: 'https://example.org/img/full/max/0/default.jpg',
+              type: 'Image',
+              width: 1000,
+              height: 800,
+              service: [
+                {
+                  id: 'https://example.org/img',
+                  type: 'ImageService3',
+                  profile: 'level2',
+                  service: [
+                    {
+                      id: 'https://example.org/probe',
+                      type: 'AuthProbeService2',
+                      errorHeading: { en: ['Unavailable'], ja: ['表示できません'] },
+                      errorNote: { en: ['Access denied.'], ja: ['閲覧権限がありません。'] },
+                      service: [
+                        {
+                          id: 'https://example.org/login',
+                          type: 'AuthAccessService2',
+                          profile: 'active',
+                          label: { en: ['Log in'], ja: ['ログイン'] },
+                          heading: { en: ['Sign in required'], ja: ['ログインが必要です'] },
+                          note: { en: ['Please sign in.'], ja: ['サインインしてください。'] },
+                          confirmLabel: { en: ['Proceed to login'], ja: ['ログインへ進む'] },
+                          service: [
+                            { id: 'https://example.org/token', type: 'AuthAccessTokenService2' },
+                            {
+                              id: 'https://example.org/logout',
+                              type: 'AuthLogoutService2',
+                              label: { en: ['Log out'], ja: ['ログアウト'] },
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            target: 'https://example.org/canvas/1',
+          },
+        ],
+      },
+    ],
+  };
+
+  it('reads Auth 2.0 labels in the requested locale (and defaults to en)', () => {
+    const en = canvasImagesOf(bilingualCanvas);
+    expect(en.paintings[0].options[0].layer?.auth?.access[0]).toMatchObject({
+      heading: 'Sign in required',
+      note: 'Please sign in.',
+      confirmLabel: 'Proceed to login',
+      logout: { label: 'Log out' },
+    });
+    expect(en.paintings[0].options[0].layer?.auth).toMatchObject({
+      errorHeading: 'Unavailable',
+      errorNote: 'Access denied.',
+    });
+
+    const ja = canvasImagesOf(bilingualCanvas, 'ja');
+    expect(ja.paintings[0].options[0].layer?.auth?.access[0]).toMatchObject({
+      heading: 'ログインが必要です',
+      note: 'サインインしてください。',
+      confirmLabel: 'ログインへ進む',
+      logout: { label: 'ログアウト' },
+    });
+    expect(ja.paintings[0].options[0].layer?.auth).toMatchObject({
+      errorHeading: '表示できません',
+      errorNote: '閲覧権限がありません。',
+    });
   });
 });

@@ -15,7 +15,7 @@ export default function NewsListContent() {
     <CommonLayout>
       <PageContainer className="space-y-8">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('heading')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('heading')}</h1>
           <p className="mt-2 text-sm text-[var(--ds-fg-muted)]">{t('listLead')}</p>
         </div>
         {/* 見た目はトップのお知らせ（react-ui の News）とそろえる。見出しは h1 にしたいので一覧だけ自前で書く */}

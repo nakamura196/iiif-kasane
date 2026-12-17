@@ -1,7 +1,7 @@
 {
-  "name": "@nakamura196/iiif-viewer",
-  "version": "0.1.4",
-  "description": "IIIF viewer building blocks: React components, framework-free core, and the <iiif-viewer> tag.",
+  "name": "iiif-kasane",
+  "version": "0.6.0",
+  "description": "IIIF viewer building blocks: React components, framework-free core, and the <iiif-kasane> tag.",
   "license": "MIT",
   "author": "Satoru Nakamura",
   "repository": {
@@ -35,12 +35,19 @@
       "types": "./dist/types/core/index.d.ts",
       "default": "./dist/lib/core.js"
     },
-    "./element": "./dist/iiif-viewer.js",
+    "./scene": {
+      "types": "./dist/types/react/scene.d.ts",
+      "default": "./dist/lib/scene.js"
+    },
+    "./element": "./dist/iiif-kasane.js",
     "./style.css": "./dist/style.css",
     "./package.json": "./package.json"
   },
   "sideEffects": [
+    "./dist/iiif-kasane.js",
     "./dist/iiif-viewer.js",
+    "./dist/lib/scene.js",
+    "./src/react/scene.ts",
     "*.css"
   ],
   "peerDependencies": {
@@ -50,14 +57,31 @@
     "jotai": "^2.12.5",
     "react": "^19",
     "react-dom": "^19",
-    "three": "^0.178.0 || ^0.186.0",
+    "three": "^0.178.0 || ^0.186.0 || ^0.187.0",
     "three-stdlib": "^2.36.0"
   },
+  "peerDependenciesMeta": {
+    "@react-three/drei": {
+      "optional": true
+    },
+    "@react-three/fiber": {
+      "optional": true
+    },
+    "gsap": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    },
+    "three-stdlib": {
+      "optional": true
+    }
+  },
   "dependencies": {
-    "@iiif/parser": "4.0.3"
+    "@iiif/parser": "4.0.7"
   },
   "devDependencies": {
-    "vite": "8.3.4"
+    "vite": "8.3.7"
   },
   "publishConfig": {
     "access": "public"

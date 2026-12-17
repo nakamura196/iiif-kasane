@@ -17,8 +17,7 @@
     "filteredCount": "{total}件中 {shown}件",
     "images": "画像",
     "relatedImages": "関連する資料",
-    "clearFilter": "絞り込みを解除",
-    "showOnModel": "3D に表示"
+    "clearFilter": "絞り込みを解除"
   },
   "SidePanel": {
     "open": "説明を開く",
@@ -56,6 +55,8 @@
     "pauseAnimation": "止める",
     "fitAll": "全体",
     "topView": "上",
+    "grid": "格子",
+    "gridHint": "床に目安の格子を出す（1 マスは模型の単位で 10 の累乗）",
     "cameras": "マニフェストの視点",
     "camera": "視点",
     "loadingManifest": "マニフェストを読み込み中...",

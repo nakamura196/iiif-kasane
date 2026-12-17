@@ -9,12 +9,17 @@
 // the behavior just shows the first, light one.
 
 import type { SceneV4 } from '../types/iiif';
+import { transformMatrixOf } from './modelTransform';
+import { keysInOrder } from './contentLanguage';
 
 export interface ModelOption {
   url: string;
   label: unknown; // IIIF language map or string, as in the manifest
   // the Model resource as written in the manifest (its services, e.g. an AuthProbeService2)
   body: unknown;
+  // the body's `transform` list (a SpecificResource around the Model) as one 4x4 matrix,
+  // column-major (three.js Matrix4.elements order); absent when the Model is painted as it is
+  matrix?: number[];
 }
 
 export interface PaintedModel {
@@ -36,8 +41,16 @@ const asList = (v: unknown): unknown[] => (Array.isArray(v) ? v : v == null ? []
 
 const isPainting = (anno: Json) => asList(anno.motivation).includes('painting');
 
+// A Model, or a SpecificResource whose source is a Model and whose `transform` list
+// scales, rotates or moves it before it is placed (Presentation 4.0).
 const modelOption = (body: unknown): ModelOption | null => {
   const b = body as Json | undefined;
+  if (b?.type === 'SpecificResource') {
+    const inner = modelOption(asList(b.source)[0]);
+    if (!inner) return null;
+    const matrix = transformMatrixOf(b.transform);
+    return { ...inner, label: b.label ?? inner.label, ...(matrix ? { matrix } : {}) };
+  }
   if (b?.type !== 'Model' || typeof b.id !== 'string') return null;
   return { url: b.id, label: b.label, body };
 };
@@ -94,12 +107,12 @@ export const chosenUrl = (model: PaintedModel, choices: Record<string, number>):
 export const upgradeUrl = (model: PaintedModel, choices: Record<string, number>): string | null =>
   model.progressive && choices[model.id] === undefined ? model.options[model.options.length - 1].url : null;
 
-// A IIIF label in the reader's language: the locale, then "none", then "en", then any.
+// A IIIF label in the reader's language: the locale (or the content language, then the locale; see contentLanguage.ts), then "none", then "en", then any.
 export const labelIn = (label: unknown, locale: string): string => {
   if (typeof label === 'string') return label;
   if (!label || typeof label !== 'object') return '';
   const map = label as Record<string, unknown>;
-  for (const lang of [locale, 'none', 'en', ...Object.keys(map)]) {
+  for (const lang of keysInOrder(map, locale)) {
     const v = map[lang];
     if (Array.isArray(v) && v.length > 0) return v.map(String).join(' ');
     if (typeof v === 'string') return v;

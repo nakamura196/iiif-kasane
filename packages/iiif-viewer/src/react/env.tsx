@@ -1,6 +1,9 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
+import { useAtomValue } from 'jotai';
+import { contentLocale } from '../core/services/contentLanguage';
+import { contentLanguageAtom } from './internalState';
 import { messages as bundled, type ViewerMessages } from './messages';
 
 export type ViewerLocale = 'ja' | 'en';
@@ -10,6 +13,8 @@ interface Env {
   locale: string;
   messages: ViewerMessages;
   resolvedTheme: ResolvedTheme;
+  /** Lighting of the 3D view; see SceneEnvironmentOption. Undefined means the built-in one. */
+  environment?: string;
 }
 
 // Without a provider the viewer still works: Japanese, light.
@@ -21,12 +26,18 @@ export function ViewerEnv({
   locale = 'ja',
   messages,
   resolvedTheme = 'light',
+  environment,
   children,
 }: {
   locale?: string;
   /** Defaults to the messages bundled with the package for `locale`. */
   messages?: ViewerMessages;
   resolvedTheme?: ResolvedTheme;
+  /**
+   * Lighting of the 3D view: "built-in" (default, no network request), "none", a drei preset
+   * name (fetched from raw.githack.com), or the URL of an .hdr / .exr file.
+   */
+  environment?: string;
   children: ReactNode;
 }) {
   const value = useMemo<Env>(
@@ -34,8 +45,9 @@ export function ViewerEnv({
       locale,
       messages: messages ?? (locale === 'en' ? bundled.en : bundled.ja),
       resolvedTheme,
+      environment,
     }),
-    [locale, messages, resolvedTheme],
+    [locale, messages, resolvedTheme, environment],
   );
   return <EnvContext.Provider value={value}>{children}</EnvContext.Provider>;
 }
@@ -64,7 +76,23 @@ export function useLocale(): string {
   return useContext(EnvContext).locale;
 }
 
+/**
+ * The locale string for reading a resource's own text (labels, metadata, annotation bodies): the language the
+ * reader chose for the content, then the UI locale. Without a choice it is the UI locale itself. Use `useLocale()`
+ * for the UI (dates, the viewer's own messages).
+ */
+export function useContentLocale(): string {
+  const locale = useLocale();
+  const chosen = useAtomValue(contentLanguageAtom);
+  return contentLocale(locale, chosen);
+}
+
 /** Same shape as next-themes' useTheme, reduced to what the viewer reads. */
 export function useTheme(): { resolvedTheme: ResolvedTheme } {
   return { resolvedTheme: useContext(EnvContext).resolvedTheme };
+}
+
+/** The 3D lighting chosen for this viewer (undefined: the built-in one). */
+export function useSceneEnvironment(): string | undefined {
+  return useContext(EnvContext).environment;
 }

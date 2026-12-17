@@ -3,31 +3,51 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { memo, useCallback, useDeferredValue, useLayoutEffect, useMemo, useRef } from 'react';
 import {
-  annotationSearchText,
-  bboxOf,
+  annotationsOfSelection,
   groupByRegion,
+  isSearchHit,
   labelIn,
-  matchesSearchTerms,
+  matchesCanvasAnnotation,
+  narrowByKindAndUnit,
   pickBodies,
+  presentCanvasTags,
   pointPercent,
   regionBoxPercent,
   sanitizeAnnotationHtml,
   searchTerms,
+  selectedHitOf,
+  selectionKeyOf,
   type CanvasAnnotation,
   type RegionGroup,
   type StyleDeclarations,
 } from '../../core';
-import { manifestAtom } from '../atoms';
-import { useLocale } from '../env';
-import { canvasAnnotationGranularityAtom, canvasAnnotationQueryAtom, selectedCanvasAnnotationAtom } from './canvasAnnotationState';
+import { manifestAtom, showAnnotationsAtom } from '../atoms';
+import { useContentLocale } from '../env';
+import {
+  canvasAnnotationGranularityAtom,
+  canvasAnnotationKindsAtom,
+  canvasAnnotationQueryAtom,
+  canvasAnnotationTagsAtom,
+  selectedCanvasAnnotationAtom,
+} from './canvasAnnotationState';
 import { storyFrameAtom, storyOpenAtom } from './storyState';
-import { DOM_MARK_LIMIT, boxOfRegion, overlaps, pixelsPerUnit, visibleBoxOf, type Box } from './annotationMarks';
+import {
+  DOM_MARK_LIMIT,
+  annotationNumbers,
+  boxOfRegion,
+  numberSideOf,
+  type NumberSide,
+  overlaps,
+  pixelsPerUnit,
+  visibleBoxOf,
+  type Box,
+} from './annotationMarks';
 import type { Overlay, OverlayProps } from './types';
 import { useCanvasAnnotations } from './useCanvasAnnotations';
 
 const plain = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
-// 領域の面積（小さい物を手前に置くための並べ替え用）
+// Area of the region (used for sorting so smaller ones go in front)
 const areaOf = (a: CanvasAnnotation): number => {
   const r = a.region;
   if (r.type === 'rect') return r.w * r.h;
@@ -37,38 +57,128 @@ const areaOf = (a: CanvasAnnotation): number => {
 
 const STROKE = '#2563eb';
 
-// 画像の上に、Canvas 上の注釈の領域を重ねる。位置は Canvas 座標の割合で置く（画像と同じ大きさの層の中）。
-// Canvas 全体への注釈は枠を描かない（右パネルにだけ出る）。
+// The gap between a box and its number, in screen pixels.
+const NUMBER_GAP = 2;
+// How close (percent of the Canvas) a box may come to the top or left edge and still get its number outside.
+const EDGE_ROOM = 3;
+
+// The number of a mark (the same number as its card in the list). It keeps its size on screen at any zoom.
+// A point's number sits on the point. A box's number sits outside the box, so that it does not cover what the box
+// marks: above a tall box, centred, and to the left of a wide or square one, centred (numberSideOf).
+function NumberBadge({
+  n,
+  selected,
+  box,
+  side,
+  onSelect,
+}: {
+  n: number;
+  selected: boolean;
+  /** The box in percent of the Canvas; a point has no width or height. */
+  box: { left: number; top: number; width?: number; height?: number };
+  /** The side of a box (from its size in Canvas units, as percents of the two axes do not compare); none for a point. */
+  side?: NumberSide;
+  /** Selects the mark, as a click on its box does (the number stands for the box). */
+  onSelect: (e: { stopPropagation: () => void }) => void;
+}) {
+  const w = box.width ?? 0;
+  const h = box.height ?? 0;
+  // With no room outside (a box at the edge of the Canvas), the number goes just inside the box instead, so that
+  // the viewport does not cut it off.
+  const inside = (side === 'top' && box.top < EDGE_ROOM) || (side === 'left' && box.left < EDGE_ROOM);
+  // The anchor is a point of the box's edge; the badge is moved off it by its own size (translate, inside the scale,
+  // so the gap stays NUMBER_GAP pixels on screen) and scaled around the anchor (transform-origin 0 0).
+  const anchor =
+    side === 'top'
+      ? {
+          left: box.left + w / 2,
+          top: box.top,
+          shift: inside ? `translate(-50%, ${NUMBER_GAP}px)` : `translate(-50%, calc(-100% - ${NUMBER_GAP}px))`,
+        }
+      : side === 'left'
+        ? {
+            left: box.left,
+            top: box.top + h / 2,
+            shift: inside ? `translate(${NUMBER_GAP}px, -50%)` : `translate(calc(-100% - ${NUMBER_GAP}px), -50%)`,
+          }
+        : { left: box.left, top: box.top, shift: 'translate(-50%, -50%)' };
+  return (
+    <span
+      aria-hidden
+      data-number-side={side ?? 'point'}
+      data-number-inside={inside || undefined}
+      onClick={onSelect}
+      onPointerDown={(e) => e.stopPropagation()}
+      // drawn above the marks, so that a smaller neighbouring box (drawn later) does not cover it
+      className={`absolute z-10 pointer-events-auto cursor-pointer rounded-full px-1 min-w-[1.25rem] text-center text-white font-medium leading-5 tabular-nums shadow ${
+        selected ? 'bg-orange-500' : 'bg-blue-600'
+      }`}
+      style={{
+        left: `${anchor.left}%`,
+        top: `${anchor.top}%`,
+        fontSize: '11px',
+        transformOrigin: '0 0',
+        transform: `scale(calc(1 / var(--image-scale, 1))) ${anchor.shift}`,
+      }}
+    >
+      {n}
+    </span>
+  );
+}
+
+// Overlay the regions of Canvas annotations on the image. Positions are fractions of Canvas coordinates (inside a layer the same size as the image).
+// Annotations on the whole Canvas get no frame (they appear only in the right panel).
 export function AnnotationOverlayView({ container, canvasWidth, canvasHeight, stage }: OverlayProps) {
-  const locale = useLocale();
+  const locale = useContentLocale();
   const manifest = useAtomValue(manifestAtom);
   const { annotations, styleOf } = useCanvasAnnotations(manifest, container);
+  // the same numbers as the cards of the list (none when there are very many)
+  const numbers = useMemo(() => annotationNumbers(annotations), [annotations]);
   const [selected, setSelected] = useAtom(selectedCanvasAnnotationAtom);
+  // what the selection stands for: the hit of the selected mark (all its marks are selected together), worked out once per render
+  const selectedHit = useMemo(() => selectedHitOf(selected, annotations), [selected, annotations]);
   // While a story is read, only the current scene may be framed (thin line, no fill), and only when asked.
   const storyOpen = useAtomValue(storyOpenAtom);
   const storyFrame = useAtomValue(storyFrameAtom);
   const granularity = useAtomValue(canvasAnnotationGranularityAtom);
-  // 右パネルの検索欄に文字があれば、当たった注釈の印だけを出す（選んでいる注釈は残す）
+  const chosenKinds = useAtomValue(canvasAnnotationKindsAtom);
+  // The marks switch (shared with the 3D view and the page thumbnails). Search hits keep their own switch.
+  const showMarks = useAtomValue(showAnnotationsAtom);
+  // If the right panel's search box has text or tags are selected, show markers only for matching annotations (the selected annotation stays)
   const query = useDeferredValue(useAtomValue(canvasAnnotationQueryAtom));
   const terms = useMemo(() => searchTerms(query), [query]);
+  // The kinds and unit chosen in the right panel, narrowed the same way as the list (choices the Canvas lacks are ignored)
+  // (the marks of a text search are always kept by it)
+  const narrowed = useMemo(
+    () => narrowByKindAndUnit(annotations, chosenKinds, granularity).annotations,
+    [annotations, chosenKinds, granularity],
+  );
+  // Tags selected in the right panel. Tags absent from the narrowed annotations are ignored, as in the right panel
+  const chosenTags = useAtomValue(canvasAnnotationTagsAtom);
+  const tags = useMemo(() => presentCanvasTags(narrowed, chosenTags, locale), [narrowed, chosenTags, locale]);
+  const filtering = terms.length > 0 || tags.length > 0;
 
   // Annotations that share a region (Shared Region extension) are drawn as one box, in the order of the list.
   // A story shows only its current scene, so the chosen annotation matters to the list only then.
-  const storySelected = storyOpen ? (storyFrame && selected ? selected : '\u0000') : null;
+  const storySelected = storyOpen ? (storyFrame && selectedHit ? selectedHit : '\u0000') : null;
   const drawn = useMemo(() => {
-    const shown = annotations
+    const shown = narrowed
       .filter((a) => a.region.type !== 'canvas' && !a.layer) // layer annotations are drawn by the layer itself
-      .filter((a) => storySelected === null || a.id === storySelected)
-      .filter((a) => !granularity || a.granularity === granularity || a.motivations.includes('highlighting'))
-      .filter((a) => terms.length === 0 || matchesSearchTerms(annotationSearchText(a), terms));
+      .filter((a) => storySelected === null || selectionKeyOf(a) === storySelected)
+      // the marks of a text search (highlighting) are not hidden by the marks switch (the search tab has its own)
+      .filter((a) => showMarks || isSearchHit(a))
+      .filter((a) => !filtering || matchesCanvasAnnotation(a, terms, tags, locale));
     return groupByRegion(shown).sort((a, b) => areaOf(b.annotations[0]) - areaOf(a.annotations[0]));
-  }, [annotations, storySelected, granularity, terms]);
-  // the chosen one stays drawn when a search would hide it
+  }, [narrowed, storySelected, showMarks, filtering, terms, tags, locale]);
+  // the chosen one stays drawn when a search or a tag would hide it
   const chosen = useMemo(() => {
-    if (!selected || terms.length === 0 || drawn.some((g) => g.annotations.some((m) => m.id === selected))) return [];
-    const a = annotations.find((x) => x.id === selected && x.region.type !== 'canvas' && !x.layer);
-    return a ? groupByRegion([a]) : [];
-  }, [selected, terms, drawn, annotations]);
+    if (!selectedHit || !filtering) return [];
+    // every mark of the selected hit stays, not only the one that was pressed (with the marks switched off, only search marks)
+    const marks = annotationsOfSelection(annotations, selectedHit).filter(
+      (x) => x.region.type !== 'canvas' && !x.layer && (showMarks || isSearchHit(x)),
+    );
+    return groupByRegion(marks.filter((x) => !drawn.some((g) => g.annotations.some((m) => m.id === x.id))));
+  }, [selectedHit, filtering, showMarks, drawn, annotations]);
   const toggle = useCallback((id: string, isSel: boolean) => setSelected(isSel ? null : id), [setSelected]);
   const all = useMemo(
     () => [...drawn, ...chosen].map((g) => ({ group: g, box: boxOfRegion(g.annotations[0]) })),
@@ -76,13 +186,13 @@ export function AnnotationOverlayView({ container, canvasWidth, canvasHeight, st
   );
   if (all.length === 0 || !(canvasWidth > 0) || !(canvasHeight > 0)) return null;
 
-  // 画面に見えている分だけ描く。少なければ押せる印、多ければ 1 枚の canvas にまとめる。
-  // 押せる印は拡大のたびに全部描き直しになる（線の太さが拡大率で決まるため）。2 万件で 1 段 190ms かかった。
+  // Draw only what is visible. Few: clickable markers; many: a single canvas.
+  // Clickable markers are fully redrawn on every zoom (stroke width depends on the zoom level). It took 190ms per step with 20,000 items.
   const view = visibleBoxOf(stage, canvasWidth, canvasHeight, 0.2);
   const onScreen = all.filter((d) => d.box && overlaps(d.box, view));
   const asCanvas = !!stage && onScreen.length > DOM_MARK_LIMIT;
   const isSelected = (g: RegionGroup<CanvasAnnotation>) =>
-    selected !== null && g.annotations.some((m) => m.id === selected);
+    selectedHit !== null && g.annotations.some((m) => selectionKeyOf(m) === selectedHit);
   // On the canvas, the chosen mark is still drawn as a mark one can press (and on top of the others).
   const marks = asCanvas ? onScreen.filter((d) => isSelected(d.group)) : onScreen;
 
@@ -98,13 +208,14 @@ export function AnnotationOverlayView({ container, canvasWidth, canvasHeight, st
           canvasWidth={canvasWidth}
           canvasHeight={canvasHeight}
           styleOf={styleOf}
-          onPick={(a) => setSelected(a.id)}
+          onPick={(a) => setSelected(selectionKeyOf(a))}
         />
       ) : null}
       {marks.map(({ group: g }) => (
         <Mark
           key={g.key}
           group={g}
+          number={numbers?.get(g.annotations[0].id)}
           selected={isSelected(g)}
           storyOpen={storyOpen}
           canvasWidth={canvasWidth}
@@ -127,6 +238,7 @@ const titleOf = (a: CanvasAnnotation, locale: string) =>
 
 const Mark = memo(function Mark({
   group: g,
+  number,
   selected: isSel,
   storyOpen,
   canvasWidth,
@@ -136,6 +248,8 @@ const Mark = memo(function Mark({
   onToggle,
 }: {
   group: RegionGroup<CanvasAnnotation>;
+  /** The number of the region's first annotation in the list. */
+  number?: number;
   selected: boolean;
   storyOpen: boolean;
   canvasWidth: number;
@@ -149,9 +263,9 @@ const Mark = memo(function Mark({
   const r = a.region;
   const toggle = (e: { stopPropagation: () => void }) => {
     e.stopPropagation();
-    onToggle(a.id, isSel);
+    onToggle(selectionKeyOf(a), isSel);
   };
-  // 見た目の指定（許可した性質だけ）。選択中は既定の強調を優先する。
+  // Style overrides (allowed properties only). While selected, the default highlight takes precedence.
   const st: StyleDeclarations = isSel ? {} : styleOf(a).target;
   const common = {
     title: g.annotations.map((m) => titleOf(m, locale)).filter(Boolean).join(' / ') || undefined,
@@ -161,8 +275,8 @@ const Mark = memo(function Mark({
   if (r.type === 'point') {
     const p = pointPercent(r.x, r.y, canvasWidth, canvasHeight);
     return (
+      <>
       <button
-        key={g.key}
         type="button"
         {...common}
         onClick={toggle}
@@ -179,16 +293,18 @@ const Mark = memo(function Mark({
           transform: 'translate(-50%, -50%) scale(calc(1 / var(--image-scale, 1)))',
         }}
       />
+      {number !== undefined ? <NumberBadge n={number} selected={isSel} box={p} onSelect={toggle} /> : null}
+      </>
     );
   }
   if (r.type === 'polygon') {
     const b = regionBoxPercent(r, canvasWidth, canvasHeight)!;
     // draw in the Canvas's own coordinates inside a box that covers only the bounding box
-    const box = bboxOf(r.rings);
+    const box = r.bbox;
     const pad = 0;
     return (
+      <>
       <svg
-        key={g.key}
         className="absolute pointer-events-none overflow-visible"
         style={{ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%` }}
         viewBox={`${box.x - pad} ${box.y - pad} ${box.w || 1} ${box.h || 1}`}
@@ -211,6 +327,8 @@ const Mark = memo(function Mark({
           />
         ))}
       </svg>
+      {number !== undefined ? <NumberBadge n={number} selected={isSel} box={b} side={numberSideOf(r.bbox.w, r.bbox.h)} onSelect={toggle} /> : null}
+      </>
     );
   }
   if (r.type === 'rect') {
@@ -219,8 +337,8 @@ const Mark = memo(function Mark({
       ? pickBodies(a.bodies, locale).find((x) => x.kind === 'text')?.value
       : undefined;
     return (
+      <>
       <div
-        key={g.key}
         {...common}
         role="button"
         tabIndex={0}
@@ -251,7 +369,7 @@ const Mark = memo(function Mark({
           ...(html ? { containerType: 'size' as const } : {}),
         }}
       >
-        {count > 1 ? (
+        {number === undefined && count > 1 ? (
           <span
             className="absolute left-0 top-0 rounded-br bg-blue-600 px-1 text-white leading-tight"
             style={{ fontSize: '12px', transformOrigin: 'top left', scale: 'calc(1 / var(--image-scale, 1))' }}
@@ -267,6 +385,8 @@ const Mark = memo(function Mark({
           />
         ) : null}
       </div>
+      {number !== undefined ? <NumberBadge n={number} selected={isSel} box={b} side={numberSideOf(r.w, r.h)} onSelect={toggle} /> : null}
+      </>
     );
   }
   return null;
@@ -277,9 +397,9 @@ type Drawn = { group: RegionGroup<CanvasAnnotation>; box: Box | null };
 // How far (screen pixels) a press may move and still pick a mark; further is a drag of the image.
 const CLICK_SLOP = 4;
 
-// 印が多いときの描き方。見えている範囲だけを、画面の画素の細かさで 1 枚の canvas に描く。
-// 拡大・移動のたびに描き直すが、2 万件でも数ミリ秒で済む（DOM の印は 1 つずつ描き直しになる）。
-// 押した所にある印（いちばん小さい物）を選ぶ。ドラッグは今までどおり画像の移動になる。
+// Rendering when there are many markers: draw only the visible range onto a single canvas at screen pixel resolution.
+// It is redrawn on every zoom and pan, but takes only a few milliseconds even for 20,000 items (DOM markers are redrawn one by one).
+// Select the marker under the click (the smallest one). Dragging still pans the image as before.
 function AnnotationCanvas({
   drawn,
   view,

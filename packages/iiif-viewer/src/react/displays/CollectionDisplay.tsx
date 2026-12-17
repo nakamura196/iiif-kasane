@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAtomValue } from 'jotai';
 import {
   chronologyOf,
   collectionEntriesOf,
@@ -12,7 +13,8 @@ import {
   yearText,
   type CollectionEntry,
 } from '../../core';
-import { useLocale, useTranslations } from '../env';
+import { shownManifestAtom } from '../atoms';
+import { useContentLocale, useTranslations } from '../env';
 import { displayAfter } from './registry';
 import { useManifestSwitch } from './structureState';
 import type { Display, DisplayProps } from './types';
@@ -34,6 +36,7 @@ const thumbnailFromManifest = (id: string) => {
 function EntryThumbnail({ entry, className }: { entry: CollectionEntry; className: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [fetched, setFetched] = useState<{ id: string; url?: string } | null>(null);
+  const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
   const need = !entry.thumbnail;
 
   useEffect(() => {
@@ -64,38 +67,69 @@ function EntryThumbnail({ entry, className }: { entry: CollectionEntry; classNam
   }, [need, entry.id]);
 
   const url = entry.thumbnail ?? (fetched?.id === entry.id ? fetched.url : undefined);
-  if (url) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={url} alt="" loading="lazy" className={`object-contain bg-white/60 ${className}`} />;
+  if (url && brokenUrl !== url) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={url}
+        alt=""
+        loading="lazy"
+        onError={(e) => {
+          e.currentTarget.style.visibility = 'hidden';
+          setBrokenUrl(url);
+        }}
+        className={`object-contain bg-white/60 ${className}`}
+      />
+    );
   }
   // nothing yet (or nothing found): keep the place empty, so the card does not jump when the picture arrives
   return need && fetched?.id !== entry.id ? <span ref={ref} aria-hidden className={className} /> : null;
 }
 
+/** The entries from the JSON kept with the shown manifest, when it is this one. null: nothing kept for it. */
+export function storedEntriesFor(
+  shown: { manifest: unknown; raw: unknown } | null,
+  manifest: unknown,
+): CollectionEntry[] | null {
+  return shown && shown.manifest === manifest ? collectionEntriesOf(shown.raw) : null;
+}
+
+/** The entries of the Collection read by its id (a host page may set manifestAtom itself). [] when it cannot be read. */
+export async function fetchedEntriesFor(manifest: { id: string }): Promise<CollectionEntry[]> {
+  const raw = await fetchManifest(manifest.id);
+  return raw ? collectionEntriesOf(raw) : [];
+}
+
 // A Collection (a manifest whose items are Manifests): choose one to open.
 // When two or more items carry a navDate (Cookbook 0230), they can also be shown by date, grouped by year.
-// The converter turns the items into empty Scenes, so the Collection is fetched again
+// The converter turns the items into empty Scenes, so the Collection as served is read
 // to know which entries are Manifests and which are Collections.
 function CollectionDisplay(props: DisplayProps) {
   const { manifest, containers } = props;
   const t = useTranslations('Structure');
-  const locale = useLocale();
+  const locale = useContentLocale();
   const { open } = useManifestSwitch();
   const isCollection = (manifest as { type?: string }).type === 'Collection';
-  const [fetched, setFetched] = useState<{ id: string; entries: CollectionEntry[] } | null>(null);
   const [state, setState] = useState<{ id: string; kind: 'opening' | 'error' } | null>(null);
   const [order, setOrder] = useState<'collection' | 'date'>('collection');
 
+  // the entries come from the Collection as served: kept with the shown one, or read by its id when a host page
+  // put the manifest into the store itself (manifestAtom)
+  const shown = useAtomValue(shownManifestAtom);
+  // the kept ones are worked out while rendering, so the first paint has them; only the fallback is asynchronous
+  const stored = useMemo(() => (isCollection ? storedEntriesFor(shown, manifest) : null), [isCollection, shown, manifest]);
+  const hasStored = stored !== null;
+  const [read, setRead] = useState<{ id: string; entries: CollectionEntry[] } | null>(null);
   useEffect(() => {
-    if (!isCollection || !manifest.id) return;
+    if (!isCollection || hasStored || !manifest.id) return;
     let cancelled = false;
-    fetchManifest(manifest.id).then((raw) => {
-      if (!cancelled && raw) setFetched({ id: manifest.id, entries: collectionEntriesOf(raw) });
+    void fetchedEntriesFor(manifest).then((entries) => {
+      if (!cancelled) setRead({ id: manifest.id, entries });
     });
     return () => {
       cancelled = true;
     };
-  }, [isCollection, manifest.id]);
+  }, [isCollection, hasStored, manifest]);
 
   // not a Collection: an empty Scene is a Canvas that the converter turned into a Scene (a rotated image,
   // a Choice, a missing image). The displays after this one decide how it looks (imageCanvas, then scene).
@@ -109,13 +143,15 @@ function CollectionDisplay(props: DisplayProps) {
     type: 'Manifest',
     label: c.label,
   }));
-  const entries =
-    fetched?.id === manifest.id && fetched.entries.length > 0 ? fetched.entries : fromContainers;
+  const readEntries = stored ?? (read?.id === manifest.id ? read.entries : []);
+  const entries = readEntries.length > 0 ? readEntries : fromContainers;
 
   const openEntry = async (e: CollectionEntry) => {
     setState({ id: e.id, kind: 'opening' });
-    const ok = await open(e.id, true);
-    if (!ok) setState({ id: e.id, kind: 'error' });
+    const result = await open(e.id, true);
+    if (result === 'failed') setState({ id: e.id, kind: 'error' });
+    // dropped because something else was asked for: stop showing this entry as opening (unless another entry is)
+    else if (result === 'stale') setState((s) => (s?.id === e.id ? null : s));
   };
 
   if (entries.length === 0) {

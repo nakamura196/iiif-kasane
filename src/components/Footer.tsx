@@ -17,6 +17,7 @@ export default function Footer() {
   return (
     <DsFooter
       title={t('title')}
+      homeHref="/"
       description={t('description')}
       LinkComponent={Link}
       copyright={`© ${new Date().getFullYear()} ${t('developers')}`}
@@ -27,6 +28,8 @@ export default function Footer() {
           links: [
             { label: t('help'), href: '/help' },
             { label: t('inferenceModels'), href: '/inference-models' },
+            { label: t('manifestEditor'), href: '/manifest-editor' },
+            { label: t('forDevelopers'), href: '/developers' },
             { label: t('privacy'), href: '/privacy' },
             { label: t('terms'), href: '/terms' },
           ],
@@ -37,11 +40,12 @@ export default function Footer() {
           links: [
             { label: t('useCasesAll'), href: '/usecases' },
             { label: t('gallery'), href: '/gallery' },
+            { label: t('browse'), href: '/browse' },
             { label: t('samplesAll'), href: '/samples' },
             { label: t('samplesOwn'), href: '/samples/kasane' },
           ],
         },
-        // 4列目: 関連サイト（IIIF の入口・Kasane が読む仕様・ソースコード）
+        // 4列目: 関連サイト（IIIF の入口・Kasane が読む仕様・姉妹サイト・ソースコード）
         {
           heading: t('relatedHeading'),
           links: [
@@ -57,6 +61,7 @@ export default function Footer() {
               href: 'https://iiif.io/api/extension/3d/',
               external: true,
             },
+            { label: t('relatedMusubi'), href: 'https://musubi.ldas.jp/', external: true },
             {
               label: t('relatedSource'),
               href: 'https://github.com/nakamura196/iiif-kasane',

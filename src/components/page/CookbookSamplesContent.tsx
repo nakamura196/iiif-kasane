@@ -38,7 +38,7 @@ export default function CookbookSamplesContent() {
     <CommonLayout>
       <PageContainer className="space-y-8">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{t('cookbook.title')}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{t('cookbook.title')}</h1>
           <p className="mt-2 text-sm text-[var(--ds-fg-muted)]">{t('cookbook.lead')}</p>
           <p className="mt-2 text-sm">
             <Link href={SAMPLE_PAGES.own} className={linkClass}>

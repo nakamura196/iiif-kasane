@@ -31,7 +31,7 @@ export default function UseCaseDetailContent({ id }: { id: string }) {
           </Link>
         </p>
         <header className="space-y-3">
-          <h1 className="text-2xl font-bold text-[var(--ds-fg)]">{u.title[locale]}</h1>
+          <h1 className="text-3xl font-bold text-[var(--ds-fg)] [font-family:var(--ds-font-serif)]">{u.title[locale]}</h1>
           <ul className="flex flex-wrap gap-2">
             {u.features.map((f) => (
               <li

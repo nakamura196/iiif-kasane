@@ -5,6 +5,7 @@
 // 元の（Presentation 3 のままの）Canvas から読む。
 // ここで読むのは「表示に要る情報」だけで、画面の組み立ては react/displays/ImageCanvasDisplay.tsx が行う。
 
+import { imageQuality, largestRequestUrl } from './_imageUrl';
 import { probeServiceOf, type AuthProbeRef, type AuthSubstitute } from './auth';
 
 type Json = Record<string, unknown>;
@@ -48,6 +49,15 @@ export interface ImageLayer {
   annotations: ImageAnnotation[];
   /** The AuthProbeService2 of the image (IIIF Authorization Flow 2.0), when the manifest declares one. */
   auth?: AuthProbeRef;
+  /**
+   * 'Video': a video painted with the images (recipe 0036 with a clip in place of an image), drawn and
+   * stacked like the image layers. Absent: an image.
+   */
+  media?: 'Video';
+  /** MIME type of the resource, as the manifest says. */
+  format?: string;
+  /** The resource's `summary` (a description, such as how a clip was made). */
+  summary?: unknown;
 }
 
 /** An annotation drawn as a box on the image. Image bodies and text are what the box shows. */
@@ -278,6 +288,7 @@ const layerOf = (
   body: Json,
   annotation: Json | undefined,
   canvas: { width?: number; height?: number },
+  locale = 'en',
 ): ImageLayer | null => {
   let source = body;
   let rotation = 0;
@@ -319,7 +330,7 @@ const layerOf = (
     ...(declared ? { service: declared } : guessed ? { service: { id: guessed, version: 3 as const } } : {}),
     ...(regionSpec ? { regionSpec } : {}),
   };
-  const auth = probeServiceOf(source);
+  const auth = probeServiceOf(source, locale);
   if (auth) layer.auth = auth;
   const w = num(source.width);
   const h = num(source.height);
@@ -365,10 +376,26 @@ const parseSelectorSize = (selector: Json | undefined): { w: number; h: number }
   return m ? { w: Number(m[1]), h: Number(m[2]) } : undefined;
 };
 
+/** A video as a layer: where it goes on the Canvas and how big it is (it is drawn only over an image). */
+const videoLayerOf = (resource: Json, url: string, annotation: Json, canvas: { width?: number; height?: number }): ImageLayer => {
+  const layer: ImageLayer = { url, rotation: 0, mirror: false, annotations: [], media: 'Video' };
+  const target = targetOf(annotation.target, canvas);
+  if (target.region) layer.target = target.region;
+  const w = num(resource.width);
+  const h = num(resource.height);
+  if (w !== undefined) layer.width = w;
+  if (h !== undefined) layer.height = h;
+  const format = str(resource.format);
+  if (format) layer.format = format;
+  if (resource.summary !== undefined) layer.summary = resource.summary;
+  return layer;
+};
+
 const optionOf = (
   body: Json,
   annotation: Json,
   canvas: { width?: number; height?: number },
+  locale = 'en',
 ): PaintingOption | null => {
   const inner = body.type === 'SpecificResource' ? asList(body.source).find(isObj) ?? body : body;
   const kind = kindOf(inner.type);
@@ -377,9 +404,11 @@ const optionOf = (
   if (!url) return null;
   const option: PaintingOption = { kind, url, label: body.label ?? inner.label };
   if (kind === 'Image') {
-    const layer = layerOf(body, annotation, canvas);
+    const layer = layerOf(body, annotation, canvas, locale);
     if (!layer) return null;
     option.layer = layer;
+  } else if (kind === 'Video') {
+    option.layer = videoLayerOf(inner, url, annotation, canvas);
   }
   return option;
 };
@@ -389,6 +418,7 @@ const hasMotivation = (anno: Json, m: string) => asList(anno.motivation).include
 const paintingsOf = (
   canvas: Json,
   size: { width?: number; height?: number },
+  locale = 'en',
 ): CanvasPainting[] => {
   const out: CanvasPainting[] = [];
   for (const page of asList(canvas.items)) {
@@ -398,7 +428,7 @@ const paintingsOf = (
       bodies.forEach((body, j) => {
         const isChoice = body.type === 'Choice';
         const options = (isChoice ? asList(body.items).filter(isObj) : [body])
-          .map((b) => optionOf(b, rawAnno, size))
+          .map((b) => optionOf(b, rawAnno, size, locale))
           .filter((o): o is PaintingOption => o !== null);
         if (options.length === 0) return;
         const annoId = String(rawAnno.id ?? `painting-${out.length}`);
@@ -454,13 +484,13 @@ export const layerThumbnailUrl = (layer: ImageLayer, height = 160): string => {
 
 // ---------------------------------------------------------------- canvas
 
-const companionOf = (raw: unknown): CompanionImage | undefined => {
+const companionOf = (raw: unknown, locale = 'en'): CompanionImage | undefined => {
   const canvas = asList(raw).find(isObj);
   if (!canvas) return undefined;
   const w = num(canvas.width);
   const h = num(canvas.height);
   const size = { width: w, height: h };
-  for (const p of paintingsOf(canvas, size)) {
+  for (const p of paintingsOf(canvas, size, locale)) {
     for (const o of p.options) {
       if (o.kind === 'Image' && o.layer) return { layer: o.layer, width: w ?? o.layer.width, height: h ?? o.layer.height };
     }
@@ -470,6 +500,20 @@ const companionOf = (raw: unknown): CompanionImage | undefined => {
 
 /** One of the candidates of the painting is an image. */
 export const paintsImage = (p: CanvasPainting): boolean => p.options.some((o) => o.kind === 'Image');
+
+/** The layer is a video (drawn with the images, recipe 0036 with a clip). */
+export const isVideoLayer = (layer: ImageLayer): boolean => layer.media === 'Video';
+
+/**
+ * The paintings drawn as layers of an image Canvas: the images, and, when there is an image, the videos placed
+ * with them (not in a Choice). A Canvas of only video is not one: it is played as a video.
+ */
+export const layerPaintingsOf = (paintings: CanvasPainting[]): CanvasPainting[] => {
+  if (!paintings.some(paintsImage)) return [];
+  return paintings.filter(
+    (p) => paintsImage(p) || (p.options.length === 1 && p.options[0].kind === 'Video' && !!p.options[0].layer),
+  );
+};
 
 /** The image painting a comparison uses (and the viewer links to): the first one with two or more candidates. */
 export const imageChoiceOf = (images: CanvasImages | undefined): CanvasPainting | undefined =>
@@ -483,15 +527,15 @@ export const chosenLayersOf = (paintings: CanvasPainting[], indexOf: (p: CanvasP
 
 /** Width of the sharpest source image; it decides how far one can zoom in. */
 export const detailWidthOf = (layers: ImageLayer[]): number | undefined =>
-  Math.max(0, ...layers.map((l) => l.width ?? 0)) || undefined;
+  Math.max(0, ...layers.filter((l) => !isVideoLayer(l)).map((l) => l.width ?? 0)) || undefined;
 
 /** What a Canvas (as in the source manifest) paints and shows around its painting. */
-export const canvasImagesOf = (canvas: unknown): CanvasImages => {
+export const canvasImagesOf = (canvas: unknown, locale = 'en'): CanvasImages => {
   const c = (isObj(canvas) ? canvas : {}) as Json;
   const width = num(c.width);
   const height = num(c.height);
   const size = { width, height };
-  const paintings = paintingsOf(c, size);
+  const paintings = paintingsOf(c, size, locale);
 
   const out: CanvasImages = { id: String(c.id ?? ''), paintings, annotations: [] };
   if (width !== undefined && height !== undefined) {
@@ -513,8 +557,8 @@ export const canvasImagesOf = (canvas: unknown): CanvasImages => {
     (t) => t.region ?? (out.width && out.height ? { x: 0, y: 0, w: out.width, h: out.height } : undefined),
     true,
   );
-  out.placeholder = companionOf(c.placeholderCanvas);
-  out.accompanying = companionOf(c.accompanyingCanvas);
+  out.placeholder = companionOf(c.placeholderCanvas, locale);
+  out.accompanying = companionOf(c.accompanyingCanvas, locale);
   out.thumbnail = thumbnailUrlOf(c.thumbnail);
   return out;
 };
@@ -529,6 +573,10 @@ export interface ImageInfo {
   level: number;
   tiles: { width: number; height: number; scaleFactors: number[] }[];
   sizes: { width: number; height: number }[];
+  /** The largest image the server gives (`maxWidth` / `maxHeight` / `maxArea`), when it says so. */
+  maxWidth?: number;
+  maxHeight?: number;
+  maxArea?: number;
 }
 
 export const parseImageInfo = (json: unknown): ImageInfo | null => {
@@ -563,7 +611,22 @@ export const parseImageInfo = (json: unknown): ImageInfo | null => {
     .filter((s) => s.width > 0 && s.height > 0)
     .sort((a, b) => a.width - b.width);
 
-  return { width, height, version, level: Number.isFinite(level) ? level : 0, tiles, sizes };
+  // v3 puts the limits on the info.json, v2 on the profile object
+  const limit = (k: string) => num(json[k]) ?? (isObj(profileObj) ? num(profileObj[k]) : undefined);
+  const maxWidth = limit('maxWidth');
+  const maxHeight = limit('maxHeight') ?? maxWidth;
+  const maxArea = limit('maxArea');
+  return {
+    width,
+    height,
+    version,
+    level: Number.isFinite(level) ? level : 0,
+    tiles,
+    sizes,
+    ...(maxWidth ? { maxWidth } : {}),
+    ...(maxHeight ? { maxHeight } : {}),
+    ...(maxArea ? { maxArea } : {}),
+  };
 };
 
 export const imageInfoUrl = (service: ImageServiceRef): string => `${service.id}/info.json`;
@@ -580,7 +643,7 @@ export interface Tile {
   url: string;
 }
 
-const quality = (version: 1 | 2 | 3) => (version === 1 ? 'native' : 'default');
+const quality = imageQuality;
 
 /** `{id}/{region}/{size}/0/default.jpg` for a region of the source in source pixels. */
 export const imageRequestUrl = (
@@ -618,8 +681,8 @@ export const pickScaleFactor = (scaleFactors: number[], screenPxPerSourcePx: num
 const tileCountOf = (info: ImageInfo, scheme: { width: number; height: number }, scaleFactor: number, visible: ImageRegion): number => {
   const spanW = scheme.width * scaleFactor;
   const spanH = scheme.height * scaleFactor;
-  const cols = Math.min(Math.ceil(info.width / spanW) - 1, Math.floor((visible.x + visible.w) / spanW)) - Math.max(0, Math.floor(visible.x / spanW)) + 1;
-  const rows = Math.min(Math.ceil(info.height / spanH) - 1, Math.floor((visible.y + visible.h) / spanH)) - Math.max(0, Math.floor(visible.y / spanH)) + 1;
+  const cols = Math.min(Math.ceil(info.width / spanW) - 1, Math.ceil((visible.x + visible.w) / spanW) - 1) - Math.max(0, Math.floor(visible.x / spanW)) + 1;
+  const rows = Math.min(Math.ceil(info.height / spanH) - 1, Math.ceil((visible.y + visible.h) / spanH) - 1) - Math.max(0, Math.floor(visible.y / spanH)) + 1;
   return Math.max(0, cols) * Math.max(0, rows);
 };
 
@@ -640,7 +703,32 @@ export const tilesForView = (
   for (const f of [...scheme.scaleFactors].sort((a, b) => a - b)) {
     if (f > sf && tileCountOf(info, scheme, sf, visible) > limit) sf = f;
   }
+  const merged = mergedScheme(info, scheme);
+  if (merged && tileCountOf(info, scheme, sf, visible) > MERGE_ABOVE) return tilesCovering(service, info, merged, sf, visible, limit, 'm');
   return tilesCovering(service, info, scheme, sf, visible, limit);
+};
+
+/** Below this many tiles the view comes in one round of the 6 requests a browser makes at a time. */
+const MERGE_ABOVE = 6;
+
+/**
+ * Each request asks for 2 x 2 of the declared tiles at once, when the server can cut any region (level 1
+ * or above) and the larger image stays within 1024 px and the server's limits. A slow server spends most of
+ * a request before it starts to answer, so a quarter of the requests brings the same pixels sooner
+ * (measured on the University of Tokyo's server: 72 tiles 4.5-5.0 s, 18 merged tiles 2.9 s; docs/notes/load-time.md).
+ */
+export const mergedScheme = (
+  info: ImageInfo,
+  scheme: { width: number; height: number },
+): { width: number; height: number } | null => {
+  if (info.level < 1) return null;
+  const width = scheme.width * 2;
+  const height = scheme.height * 2;
+  if (width > 1024 || height > 1024) return null;
+  if (info.maxWidth && width > info.maxWidth) return null;
+  if (info.maxHeight && height > info.maxHeight) return null;
+  if (info.maxArea && width * height > info.maxArea) return null;
+  return { width, height };
 };
 
 /** Tiles of one scale factor that cover `visible` (source pixels). At most `limit` tiles. */
@@ -651,13 +739,15 @@ export const tilesCovering = (
   scaleFactor: number,
   visible: ImageRegion,
   limit = 150,
+  /** Marks the keys of merged tiles, so that they do not stand for the declared tiles of the same place. */
+  keyPrefix = '',
 ): Tile[] => {
   const spanW = scheme.width * scaleFactor;
   const spanH = scheme.height * scaleFactor;
   const x0 = Math.max(0, Math.floor(visible.x / spanW));
   const y0 = Math.max(0, Math.floor(visible.y / spanH));
-  const x1 = Math.min(Math.ceil(info.width / spanW) - 1, Math.floor((visible.x + visible.w) / spanW));
-  const y1 = Math.min(Math.ceil(info.height / spanH) - 1, Math.floor((visible.y + visible.h) / spanH));
+  const x1 = Math.min(Math.ceil(info.width / spanW) - 1, Math.ceil((visible.x + visible.w) / spanW) - 1);
+  const y1 = Math.min(Math.ceil(info.height / spanH) - 1, Math.ceil((visible.y + visible.h) / spanH) - 1);
   const out: Tile[] = [];
   for (let ty = y0; ty <= y1; ty++) {
     for (let tx = x0; tx <= x1; tx++) {
@@ -667,13 +757,15 @@ export const tilesCovering = (
       const h = Math.min(spanH, info.height - y);
       if (w <= 0 || h <= 0) continue;
       const outW = Math.ceil(w / scaleFactor);
+      // Level 0 serves only the canonical size form, which in Image API 3 is `w,h` (2 uses `w,`)
+      const outH = info.level < 1 ? Math.ceil(h / scaleFactor) : undefined;
       out.push({
-        key: `${scaleFactor}/${tx}/${ty}`,
+        key: `${keyPrefix}${scaleFactor}/${tx}/${ty}`,
         x,
         y,
         w,
         h,
-        url: imageRequestUrl(service, { x, y, w, h }, outW),
+        url: imageRequestUrl(service, { x, y, w, h }, outW, outH),
       });
       if (out.length >= limit) return out;
     }
@@ -686,9 +778,48 @@ export const tilesCovering = (
  * size that is at least `neededWidth` wide, else the largest, else the whole image.
  */
 export const singleImageUrl = (service: ImageServiceRef, info: ImageInfo, neededWidth: number): string => {
-  if (info.sizes.length === 0) return imageRequestUrl(service, 'full', info.level >= 1 ? Math.min(info.width, Math.max(neededWidth, 256)) : info.width);
+  if (info.sizes.length === 0) {
+    if (info.level >= 1) return imageRequestUrl(service, 'full', Math.min(info.width, Math.max(neededWidth, 256)));
+    // Level 0 promises only the whole image at its own size, by keyword: `full` in 1 and 2, `max` in 3.
+    // A width (`full/3509,`) is a resize, which a static tile store does not have.
+    return largestRequestUrl(service, 'full');
+  }
   const pick = info.sizes.find((s) => s.width >= neededWidth) ?? info.sizes[info.sizes.length - 1];
   return imageRequestUrl(service, 'full', pick.width, pick.height);
+};
+
+/**
+ * The base image of a level 0 service that lists tiles but no sizes (a static tile store): the tiles of
+ * its coarsest scale factor that cover `region`. Such a service has no small image of the whole, and the
+ * whole image at full size can be megabytes. Null when the service has sizes, can cut regions itself, has
+ * no tiles, or when no tile or more than `limit` tiles would be needed (64 coarse tiles are still far less
+ * than the whole image at full size).
+ */
+export const level0BaseTiles = (service: ImageServiceRef, info: ImageInfo, region: ImageRegion, limit = 64): Tile[] | null => {
+  if (info.level >= 1 || info.sizes.length > 0 || info.tiles.length === 0) return null;
+  const scheme = info.tiles[0];
+  const coarsest = Math.max(...scheme.scaleFactors);
+  // only the part inside the image (the manifest may give other bounds than the info.json)
+  const x = Math.max(0, region.x);
+  const y = Math.max(0, region.y);
+  const inside = { x, y, w: Math.min(info.width, region.x + region.w) - x, h: Math.min(info.height, region.y + region.h) - y };
+  if (inside.w <= 0 || inside.h <= 0) return null;
+  const count = tileCountOf(info, scheme, coarsest, inside);
+  if (count === 0 || count > limit) return null;
+  return tilesCovering(service, info, scheme, coarsest, inside, limit, 'base:');
+};
+
+/**
+ * Narrower widths to ask for when the base image fails: the region at the service's own reductions, the
+ * largest first. Some servers answer 500 to the sharper levels of a damaged file and still serve the coarse
+ * ones (Kansai University's Cantaloupe, for example), and a blurred page is better than none. Floored so
+ * that a request never needs a level sharper than the one it stands for. Not for level 0 (no regions).
+ */
+export const smallerBaseWidths = (info: ImageInfo, regionWidth: number, baseWidth: number, limit = 3): number[] => {
+  const scheme = tileSchemeOf(info);
+  if (!scheme || info.level < 1) return [];
+  const widths = new Set(scheme.scaleFactors.map((f) => Math.floor(regionWidth / f)));
+  return [...widths].filter((w) => w < baseWidth && w >= 64).sort((a, b) => b - a).slice(0, limit);
 };
 
 // ---------------------------------------------------------------- placement

@@ -1,176 +1,100 @@
 'use client';
 
 import { useAtom, useSetAtom } from 'jotai';
-import { useDeferredValue, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import {
-  annotationSearchText,
   annotationSourcesOf,
+  canvasTagFacets,
   containersOf,
+  annotationsOfSelection,
   focusBoxOf,
-  matchesSearchTerms,
+  matchesCanvasAnnotation,
   searchTerms,
+  selectedHitOf,
+  selectionKeyOf,
   type RegionGroup,
   embeddedCanvasAnnotations,
   groupByRegion,
+  buildAnnotationGraph,
+  opensDetail,
+  type AnnotationGraph,
   isAnnotationAt,
   rawCanvasOf,
   labelIn,
   pickBodies,
-  pickWikidataLabel,
-  wikidataIdOf,
-  wikidataLabelUrl,
-  sanitizeAnnotationHtml,
-  type AnnotationBodyItem,
-  TEXT_GRANULARITIES,
+  isResourceBody,
+  narrowByKindAndUnit,
   type CanvasAnnotation,
   type StyleDeclarations,
 } from '../../core';
-import { useLocale, useTranslations } from '../env';
-import { useCanvasNavigation } from '../navigation';
+import { useContentLocale, useTranslations } from '../env';
 import {
   canvasAnnotationFocusOnSelectAtom,
   canvasAnnotationGranularityAtom,
+  canvasAnnotationKindsAtom,
   canvasAnnotationQueryAtom,
+  canvasAnnotationTagsAtom,
   selectedCanvasAnnotationAtom,
 } from '../overlays/canvasAnnotationState';
 import { navRequestAtom, nextSeq } from '../displays/structureState';
 import { scrollRowIntoView, useVirtualRows } from '../annotation/virtualList';
 import { useCanvasAnnotations } from '../overlays/useCanvasAnnotations';
-import AnnotationImages from '../annotation/AnnotationImages';
+import AnnotationBody from '../annotation/AnnotationBody';
+import AnnotationResources from '../annotation/AnnotationResources';
+import { AnnotationCardFrame, RegionGroupFrame } from '../annotation/AnnotationCardFrame';
+import { AnnotationDetail } from '../annotation/AnnotationDetail';
+import { FilterChips } from '../annotation/FilterChips';
+import { ShowMarksToggle } from '../annotation/ShowMarksToggle';
+import { useGranularityLabel, useKindLabel, useKindOptions } from '../annotation/kindLabels';
+import { annotationNumbers } from '../overlays/annotationMarks';
 import { fmt } from '../displays/TranscriptPanel';
 import { usePlayback } from '../playback';
 import type { Panel, PanelContext } from './types';
 
-const KNOWN_MOTIVATIONS = new Set([
-  'commenting', 'tagging', 'linking', 'describing', 'identifying', 'classifying',
-  'bookmarking', 'highlighting', 'questioning', 'replying', 'editing', 'moderating', 'painting',
-]);
+// Show tag chips up to this number, most frequent first (the rest open with "Show all"), so tags with scattered values do not fill the panel
+const TAG_LIMIT = 20;
 
-const isKnownGranularity = (g: string) => (TEXT_GRANULARITIES as readonly string[]).includes(g);
-const granularityRank = (g: string) => {
-  const i = (TEXT_GRANULARITIES as readonly string[]).indexOf(g);
-  return i < 0 ? TEXT_GRANULARITIES.length : i;
-};
-
-const isHtml = (b: AnnotationBodyItem) => /html/i.test(b.format ?? '');
-const plainText = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-
-// The heading of an annotation (its label), above its text
-function Title({ annotation }: { annotation: CanvasAnnotation }) {
-  const locale = useLocale();
-  const title = labelIn(annotation.title, locale);
-  return title ? <p className="text-sm font-medium text-gray-900 dark:text-gray-50 break-words">{title}</p> : null;
-}
-
-// Wikidata のラベル。同じ項目は 1 回だけ取りに行く。失敗は覚えず、表示は URL のままにする。
-const wikidataCache = new Map<string, Promise<string | undefined>>();
-
-const fetchWikidataLabel = (id: string, locale: string): Promise<string | undefined> => {
-  const key = `${id}|${locale}`;
-  let p = wikidataCache.get(key);
-  if (!p) {
-    p = fetch(wikidataLabelUrl(id, locale), { credentials: 'omit', referrerPolicy: 'no-referrer' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((json) => pickWikidataLabel(json, id, locale));
-    p.catch(() => wikidataCache.delete(key));
-    wikidataCache.set(key, p);
-  }
-  return p;
-};
-
-function useWikidataLabel(url: string, locale: string, enabled: boolean): string | undefined {
-  const id = enabled ? wikidataIdOf(url) : undefined;
-  const [label, setLabel] = useState<{ key: string; text: string } | null>(null);
-  useEffect(() => {
-    if (!id) return;
-    let cancelled = false;
-    fetchWikidataLabel(id, locale).then(
-      (text) => {
-        if (!cancelled && text) setLabel({ key: `${id}|${locale}`, text });
-      },
-      () => {}, // quietly keep the URL
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [id, locale]);
-  return id && label?.key === `${id}|${locale}` ? label.text : undefined;
-}
-
-export function Body({ body, canvasLabels }: { body: AnnotationBodyItem; canvasLabels: Map<string, string> }) {
+// The small notes on the right of a card's heading (kind, unit, layer, time)
+function useItemMeta(annotation: CanvasAnnotation) {
   const t = useTranslations('Info');
-  const locale = useLocale();
-  const { goToCanvas } = useCanvasNavigation();
-  const wikidata = useWikidataLabel(body.url ?? '', locale, body.kind !== 'text' && !labelIn(body.label, locale));
-  if (body.kind === 'text') {
-    const key = body.tagging ? labelIn(body.label, locale) : '';
-    if (key) {
-      // a keyed tag (Keyed Tag extension): "key: value"
-      return (
-        <p className="text-sm text-gray-800 dark:text-gray-100 break-words" lang={body.language}>
-          <span className="text-gray-500 dark:text-gray-300">{key}: </span>
-          {isHtml(body) ? plainText(body.value ?? '') : body.value}
-        </p>
-      );
-    }
-    if (isHtml(body)) {
-      // サニタイズ済み（許可したタグ・属性だけ）
-      return (
-        <div
-          className="text-sm text-gray-800 dark:text-gray-100 break-words [&_a]:text-blue-600 [&_a]:underline [&_img]:max-w-full [&_img]:inline [&_img]:h-5 [&_p]:my-1"
-          lang={body.language}
-          dangerouslySetInnerHTML={{ __html: sanitizeAnnotationHtml(body.value ?? '') }}
-        />
-      );
-    }
-    return (
-      <p className="text-sm text-gray-800 dark:text-gray-100 whitespace-pre-wrap break-words" lang={body.language}>
-        {body.value}
-      </p>
+  const locale = useContentLocale();
+  const kindLabel = useKindLabel();
+  const granularityLabel = useGranularityLabel();
+  const motivation = annotation.painted ? 'painting' : annotation.motivations[0];
+  // Do not label "comment" (the default purpose) or "region" for annotations with a frame, because the numbered chip corresponds to the frame on the image
+  const notes: string[] = [];
+  if (motivation && motivation !== 'commenting')
+    notes.push(kindLabel(motivation));
+  if (annotation.region.type === 'canvas') notes.push(t('canvasAnnotationsAbout'));
+  if (annotation.granularity) notes.push(granularityLabel(annotation.granularity));
+  if (annotation.layer)
+    notes.push(t('canvasAnnotationsLayer', { label: labelIn(annotation.layer.label, locale) || annotation.layer.id }));
+  if (annotation.time)
+    notes.push(
+      fmt(annotation.time.start) +
+        (annotation.time.end !== undefined && fmt(annotation.time.end) !== fmt(annotation.time.start)
+          ? `–${fmt(annotation.time.end)}`
+          : ''),
     );
-  }
-  const url = body.url ?? '';
-  const isWeb = /^https?:\/\//i.test(url);
-  const own = canvasLabels.get(url);
-  const givenLabel = labelIn(body.label, locale) || own;
-  const label = givenLabel || wikidata || url;
-  if (isWeb && (body.resourceType === 'Image' || /^image\//i.test(body.format ?? ''))) {
-    // a picture in the annotation (recipe 0377): show it; the picture opens the full image
-    return <AnnotationImages images={[{ id: url, label: labelIn(body.label, locale) || undefined }]} />;
-  }
-  if (own !== undefined) {
-    // a Canvas of this item: the button moves the viewer there
-    return (
-      <button
-        type="button"
-        className="text-xs text-blue-600 dark:text-blue-400 underline break-words text-left"
-        title={t('canvasAnnotationsCanvasLink')}
-        onClick={(e) => {
-          e.stopPropagation();
-          goToCanvas(url);
-        }}
-      >
-        {label}
-      </button>
-    );
-  }
-  if (!isWeb) return <p className="text-xs text-gray-500 dark:text-gray-300 break-all">{label}</p>;
+  return notes.length > 0 ? notes.map((n, i) => <span key={i} className="tabular-nums">{n}</span>) : undefined;
+}
+
+// What a card says (its bodies, without the related resources). Also shown in the annotation's detail view.
+function ItemBodies({ annotation, canvasLabels }: { annotation: CanvasAnnotation; canvasLabels: Map<string, string> }) {
+  const locale = useContentLocale();
+  const bodies = pickBodies(annotation.bodies, locale).filter((b) => !isResourceBody(b));
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-xs text-blue-600 dark:text-blue-400 underline break-all"
-      title={t('canvasAnnotationsOpen')}
-    >
-      {label}
-    </a>
+    <>
+      {bodies.map((b, i) => (
+        <AnnotationBody key={i} body={b} canvasLabels={canvasLabels} />
+      ))}
+    </>
   );
 }
 
 function Item({
   annotation,
-  more = [],
+  number,
   selected,
   onSelect,
   canvasLabels,
@@ -179,116 +103,115 @@ function Item({
 }: {
   bodyStyle?: StyleDeclarations;
   annotation: CanvasAnnotation;
-  /** The other annotations of the same region (Shared Region extension), shown under the first. */
-  more?: CanvasAnnotation[];
+  /** The same number as the annotation's mark on the image. */
+  number?: number;
   selected: boolean;
   /** The annotation's time contains the current position of the video or audio. */
   playing?: boolean;
   onSelect: () => void;
   canvasLabels: Map<string, string>;
 }) {
-  const t = useTranslations('Info');
-  const locale = useLocale();
-  const bodies = pickBodies(annotation.bodies, locale);
-  const motivation = annotation.painted ? 'painting' : annotation.motivations[0];
-  const where =
-    annotation.region.type === 'canvas'
-      ? t('canvasAnnotationsAbout')
-      : annotation.region.type === 'point'
-        ? t('canvasAnnotationsPoint')
-        : t('canvasAnnotationsRegion');
+  const locale = useContentLocale();
+  const meta = useItemMeta(annotation);
   return (
-    <div
-      className={`rounded border p-2 cursor-pointer ${
-        selected
-          ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30'
-          : playing
-            ? 'border-blue-300 dark:border-blue-700 hover:bg-gray-50 dark:hover:bg-gray-800'
-            : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'
-      }`}
-      onClick={onSelect}
-      aria-current={selected || undefined}
+    <AnnotationCardFrame
+      number={number}
+      title={labelIn(annotation.title, locale) || undefined}
+      meta={meta}
+      selected={selected}
+      playing={playing}
+      onSelect={onSelect}
+      annotationId={annotation.id}
+      bodyStyle={bodyStyle}
+      bodyClassName={bodyStyle?.color ? '[&_*]:!text-inherit' : ''}
     >
-      <div className="flex gap-2 text-xs text-gray-500 dark:text-gray-300 mb-1">
-        {motivation ? (
-          <span>
-            {KNOWN_MOTIVATIONS.has(motivation) ? t(`canvasAnnotationsMotivation_${motivation}`) : motivation}
-          </span>
-        ) : null}
-        <span>{where}</span>
-        {annotation.granularity ? (
-          <span>
-            {isKnownGranularity(annotation.granularity)
-              ? t(`canvasAnnotationsGranularity_${annotation.granularity}`)
-              : annotation.granularity}
-          </span>
-        ) : null}
-        {annotation.time ? (
-          <span className="ml-auto tabular-nums">
-            {fmt(annotation.time.start)}
-            {annotation.time.end !== undefined && fmt(annotation.time.end) !== fmt(annotation.time.start)
-              ? `–${fmt(annotation.time.end)}`
-              : ''}
-          </span>
-        ) : null}
-        {annotation.layer ? (
-          <span>{t('canvasAnnotationsLayer', { label: labelIn(annotation.layer.label, locale) || annotation.layer.id })}</span>
-        ) : null}
-      </div>
-      <div
-        className={`space-y-1 ${bodyStyle?.color ? '[&_*]:!text-inherit' : ''}`}
-        style={bodyStyle}
-      >
-        <Title annotation={annotation} />
-        {bodies.map((b, i) => (
-          <Body key={i} body={b} canvasLabels={canvasLabels} />
-        ))}
-        {more.map((m) => (
-          <div key={m.id} className="space-y-1 border-t border-gray-200 dark:border-gray-700 pt-1" data-annotation-id={m.id}>
-            <Title annotation={m} />
-            {pickBodies(m.bodies, locale).map((b, i) => (
-              <Body key={i} body={b} canvasLabels={canvasLabels} />
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
+      <ItemBodies annotation={annotation} canvasLabels={canvasLabels} />
+      <AnnotationResources resources={annotation.resources} />
+    </AnnotationCardFrame>
   );
 }
 
-// 一覧の 1 行: 注釈のまとまり（AnnotationCollection）の見出しか、注釈（同じ領域のものは 1 行）
+// The detail view of one annotation in the 2D list (in place of the list)
+function ItemDetail({
+  annotation,
+  number,
+  canvasLabels,
+  bodyStyle,
+  graph,
+  onBack,
+  onSelectAnnotation,
+}: {
+  annotation: CanvasAnnotation;
+  number?: number;
+  canvasLabels: Map<string, string>;
+  bodyStyle?: StyleDeclarations;
+  graph: AnnotationGraph;
+  onBack: () => void;
+  onSelectAnnotation: (id: string) => void;
+}) {
+  const locale = useContentLocale();
+  const meta = useItemMeta(annotation);
+  return (
+    <AnnotationDetail
+      annotationId={annotation.id}
+      number={number}
+      title={labelIn(annotation.title, locale) || undefined}
+      meta={meta}
+      bodyStyle={bodyStyle}
+      bodyClassName={bodyStyle?.color ? '[&_*]:!text-inherit' : ''}
+      resources={annotation.resources}
+      graph={graph}
+      onBack={onBack}
+      onSelectAnnotation={onSelectAnnotation}
+    >
+      <ItemBodies annotation={annotation} canvasLabels={canvasLabels} />
+    </AnnotationDetail>
+  );
+}
+
+// One list row: a heading for a group of annotations (AnnotationCollection) or an annotation (those with the same region share one row)
 type Row =
   | { kind: 'header'; key: string; label: unknown; fallback: string; count: number }
   | { kind: 'item'; key: string; group: RegionGroup<CanvasAnnotation> };
 
-// 一覧の上の余白（スクロールする枠の padding-top と同じ値）
+// Top padding of the list (same value as padding-top of the scrolling frame)
 const LIST_TOP = 8;
 
 export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext) {
   const t = useTranslations('Info');
-  const locale = useLocale();
+  const tf = useTranslations('AnnotationFilter');
+  const locale = useContentLocale();
   const { annotations: all, loading, failed, styleOf } = useCanvasAnnotations(manifest, container);
+  // the same numbers as the marks on the image (none when there are very many)
+  const numbers = useMemo(() => annotationNumbers(all), [all]);
   const [selected, setSelected] = useAtom(selectedCanvasAnnotationAtom);
-  // Text Granularity: 行と語が両方あるときなど、単位で絞り込めるようにする
+  // the same rule as the marks on the image: all the marks of a search hit are selected together
+  const selectedHit = useMemo(() => selectedHitOf(selected, all), [selected, all]);
+  // Text Granularity: allow filtering by unit, e.g. when both lines and words exist
   const [granularity, setGranularity] = useAtom(canvasAnnotationGranularityAtom);
   const [query, setQuery] = useAtom(canvasAnnotationQueryAtom);
   const [focusOnSelect, setFocusOnSelect] = useAtom(canvasAnnotationFocusOnSelectAtom);
+  const [chosenTags, setChosenTags] = useAtom(canvasAnnotationTagsAtom);
+  const [chosenKinds, setChosenKinds] = useAtom(canvasAnnotationKindsAtom);
   const setRequest = useSetAtom(navRequestAtom);
-  // 打っている間は入力を先に返し、一覧の絞り込みは後から追いつかせる
+  // While typing, update the input first and let the list filtering catch up later
   const deferredQuery = useDeferredValue(query);
-  const granularities = useMemo(
-    () =>
-      [...new Set(all.map((a) => a.granularity).filter((g): g is string => !!g))].sort(
-        (a, b) => granularityRank(a) - granularityRank(b),
-      ),
-    [all],
+  // Kind (motivation) first, then the unit of text: the same narrowing as the marks over the image
+  const { kindFacets, granularities, activeGranularity, narrowing, annotations } = useMemo(
+    () => narrowByKindAndUnit(all, chosenKinds, granularity),
+    [all, chosenKinds, granularity],
   );
-  const activeGranularity = granularity && granularities.includes(granularity) ? granularity : null;
-  const annotations = useMemo(
-    () => (activeGranularity ? all.filter((a) => a.granularity === activeGranularity) : all),
-    [all, activeGranularity],
-  );
+  const kindOptions = useKindOptions(kindFacets);
+  const granularityLabel = useGranularityLabel();
   const terms = useMemo(() => searchTerms(deferredQuery), [deferredQuery]);
+  // Tag chips ("key: value"). Counts are by number of locations, like the list rows
+  const tagFacets = useMemo(() => canvasTagFacets(groupByRegion(annotations), locale), [annotations, locale]);
+  // Filter only by selected tags that exist in the current Canvas and unit (so a missing tag does not empty the list)
+  const tags = useMemo(
+    () => chosenTags.filter((v) => tagFacets.some((f) => f.value === v)),
+    [chosenTags, tagFacets],
+  );
+  const filtering = terms.length > 0 || tags.length > 0;
   const { currentTime, seek } = usePlayback();
   const timed = annotations.some((a) => a.time);
 
@@ -304,7 +227,7 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
   }, [manifest, locale]);
 
   // group by AnnotationCollection (annotations of no collection come first), then by region;
-  // a region is kept when one of its annotations has all the words of the search
+  // a region is kept when one of its annotations has all the words of the search (and one of the chosen tags)
   const { rows, shown } = useMemo(() => {
     const groups = new Map<string, { label: unknown; items: CanvasAnnotation[] }>();
     for (const a of annotations) {
@@ -318,7 +241,7 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
     let count = 0;
     for (const [key, g] of ordered) {
       const regions = groupByRegion(g.items).filter(
-        (rg) => terms.length === 0 || rg.annotations.some((a) => matchesSearchTerms(annotationSearchText(a), terms)),
+        (rg) => !filtering || rg.annotations.some((a) => matchesCanvasAnnotation(a, terms, tags, locale)),
       );
       if (regions.length === 0) continue;
       if (key) out.push({ kind: 'header', key: `h:${key}`, label: g.label, fallback: key, count: regions.length });
@@ -326,8 +249,12 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
       count += regions.length;
     }
     return { rows: out, shown: count };
-  }, [annotations, terms]);
-  const total = useMemo(() => (terms.length === 0 ? shown : groupByRegion(annotations).length), [annotations, terms, shown]);
+  }, [annotations, filtering, terms, tags, locale]);
+  // out of all the places on the Canvas, so that a kind or a unit chosen shows as "N of M"
+  const total = useMemo(
+    () => (filtering || narrowing ? groupByRegion(all).length : shown),
+    [all, filtering, narrowing, shown],
+  );
 
   const scroller = useRef<HTMLDivElement>(null);
   const keys = useMemo(() => rows.map((r) => r.key), [rows]);
@@ -337,7 +264,9 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
   const rowOf = useMemo(() => {
     const m = new Map<string, number>();
     rows.forEach((r, i) => {
-      if (r.kind === 'item') for (const a of r.group.annotations) m.set(a.id, i);
+      if (r.kind !== 'item') return;
+      // keyed by what selection compares on: the first row (in list order) of a search hit's marks
+      for (const a of r.group.annotations) if (!m.has(selectionKeyOf(a))) m.set(selectionKeyOf(a), i);
     });
     return m;
   }, [rows]);
@@ -346,32 +275,87 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
     if (i !== undefined) scrollRowIntoView(scroller.current, list.offsets, i, LIST_TOP);
   });
   useEffect(() => {
-    if (!selected) return;
-    showRow(selected);
+    if (!selectedHit) return;
+    showRow(selectedHit);
     // once more after the rows drawn there are measured (their heights were estimated)
     let id = requestAnimationFrame(() => {
-      id = requestAnimationFrame(() => showRow(selected));
+      id = requestAnimationFrame(() => showRow(selectedHit));
     });
     return () => cancelAnimationFrame(id);
-  }, [selected]);
+  }, [selectedHit]);
 
   const choose = (a: CanvasAnnotation, isSelected: boolean) => {
     // an annotation on a moment of a video or audio: go there, so that its frame is shown
     // (a little past the start: a seek may land a hair before the asked position)
     if (a.time && !isSelected) seek(a.time.start + 0.01);
     if (focusOnSelect && !isSelected && container) {
-      const box = focusBoxOf(a.region, { width: container.width ?? 0, height: container.height ?? 0 });
+      // all the marks of a search hit (one annotation otherwise), so that every word of the hit is in view
+      const box = focusBoxOf(
+        annotationsOfSelection(all, selectionKeyOf(a)).map((m) => m.region),
+        { width: container.width ?? 0, height: container.height ?? 0 },
+      );
       // the chosen annotation is marked on the image already: no second box around the wider part shown
       if (box) setRequest({ seq: nextSeq(), target: { canvasId: container.id, xywh: box }, highlight: false });
     }
-    setSelected(isSelected ? null : a.id);
+    setSelected(isSelected ? null : selectionKeyOf(a));
   };
 
-  const searching = query.trim().length > 0;
+  const chooseById = (id: string) => {
+    const a = all.find((x) => x.id === id);
+    if (a) choose(a, false);
+  };
+
+  // An annotation with connections opens in a detail view over the list (a search hit keeps the plain selection)
+  const detail = useMemo(
+    () => (selected ? all.find((a) => a.id === selected && opensDetail(a)) : undefined),
+    [all, selected],
+  );
+  // The connections of every annotation on the shown page(s), not only the ones the filters leave;
+  // built only while a detail view is open
+  const opened = !!detail;
+  const graph = useMemo(
+    () =>
+      opened
+        ? buildAnnotationGraph(
+            all.map((a) => ({
+              id: a.id,
+              label: labelIn(a.title, locale) || undefined,
+              number: numbers?.get(a.id),
+              regionId: a.regionId,
+              resources: a.resources,
+            })),
+            manifest ? { id: manifest.id, label: labelIn(manifest.label, locale) || undefined } : undefined,
+            locale,
+          )
+        : undefined,
+    [opened, all, numbers, manifest, locale],
+  );
+  const back = () => {
+    if (!detail) return;
+    // the list under the detail view is kept, so it is already scrolled to the annotation's row
+    choose(detail, true);
+    const i = rowOf.get(selectionKeyOf(detail));
+    if (i !== undefined) scrollRowIntoView(scroller.current, list.offsets, i, LIST_TOP);
+  };
+
+  const searching = query.trim().length > 0 || tags.length > 0 || narrowing;
 
   return (
-    <div className="h-full min-h-0 flex flex-col">
-      <div className="p-3 pb-2 space-y-2 border-b border-gray-200 dark:border-gray-700">
+    <div className="h-full min-h-0 flex flex-col relative">
+      {detail && graph ? (
+        <div className="absolute inset-0 z-10 overflow-auto bg-white dark:bg-gray-900 p-3" data-annotation-detail-pane>
+          <ItemDetail
+            annotation={detail}
+            number={numbers?.get(detail.id)}
+            canvasLabels={canvasLabels}
+            bodyStyle={styleOf(detail).body}
+            graph={graph}
+            onBack={back}
+            onSelectAnnotation={chooseById}
+          />
+        </div>
+      ) : null}
+      <div className="p-3 pb-2 space-y-2 border-b border-gray-200 dark:border-gray-700" inert={detail ? true : undefined}>
         {loading ? <p className="text-sm text-gray-500 dark:text-gray-300">{t('canvasAnnotationsLoading')}</p> : null}
         {failed ? (
           <p className="text-sm text-red-600 dark:text-red-400" role="alert">
@@ -397,49 +381,51 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
                 ? t('canvasAnnotationsSearchCount', { count: shown, total })
                 : t('canvasAnnotationsTotal', { count: shown })}
             </span>
-            <label className="inline-flex items-center gap-1 cursor-pointer">
-              <input type="checkbox" checked={focusOnSelect} onChange={(e) => setFocusOnSelect(e.target.checked)} />
-              {t('canvasAnnotationsFocusOnSelect')}
-            </label>
+            <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+              <ShowMarksToggle />
+              <label className="inline-flex items-center gap-1 cursor-pointer">
+                <input type="checkbox" checked={focusOnSelect} onChange={(e) => setFocusOnSelect(e.target.checked)} />
+                {t('canvasAnnotationsFocusOnSelect')}
+              </label>
+            </span>
           </div>
         ) : null}
-        {granularities.length > 1 ? (
-          <div className="flex flex-wrap items-center gap-1 text-xs" role="group" aria-label={t('canvasAnnotationsGranularity')}>
-            <span className="text-gray-500 dark:text-gray-300 mr-1">{t('canvasAnnotationsGranularity')}</span>
-            {[null, ...granularities].map((g) => (
-              <button
-                key={g ?? 'all'}
-                type="button"
-                aria-pressed={activeGranularity === g}
-                onClick={() => setGranularity(g)}
-                className={`px-2 py-0.5 rounded-full border ${
-                  activeGranularity === g
-                    ? 'border-blue-600 bg-blue-600 text-white'
-                    : 'border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800'
-                }`}
-              >
-                {g === null
-                  ? t('canvasAnnotationsGranularityAll')
-                  : isKnownGranularity(g)
-                    ? t(`canvasAnnotationsGranularity_${g}`)
-                    : g}
-              </button>
-            ))}
-          </div>
-        ) : null}
+        <FilterChips
+          label={tf('kind')}
+          options={kindOptions}
+          chosen={chosenKinds}
+          onChange={setChosenKinds}
+          minOptions={2}
+        />
+        <FilterChips
+          label={tf('granularity')}
+          options={granularities.map((g) => ({ value: g, label: granularityLabel(g) }))}
+          chosen={activeGranularity ? [activeGranularity] : []}
+          onChange={(next) => setGranularity(next[0] ?? null)}
+          multiple={false}
+          minOptions={2}
+        />
+        <FilterChips
+          label={tf('tags')}
+          options={tagFacets}
+          chosen={tags}
+          onChange={setChosenTags}
+          limit={TAG_LIMIT}
+        />
         {!loading && annotations.length === 0 ? (
           <p className="text-sm text-gray-500 dark:text-gray-300">{t('canvasAnnotationsEmpty')}</p>
         ) : null}
-        {annotations.length > 0 && rows.length === 0 && terms.length > 0 ? (
+        {annotations.length > 0 && rows.length === 0 && filtering ? (
           <p className="text-sm text-gray-500 dark:text-gray-300">{t('canvasAnnotationsNoMatch')}</p>
         ) : null}
       </div>
-      {/* 見えている行とその前後だけを描く（注釈が数万件あっても重くならないように） */}
+      {/* Render only the visible rows and their neighbors (so tens of thousands of annotations stay light) */}
       <div
         ref={scroller}
         className="flex-1 min-h-0 overflow-auto px-3 pb-3 [overflow-anchor:none]"
         style={{ paddingTop: LIST_TOP }}
         data-annotation-list
+        inert={detail ? true : undefined}
       >
         <div className="relative" style={{ height: list.offsets[list.offsets.length - 1] }}>
           <div className="absolute inset-x-0" style={{ top: list.offsets[list.start] }}>
@@ -452,18 +438,25 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
                 ) : (
                   (() => {
                     const rg = r.group;
-                    const a = rg.annotations[0];
-                    const isSelected = rg.annotations.some((m) => m.id === selected);
-                    return (
-                      <Item
-                        annotation={a}
-                        more={rg.annotations.slice(1)}
-                        selected={isSelected}
-                        onSelect={() => choose(a, isSelected)}
-                        playing={timed && !!a.time && isAnnotationAt(a, currentTime)}
-                        canvasLabels={canvasLabels}
-                        bodyStyle={styleOf(a).body}
-                      />
+                    const card = (a: CanvasAnnotation) => {
+                      const isSelected = selectedHit !== null && selectionKeyOf(a) === selectedHit;
+                      return (
+                        <Item
+                          key={a.id}
+                          annotation={a}
+                          number={numbers?.get(a.id)}
+                          selected={isSelected}
+                          onSelect={() => choose(a, isSelected)}
+                          playing={timed && !!a.time && isAnnotationAt(a, currentTime)}
+                          canvasLabels={canvasLabels}
+                          bodyStyle={styleOf(a).body}
+                        />
+                      );
+                    };
+                    return rg.annotations.length > 1 ? (
+                      <RegionGroupFrame count={rg.annotations.length}>{rg.annotations.map(card)}</RegionGroupFrame>
+                    ) : (
+                      card(rg.annotations[0])
                     );
                   })()
                 )}
@@ -477,18 +470,19 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
 }
 
 function LabelOf({ label, fallback }: { label: unknown; fallback: string }) {
-  const locale = useLocale();
+  const locale = useContentLocale();
   return <>{labelIn(label, locale) || fallback}</>;
 }
 
-// Canvas 上の注釈（コメント・タグ・リンクなど）の一覧。3D の Scene では出さない。
+// List of annotations on the Canvas (comments, tags, links, etc.). Not shown for 3D Scenes.
 export const canvasAnnotationsPanel: Panel = {
   id: 'canvasAnnotations',
 
   order: 80,
-  // 書かれている注釈か、取りに行く参照のどちらかがあるときだけ出す
-  available: ({ container, manifest }) => {
+  // Show only when there are written annotations, references to fetch, or local annotations (e.g. inference results) overlaid on this page's image
+  available: ({ container, manifest, containerLocalAnnotationCount }) => {
     if (container?.kind !== 'Canvas') return false;
+    if ((containerLocalAnnotationCount ?? 0) > 0) return true;
     if (annotationSourcesOf(rawCanvasOf(manifest, container.id)).references.length > 0) return true;
     return embeddedCanvasAnnotations(manifest, container.id, container).length > 0;
   },

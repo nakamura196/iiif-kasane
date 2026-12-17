@@ -25,8 +25,6 @@
     "canvasAnnotationsMotivation_editing": "Edit",
     "canvasAnnotationsMotivation_moderating": "Moderation",
     "canvasAnnotationsMotivation_painting": "Text",
-    "canvasAnnotationsGranularity": "Unit",
-    "canvasAnnotationsGranularityAll": "All",
     "canvasAnnotationsGranularity_page": "Page",
     "canvasAnnotationsGranularity_block": "Block",
     "canvasAnnotationsGranularity_paragraph": "Paragraph",
@@ -37,6 +35,47 @@
     "canvasAnnotationsTotal": "{count} annotations",
     "canvasAnnotationsSearchCount": "{count} of {total}",
     "canvasAnnotationsNoMatch": "No annotations match",
-    "canvasAnnotationsFocusOnSelect": "Zoom to the chosen annotation"
+    "canvasAnnotationsFocusOnSelect": "Zoom to the chosen annotation",
+    "canvasAnnotationsMotivation_supplementing": "Transcription"
+  },
+  "AnnotationResources": {
+    "place": "Pictures of this place",
+    "identifying": "What this is",
+    "related": "Related resources",
+    "kind_wikidata": "Wikidata item",
+    "kind_wikipedia": "Wikipedia article",
+    "kind_citation": "Reference",
+    "open": "Related resources",
+    "countImages": "Images: {count}",
+    "countLinks": "Links: {count}",
+    "countCitations": "References: {count}"
+  },
+  "AnnotationFilter": {
+    "all": "All",
+    "showAll": "Show all ({count})",
+    "fewer": "Show fewer",
+    "kind": "Kind",
+    "granularity": "Unit",
+    "tags": "Tags",
+    "showMarks": "Show marks"
+  },
+  "AnnotationConnections": {
+    "title": "Connections of this annotation",
+    "reset": "Reset",
+    "openResource": "Open",
+    "hint": "Click a point to see what it links to",
+    "kindAnnotation": "Annotation",
+    "kindRegion": "Shared region",
+    "kindObject": "Whole item",
+    "kind_wikidata": "Wikidata",
+    "kind_wikipedia": "Wikipedia",
+    "kind_web": "Web page",
+    "kind_citation": "Reference",
+    "kind_image": "Image",
+    "backToList": "← Back to the list",
+    "goToAnnotation": "Go to this annotation",
+    "annotationOnRegion": "1 annotation on this region",
+    "annotationsOnRegion": "{count} annotations on this region",
+    "close": "Close"
   }
 }

@@ -94,7 +94,7 @@ export const candidatesOfManifest = (raw: unknown, locale: string, fallbackLabel
   const manifestLabel = (isObj(raw) ? labelIn(raw.label, locale) : '') || fallbackLabel;
   const out: CompareCandidate[] = [];
   canvases.forEach((canvas, i) => {
-    const images = canvasImagesOf(canvas);
+    const images = canvasImagesOf(canvas, locale);
     const layers = chosenLayersOf(images.paintings.filter(paintsImage), () => 0);
     if (layers.length === 0 || !images.width || !images.height) return;
     const own = labelIn(canvas.label, locale) || String(i + 1);
@@ -190,7 +190,7 @@ export const curationCandidatesOf = (
     for (const [n, m] of sel.members.entries()) {
       const index = canvases.findIndex((c) => c.id === m.canvasId);
       if (index < 0) continue;
-      const images = canvasImagesOf(canvases[index]);
+      const images = canvasImagesOf(canvases[index], locale);
       const layers = chosenLayersOf(images.paintings.filter(paintsImage), () => 0);
       if (layers.length === 0 || !images.width || !images.height) continue;
       const whole: CompareSide = { layers, width: images.width, height: images.height };

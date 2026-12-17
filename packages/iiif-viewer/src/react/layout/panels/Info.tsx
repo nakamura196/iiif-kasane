@@ -4,14 +4,15 @@ import { useState } from 'react';
 import { useAtomValue } from 'jotai';
 import type { ContainerInfo, ManifestV4 } from '../../../core';
 import { useTranslations } from '../../env';
+import ContentLanguageSelect from '../ContentLanguageSelect';
 import { withExtraPanels } from '../../panels/registry';
 import type { Panel } from '../../panels/types';
-import { annotationsAtom, modelInspectionAtom } from '../../atoms';
+import { annotationsAtom, modelInspectionAtom, shownManifestAtom } from '../../atoms';
 import { inferenceResultsAtom } from '../../inference/state';
-import { localAnnotationPagesAtom } from '../../overlays/canvasAnnotationState';
+import { localAnnotationPagesAtom, localPageCountOn } from '../../overlays/canvasAnnotationState';
 import { CONTENT_SEARCH_SOURCE } from '../../panels/ContentSearchPanel';
 
-// 既知のタブ名。機能を足すと増えるので、任意の文字列も受ける。
+// Known tab names. Features add more, so any string is accepted too.
 export type InfoTab = 'metadata' | 'annotations' | 'transcript' | (string & {});
 
 type Props = {
@@ -23,6 +24,8 @@ type Props = {
   manifest?: ManifestV4 | null;
   /** Tabs added by the host page (links to its own pages etc.), mixed in by order. */
   extraPanels?: Panel[];
+  /** Ids of the viewer's own tabs not to show. */
+  hiddenPanels?: string[];
 };
 
 const TAB_CLASS = (active: boolean) =>
@@ -32,19 +35,30 @@ const TAB_CLASS = (active: boolean) =>
       : 'border-transparent text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-400 hover:border-gray-300 dark:hover:border-gray-600'
   }`;
 
-const Info = ({ tab, onTabChange, container, manifest, extraPanels }: Props) => {
+const Info = ({ tab, onTabChange, container, manifest, extraPanels, hiddenPanels }: Props) => {
   const t = useTranslations('Info');
   const [inner, setInner] = useState<InfoTab | null>(null);
   const annotationCount = useAtomValue(annotationsAtom).length;
   const modelInspection = useAtomValue(modelInspectionAtom);
   const localPages = useAtomValue(localAnnotationPagesAtom);
   const inferenceCount = Object.keys(useAtomValue(inferenceResultsAtom)).length;
-  // 文字の検索の印そのものは数えない（印だけが残ってタブが消えなくなるため）
+  // text search marks themselves are not counted (else the marks alone would keep the tab)
   const localAnnotationCount = localPages.filter((l) => l.source !== CONTENT_SEARCH_SOURCE).length + inferenceCount;
-  const ctx = { container, manifest, annotationCount, localAnnotationCount, modelInspection };
-  const available = withExtraPanels(extraPanels).filter((p) => p.available(ctx));
+  // the annotations tab lists only the current Canvas, so whether it shows is decided by the current Canvas too
+  const containerLocalAnnotationCount = localPageCountOn(localPages, container?.id, CONTENT_SEARCH_SOURCE);
+  const shown = useAtomValue(shownManifestAtom);
+  const ctx = {
+    container,
+    manifest,
+    annotationCount,
+    localAnnotationCount,
+    containerLocalAnnotationCount,
+    modelInspection,
+    shown: shown && manifest && shown.manifest === manifest ? shown : undefined,
+  };
+  const available = withExtraPanels(extraPanels).filter((p) => !hiddenPanels?.includes(p.id) && p.available(ctx));
   const ids = available.map((p) => p.id);
-  // 「資料情報」は前の「資料情報（about）」タブも兼ねる。古いリンクの ?tab=about はそこへ
+  // "Metadata" also stands for the former "About" tab: old links with ?tab=about go there
   const asked = tab === 'about' ? 'metadata' : tab;
   const wanted = asked ?? inner ?? ids[0];
   const active = available.find((p) => p.id === wanted) ?? available[0];
@@ -56,16 +70,19 @@ const Info = ({ tab, onTabChange, container, manifest, extraPanels }: Props) => 
 
   return (
     <div className="h-full min-w-0 flex flex-col">
-      {/* タブヘッダー */}
-      <div className="flex overflow-x-auto border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-        {available.map((p) => (
-          <button key={p.id} onClick={() => handleTabChange(p.id)} className={TAB_CLASS(active?.id === p.id)}>
-            {p.label ?? t(p.id)}
-          </button>
-        ))}
+      {/* tab headers (pr-10 leaves room for SidePanel's floating close button) */}
+      <div className="flex pr-10 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+        <div className="flex flex-1 min-w-0 overflow-x-auto">
+          {available.map((p) => (
+            <button key={p.id} onClick={() => handleTabChange(p.id)} className={TAB_CLASS(active?.id === p.id)}>
+              {p.label ?? t(p.id)}
+            </button>
+          ))}
+        </div>
       </div>
+      <ContentLanguageSelect resource={manifest} />
 
-      {/* タブコンテンツ */}
+      {/* tab content */}
       <div className="flex-1 overflow-auto bg-white dark:bg-gray-900">
         {active ? <active.Component {...ctx} /> : null}
       </div>
