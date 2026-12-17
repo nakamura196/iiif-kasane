@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { ContainerInfo, ManifestV4 } from '../../core';
+import type { ContainerInfo, ManifestV4, ModelInspection } from '../../core';
 import type { ShownManifest } from '../atoms';
 
 // The contract of one tab of the right panel. A new tab adds one file to panels/ with these types
@@ -11,6 +11,8 @@ export interface PanelContext {
   annotationCount?: number;
   /** Number of annotation pages made in the browser (inference results etc.), not counting search marks. */
   localAnnotationCount?: number;
+  /** Inspected basis keys and toggleable parts of the currently loaded 3D model. */
+  modelInspection?: ModelInspection | null;
   /**
    * The manifest shown in the viewer (its URL, the JSON as served, how it came to be shown), when `manifest`
    * is that one. Tabs that link to the shown item or need details the conversion drops read it.

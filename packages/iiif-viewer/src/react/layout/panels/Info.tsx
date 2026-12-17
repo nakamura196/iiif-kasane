@@ -7,7 +7,7 @@ import { useTranslations } from '../../env';
 import ContentLanguageSelect from '../ContentLanguageSelect';
 import { withExtraPanels } from '../../panels/registry';
 import type { Panel } from '../../panels/types';
-import { annotationsAtom, shownManifestAtom } from '../../atoms';
+import { annotationsAtom, modelInspectionAtom, shownManifestAtom } from '../../atoms';
 import { inferenceResultsAtom } from '../../inference/state';
 import { localAnnotationPagesAtom, localPageCountOn } from '../../overlays/canvasAnnotationState';
 import { CONTENT_SEARCH_SOURCE } from '../../panels/ContentSearchPanel';
@@ -39,6 +39,7 @@ const Info = ({ tab, onTabChange, container, manifest, extraPanels, hiddenPanels
   const t = useTranslations('Info');
   const [inner, setInner] = useState<InfoTab | null>(null);
   const annotationCount = useAtomValue(annotationsAtom).length;
+  const modelInspection = useAtomValue(modelInspectionAtom);
   const localPages = useAtomValue(localAnnotationPagesAtom);
   const inferenceCount = Object.keys(useAtomValue(inferenceResultsAtom)).length;
   // text search marks themselves are not counted (else the marks alone would keep the tab)
@@ -52,6 +53,7 @@ const Info = ({ tab, onTabChange, container, manifest, extraPanels, hiddenPanels
     annotationCount,
     localAnnotationCount,
     containerLocalAnnotationCount,
+    modelInspection,
     shown: shown && manifest && shown.manifest === manifest ? shown : undefined,
   };
   const available = withExtraPanels(extraPanels).filter((p) => !hiddenPanels?.includes(p.id) && p.available(ctx));

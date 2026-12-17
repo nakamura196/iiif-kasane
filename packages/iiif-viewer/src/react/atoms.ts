@@ -3,7 +3,7 @@ import type { ManifestV4 } from '../core';
 import type { PaintedModel } from '../core';
 import type { Annotation, InfoPanelContent, Annotation3 } from '../core';
 import { EMPTY_FILTER, filterAnnotations, type AnnotationFilter } from '../core';
-import type { LayerItem, LayerSetting, PlaybackDirection } from '../core';
+import type { LayerItem, LayerSetting, ModelInspection, PlaybackDirection } from '../core';
 
 export const infoPanelAtom = atom<InfoPanelContent | null>(null);
 
@@ -103,3 +103,10 @@ export const showGridAtom = atom<boolean>(false);
 
 // Whether "measure" is on in 3D. While on, clicks on the model measure distances and annotation marks are hidden
 export const measuringAtom = atom<boolean>(false);
+
+// 主の 3D モデル（GLB）から抽出した推定根拠（userData.basis）とパーツ一覧
+export const modelInspectionAtom = atom<ModelInspection | null>(null);
+// 推定根拠ごとに色分け表示しているか
+export const colorByBasisAtom = atom<boolean>(false);
+// 非表示にしているパーツ id のマップ（true で非表示）
+export const hiddenModelPartsAtom = atom<Record<string, boolean>>({});

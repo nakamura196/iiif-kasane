@@ -1,0 +1,82 @@
+{
+  "@context": "http://iiif.io/api/presentation/4/context.json",
+  "id": "https://kasane.ldas.jp/manifests/uthina-laberii-demo.json",
+  "type": "Manifest",
+  "label": {
+    "ja": ["ウティナ・ラベリイ邸（3D Atlas of Roman Africa）"],
+    "en": ["Domus of the Laberii at Uthina (3D Atlas of Roman Africa)"]
+  },
+  "summary": {
+    "ja": [
+      "ローマ期北アフリカ・ウティナのラベリイ邸の 3D 復元モデル。glTF の extras（userData.basis）による推定根拠の色分けと、建築パーツごとの表示切替を検証するためのマニフェスト。"
+    ],
+    "en": [
+      "3D reconstruction of the Domus of the Laberii at Uthina (Roman North Africa). Demo manifest for toggling reconstruction-basis coloring (glTF extras / userData.basis) and architectural parts."
+    ]
+  },
+  "metadata": [
+    {
+      "label": { "ja": ["出典"], "en": ["Source"] },
+      "value": {
+        "none": [
+          "3D Atlas of Roman Africa (Jun Ogawa), https://junjun7613.github.io/3D_atlas_roman_africa/"
+        ]
+      }
+    },
+    {
+      "label": { "ja": ["原図"], "en": ["Plan Source"] },
+      "value": {
+        "none": [
+          "P. Gauckler, « Le domaine des Laberii à Uthina », Monuments Piot 3, 1896, fig. 1 (p. 185)"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": { "ja": ["帰属表示"], "en": ["Attribution"] },
+    "value": {
+      "ja": ["3D Atlas of Roman Africa（小川潤）"],
+      "en": ["3D Atlas of Roman Africa (Jun Ogawa)"]
+    }
+  },
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/uthina-laberii-demo.json#scene-1",
+      "type": "Scene",
+      "label": {
+        "ja": ["ラベリイ邸"],
+        "en": ["Domus of the Laberii"]
+      },
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/uthina-laberii-demo.json#annotation-page-1",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/uthina-laberii-demo.json#annotation-1",
+              "type": "Annotation",
+              "motivation": ["painting"],
+              "body": {
+                "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/uthina_laberii.glb",
+                "type": "Model",
+                "format": "model/gltf-binary"
+              },
+              "target": {
+                "type": "SpecificResource",
+                "source": [
+                  {
+                    "id": "https://kasane.ldas.jp/manifests/uthina-laberii-demo.json#scene-1",
+                    "type": "Scene"
+                  }
+                ],
+                "selector": [
+                  { "type": "PointSelector", "x": 0, "y": 0, "z": 0 }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
