@@ -3,14 +3,13 @@
 import { useState } from 'react';
 import { useAtom } from 'jotai';
 import { manifestUrlAtom } from 'iiif-kasane';
-import { isLocalManifestUrl } from '@/lib/localImage';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter, usePathname } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import HistoryRecorder from '@/components/history/HistoryRecorder';
 import { isViewerPath } from '@/lib/history';
 import BookmarkButton from '@/components/history/BookmarkButton';
-import { ThemeToggle, LanguageSwitcher, buttonClass } from '@nakamura196/react-ui';
+import { ThemeToggle, LanguageSwitcher } from '@nakamura196/react-ui';
 
 // compact: a thinner bar for pages that want a large display area, such as the viewer
 const Header = ({ compact = false }: { compact?: boolean }) => {
@@ -85,21 +84,6 @@ const Header = ({ compact = false }: { compact?: boolean }) => {
             { code: 'en', label: 'English' },
           ]}
         />
-
-        {manifestUrl && !isLocalManifestUrl(manifestUrl) && (
-          // The manifest URL is a static asset / external URL already carrying
-          // the basePath, not an in-app route. Use a plain <a> so next/link
-          // does not prepend basePath a second time (which 404s on GH Pages).
-          <a
-            href={manifestUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClass('primary', 'sm', 'whitespace-nowrap')}
-          >
-            <span className="hidden sm:inline">{t('download')}</span>
-            <span className="sm:hidden">{t('downloadShort')}</span>
-          </a>
-        )}
       </div>
     </header>
   );

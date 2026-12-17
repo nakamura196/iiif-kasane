@@ -24,6 +24,7 @@
     "thumbnail": "Thumbnail",
     "empty": "No further information about this resource",
     "title": "Title",
-    "license": "License"
+    "license": "License",
+    "manifest": "IIIF Manifest"
   }
 }

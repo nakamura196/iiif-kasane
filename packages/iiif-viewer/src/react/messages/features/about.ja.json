@@ -24,6 +24,7 @@
     "thumbnail": "サムネイル",
     "empty": "この資料についての追加情報はありません",
     "title": "タイトル",
-    "license": "ライセンス"
+    "license": "ライセンス",
+    "manifest": "IIIF マニフェスト"
   }
 }
