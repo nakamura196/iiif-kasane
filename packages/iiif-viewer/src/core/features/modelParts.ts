@@ -3,6 +3,8 @@
 
 export interface MaterialLike {
   name?: string;
+  transparent?: boolean;
+  opacity?: number;
 }
 
 export interface SceneNodeLike<M extends MaterialLike = MaterialLike> {
@@ -66,29 +68,23 @@ export interface BasisColorState<M extends MaterialLike = MaterialLike> {
   originals: WeakMap<SceneNodeLike<M>, M | M[]>;
 }
 
-/** 既知の basis キーに対する既定色（3D Atlas of Roman Africa の凡例に準拠） */
-export const KNOWN_BASIS_COLORS: Readonly<Record<string, string>> = {
-  'plan-position': '#7f9bb3',
-  conjecture: '#d9803f',
-  find: '#6a9f6e',
-};
+/** 既定色の上書きマップ（既定では特定案件に依存しないため空。すべてパレットから自動割当） */
+export const KNOWN_BASIS_COLORS: Readonly<Record<string, string>> = {};
 
-const KNOWN_BASIS_ORDER: readonly string[] = ['plan-position', 'conjecture', 'find'];
-
-/** 未知の値・汎用属性に自動で割り当てる落ち着いたパレット */
+/** 汎用属性の値に自動で割り当てる落ち着いたパレット */
 export const FALLBACK_BASIS_PALETTE: readonly string[] = [
+  '#5b84b1',
+  '#d9803f',
   '#6a9f6e',
   '#9b7eb8',
   '#c9a64b',
   '#5ea8a7',
   '#c46c7b',
   '#7c8a99',
-  '#5b84b1',
-  '#c67c53',
 ];
 
-/** 色分けの対象から除外するマテリアル名（小文字比較） */
-export const EXCLUDED_BASIS_MATERIALS: ReadonlySet<string> = new Set(['water']);
+/** 名前指定で色分けから除外するマテリアル名（既定は空。半透明マテリアルは透過設定から自動除外） */
+export const EXCLUDED_BASIS_MATERIALS: ReadonlySet<string> = new Set();
 
 /** 色分け属性として扱わない内部・識別子系の userData キー（小文字比較） */
 export const EXCLUDED_ATTRIBUTE_KEYS: ReadonlySet<string> = new Set([
@@ -130,11 +126,8 @@ export function basisColorOf(key: string, unknownIndex?: number): string {
   return FALLBACK_BASIS_PALETTE[hash % FALLBACK_BASIS_PALETTE.length];
 }
 
-/** 汎用属性の値に対する表示色を返す（basis 以外は既定色に縛られずパレット順で割り当てる）。 */
-export function attributeValueColorOf(attributeKey: string, value: string, index?: number): string {
-  if (attributeKey === 'basis') {
-    return basisColorOf(value, index);
-  }
+/** 汎用属性の値に対する表示色を返す（すべての属性で共通のパレットから割り当てる）。 */
+export function attributeValueColorOf(_attributeKey: string, value: string, index?: number): string {
   if (index !== undefined) {
     return FALLBACK_BASIS_PALETTE[Math.abs(index) % FALLBACK_BASIS_PALETTE.length];
   }
@@ -145,10 +138,15 @@ export function attributeValueColorOf(attributeKey: string, value: string, index
   return FALLBACK_BASIS_PALETTE[hash % FALLBACK_BASIS_PALETTE.length];
 }
 
-/** 水面など、色分けでも元のマテリアルを保つべき対象かどうか。 */
+/** 半透明マテリアル（ガラス・水面等）など、色分けでも元の見た目を保つべき対象かどうか。 */
 export function isExcludedBasisMaterial(material?: MaterialLike | null): boolean {
-  if (!material || typeof material.name !== 'string') return false;
-  return EXCLUDED_BASIS_MATERIALS.has(material.name.trim().toLowerCase());
+  if (!material) return false;
+  if (material.transparent === true) return true;
+  if (typeof material.opacity === 'number' && material.opacity < 1) return true;
+  if (typeof material.name === 'string' && EXCLUDED_BASIS_MATERIALS.size > 0) {
+    return EXCLUDED_BASIS_MATERIALS.has(material.name.trim().toLowerCase());
+  }
+  return false;
 }
 
 function isCandidateAttributeKey(key: string): boolean {
@@ -388,48 +386,26 @@ export function inspectModelScene<M extends MaterialLike>(root: SceneNodeLike<M>
     });
   }
 
-  // 3. カテゴリとして意味のある属性のみを残し、表示順に並べる
+  // 3. カテゴリとして意味のある属性のみを残し、表示順に並べる（全属性を対等に扱う）
   const attributes: ModelAttribute[] = [];
   for (const [key, valueMap] of keyCounts) {
     const total = keyTotals.get(key) ?? 0;
     const uniqueCount = valueMap.size;
     if (uniqueCount === 0 || uniqueCount > MAX_ATTR_UNIQUE_VALUES) continue;
-    // 3 メッシュ以上あるのに全メッシュで値が異なる一意 ID のような属性は色分け対象から外す（basis は例外として常に許可）
-    if (key !== 'basis' && total >= 3 && uniqueCount === total) continue;
+    // 3 メッシュ以上あるのに全メッシュで値が異なる一意 ID のような属性は色分け対象から外す
+    if (total >= 3 && uniqueCount === total) continue;
 
-    let values: AttributeValueSummary[];
-    if (key === 'basis') {
-      const knownValues = KNOWN_BASIS_ORDER.filter((v) => valueMap.has(v));
-      const unknownValues = [...valueMap.keys()].filter((v) => !(v in KNOWN_BASIS_COLORS)).sort();
-      values = [
-        ...knownValues.map((value) => ({
-          value,
-          meshCount: valueMap.get(value)!,
-          color: basisColorOf(value),
-        })),
-        ...unknownValues.map((value, idx) => ({
-          value,
-          meshCount: valueMap.get(value)!,
-          color: basisColorOf(value, idx),
-        })),
-      ];
-    } else {
-      const sorted = [...valueMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      values = sorted.map(([value, meshCount], idx) => ({
-        value,
-        meshCount,
-        color: attributeValueColorOf(key, value, idx),
-      }));
-    }
+    const sorted = [...valueMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const values: AttributeValueSummary[] = sorted.map(([value, meshCount], idx) => ({
+      value,
+      meshCount,
+      color: attributeValueColorOf(key, value, idx),
+    }));
 
     attributes.push({ key, values, meshCount: total });
   }
 
-  attributes.sort((a, b) => {
-    if (a.key === 'basis') return -1;
-    if (b.key === 'basis') return 1;
-    return b.meshCount - a.meshCount || a.key.localeCompare(b.key);
-  });
+  attributes.sort((a, b) => b.meshCount - a.meshCount || a.key.localeCompare(b.key));
 
   const basisAttr = attributes.find((a) => a.key === 'basis');
   const basis: BasisSummary[] = basisAttr

@@ -1282,6 +1282,8 @@ export [type] interface MapView {
 }
 export [type] interface MaterialLike {
     name?: string;
+    transparent?: boolean;
+    opacity?: number;
 }
 export [type] type MediaKind = 'Model' | 'Image' | 'Video' | 'Audio';
 export [type] interface MediaOption {
@@ -1882,7 +1884,7 @@ export [value] applyMatrix: (m: M4, p: [number, number, number]) => [number, num
 export [value] applyPartVisibility: <M extends MaterialLike>(root: SceneNodeLike<M>, parts: readonly ModelPart[], hiddenPartIds: ReadonlySet<string>) => void
 export [value] articleBodiesOf: (bodies: AnnotationBodyItem[]) => AnnotationBodyItem[]
 export [value] articleSandbox: (url: string, pageOrigin: string) => null | string
-export [value] attributeValueColorOf: (attributeKey: string, value: string, index?: number | undefined) => string
+export [value] attributeValueColorOf: (_attributeKey: string, value: string, index?: number | undefined) => string
 export [value] authorizedUrl: (url: string, state: undefined | { phase: string; location?: AuthSubstitute | undefined; substitute?: AuthSubstitute | undefined; }) => null | string
 export [value] autoRotateOnSelectParams: (on: boolean) => Partial<Record<"annotations" | "autoRotateOnSelect" | "canvas" | "centerX" | "centerY" | "clustering" | "id" | "license" | "mapLat" | "mapLng" | "mapZoom" | "rotation" | "search" | "zoom", null | string>>
 export [value] basisColorOf: (key: string, unknownIndex?: number | undefined) => string

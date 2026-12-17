@@ -10,7 +10,6 @@ import {
   initialHiddenPartsOf,
   inspectModelScene,
   isExcludedBasisMaterial,
-  KNOWN_BASIS_COLORS,
   resolveNodeAttribute,
   resolveNodeBasis,
   resolvePartNodes,
@@ -51,31 +50,26 @@ function makeMesh(
   return makeNode({ name, isMesh: true, material, userData, visible });
 }
 
-function mat(name: string, id = name): TestMaterial {
-  return { name, id };
+function mat(name: string, id = name, extra?: Partial<TestMaterial>): TestMaterial {
+  return { name, id, ...extra };
 }
 
 describe('basisColorOf and isExcludedBasisMaterial', () => {
-  it('returns known colors for plan-position and conjecture', () => {
-    expect(basisColorOf('plan-position')).toBe('#7f9bb3');
-    expect(basisColorOf('conjecture')).toBe('#d9803f');
-  });
-
-  it('assigns palette colors for unknown basis keys', () => {
-    expect(basisColorOf('excavated', 0)).toBe(FALLBACK_BASIS_PALETTE[0]);
-    expect(basisColorOf('literary-source', 1)).toBe(FALLBACK_BASIS_PALETTE[1]);
+  it('assigns palette colors uniformly for any key', () => {
+    expect(basisColorOf('plan-position', 0)).toBe(FALLBACK_BASIS_PALETTE[0]);
+    expect(basisColorOf('conjecture', 1)).toBe(FALLBACK_BASIS_PALETTE[1]);
+    expect(basisColorOf('excavated', 2)).toBe(FALLBACK_BASIS_PALETTE[2]);
     // ハッシュでも決定的かつパレット内の色を返す
     const h = basisColorOf('epigraphy');
     expect(FALLBACK_BASIS_PALETTE).toContain(h);
     expect(basisColorOf('epigraphy')).toBe(h);
   });
 
-  it('excludes water material regardless of case or surrounding whitespace', () => {
-    expect(isExcludedBasisMaterial({ name: 'water' })).toBe(true);
-    expect(isExcludedBasisMaterial({ name: 'Water' })).toBe(true);
-    expect(isExcludedBasisMaterial({ name: '  WATER  ' })).toBe(true);
+  it('excludes transparent materials regardless of material name', () => {
+    expect(isExcludedBasisMaterial({ name: 'glass', transparent: true })).toBe(true);
+    expect(isExcludedBasisMaterial({ name: 'water', opacity: 0.5 })).toBe(true);
+    expect(isExcludedBasisMaterial({ name: 'water', opacity: 1 })).toBe(false);
     expect(isExcludedBasisMaterial({ name: 'stone' })).toBe(false);
-    expect(isExcludedBasisMaterial({ name: 'pool_water' })).toBe(false);
     expect(isExcludedBasisMaterial(undefined)).toBe(false);
   });
 });
@@ -113,7 +107,7 @@ describe('inspectModelScene', () => {
       makeMesh('walls_1', mat('stone')),
     ]);
     const wallsConj = makeMesh('walls_conjectured', mat('wall'), { basis: 'conjecture' });
-    const poolWater = makeMesh('pool_water', mat('water'), { basis: 'conjecture' });
+    const poolWater = makeMesh('pool_water', mat('water', 'water', { transparent: true }), { basis: 'conjecture' });
     const cols = [1, 2, 3, 4].map((i) => makeMesh(`col${i}`, mat('stone'), { basis: 'plan-position' }));
     const doors = [0, 1, 2].map((i) => makeMesh(`door_${i}`, mat('door'), { basis: 'conjecture' }));
     const curtains = makeNode({ name: 'curtains', userData: { basis: 'conjecture' } }, [
@@ -136,11 +130,11 @@ describe('inspectModelScene', () => {
 
     const info = inspectModelScene(scene);
 
-    // plan-position: walls(2) + cols(4) = 6
-    // conjecture: walls_conjectured(1) + doors(3) + curtains(2) + roofs(1) = 7 (pool_water は water マテリアルなので除外)
+    // conjecture(7) が plan-position(6) より件数が多いため先に並び、パレット順に色が割り当たる
+    // (pool_water は半透明マテリアルなので除外)
     expect(info.basis).toEqual([
-      { key: 'plan-position', meshCount: 6, color: KNOWN_BASIS_COLORS['plan-position'] },
-      { key: 'conjecture', meshCount: 7, color: KNOWN_BASIS_COLORS.conjecture },
+      { key: 'conjecture', meshCount: 7, color: FALLBACK_BASIS_PALETTE[0] },
+      { key: 'plan-position', meshCount: 6, color: FALLBACK_BASIS_PALETTE[1] },
     ]);
 
     // helperLight は除外、col1..4 と door_0..2 はそれぞれ 1 パーツにまとまる
@@ -190,40 +184,41 @@ describe('inspectModelScene', () => {
     expect(hasModelFeatures(info)).toBe(true);
   });
 
-  it('sorts unknown basis keys alphabetically after known ones with distinct fallback colors', () => {
+  it('sorts values by mesh count descending then alphabetically with distinct palette colors', () => {
     const scene = makeNode({ name: 'Scene' }, [
       makeMesh('a', mat('m1'), { basis: 'z-source' }),
       makeMesh('b', mat('m2'), { basis: 'conjecture' }),
+      makeMesh('b2', mat('m2b'), { basis: 'conjecture' }),
       makeMesh('c', mat('m3'), { basis: 'a-source' }),
-      makeMesh('d', mat('m4'), { basis: 'plan-position' }),
     ]);
     const info = inspectModelScene(scene);
-    expect(info.basis.map((b) => b.key)).toEqual(['plan-position', 'conjecture', 'a-source', 'z-source']);
-    expect(info.basis[2].color).toBe(FALLBACK_BASIS_PALETTE[0]);
-    expect(info.basis[3].color).toBe(FALLBACK_BASIS_PALETTE[1]);
+    expect(info.basis.map((b) => b.key)).toEqual(['conjecture', 'a-source', 'z-source']);
+    expect(info.basis[0].color).toBe(FALLBACK_BASIS_PALETTE[0]);
+    expect(info.basis[1].color).toBe(FALLBACK_BASIS_PALETTE[1]);
+    expect(info.basis[2].color).toBe(FALLBACK_BASIS_PALETTE[2]);
   });
 });
 
 describe('applyBasisColoring', () => {
-  it('replaces materials by basis (including inherited and array materials), skips water, and restores originals on OFF', () => {
+  it('replaces materials by basis (including inherited and array materials), skips transparent materials, and restores originals on OFF', () => {
     const wallMat = mat('wall', 'orig-wall');
     const stoneMat = mat('stone', 'orig-stone');
-    const waterMat = mat('water', 'orig-water');
+    const glassMat = mat('glass', 'orig-glass', { transparent: true });
     const woodMat = mat('wood', 'orig-wood');
     const plainMat = mat('plain', 'orig-plain');
 
     const inheritedLeaf = makeMesh('walls_prim', wallMat);
     const wallsGroup = makeNode({ name: 'walls', userData: { basis: 'plan-position' } }, [inheritedLeaf]);
-    const waterMesh = makeMesh('pool_water', waterMat, { basis: 'conjecture' });
-    const multiMatMesh = makeMesh('basin', [stoneMat, waterMat], { basis: 'conjecture' });
-    const unknownBasisMesh = makeMesh('inscribed', woodMat, { basis: 'epigraphy' });
+    const glassMesh = makeMesh('window_glass', glassMat, { basis: 'conjecture' });
+    const multiMatMesh = makeMesh('basin', [stoneMat, glassMat], { basis: 'conjecture' });
+    const otherMesh = makeMesh('inscribed', woodMat, { basis: 'conjecture' });
     const noBasisMesh = makeMesh('untagged', plainMat);
 
     const scene = makeNode({ name: 'Scene' }, [
       wallsGroup,
-      waterMesh,
+      glassMesh,
       multiMatMesh,
-      unknownBasisMesh,
+      otherMesh,
       noBasisMesh,
     ]);
 
@@ -245,21 +240,15 @@ describe('applyBasisColoring', () => {
     expect(inheritedLeaf.material).toEqual({
       name: 'basis:plan-position',
       id: 'basis:plan-position',
-      color: '#7f9bb3',
+      color: colorMap.get('plan-position'),
     });
-    // water 単一マテリアルはそのまま
-    expect(waterMesh.material).toBe(waterMat);
-    // 配列マテリアル: stone は置換され、water はそのまま
+    // 半透明単一マテリアルはそのまま
+    expect(glassMesh.material).toBe(glassMat);
+    // 配列マテリアル: stone は置換され、半透明はそのまま
     expect(Array.isArray(multiMatMesh.material)).toBe(true);
     const multiArr = multiMatMesh.material as TestMaterial[];
-    expect(multiArr[0]).toEqual({ name: 'basis:conjecture', id: 'basis:conjecture', color: '#d9803f' });
-    expect(multiArr[1]).toBe(waterMat);
-    // 未知の basis も自動パレット色で置換
-    expect(unknownBasisMesh.material).toEqual({
-      name: 'basis:epigraphy',
-      id: 'basis:epigraphy',
-      color: FALLBACK_BASIS_PALETTE[0],
-    });
+    expect(multiArr[0]).toEqual({ name: 'basis:conjecture', id: 'basis:conjecture', color: colorMap.get('conjecture') });
+    expect(multiArr[1]).toBe(glassMat);
     // basis なしのメッシュは未変更
     expect(noBasisMesh.material).toBe(plainMat);
 
@@ -267,9 +256,9 @@ describe('applyBasisColoring', () => {
     applyBasisColoring(scene, false, state, getMat, colorMap);
 
     expect(inheritedLeaf.material).toBe(wallMat);
-    expect(waterMesh.material).toBe(waterMat);
-    expect(multiMatMesh.material).toEqual([stoneMat, waterMat]);
-    expect(unknownBasisMesh.material).toBe(woodMat);
+    expect(glassMesh.material).toBe(glassMat);
+    expect(multiMatMesh.material).toEqual([stoneMat, glassMat]);
+    expect(otherMesh.material).toBe(woodMat);
     expect(noBasisMesh.material).toBe(plainMat);
 
     // 再度 ON → OFF しても元マテリアルが失われない
@@ -277,7 +266,7 @@ describe('applyBasisColoring', () => {
     expect(inheritedLeaf.material).toEqual({
       name: 'basis:plan-position',
       id: 'basis:plan-position',
-      color: '#7f9bb3',
+      color: colorMap.get('plan-position'),
     });
     applyBasisColoring(scene, false, state, getMat, colorMap);
     expect(inheritedLeaf.material).toBe(wallMat);
@@ -332,7 +321,7 @@ describe('applyPartVisibility and initialHiddenPartsOf', () => {
 });
 
 describe('generic attribute coloring', () => {
-  it('detects arbitrary string attributes, prioritizes basis, and filters noise', () => {
+  it('detects arbitrary string attributes uniformly by mesh count and filters noise', () => {
     const m1 = makeMesh('bldg_1', mat('wood'), {
       basis: 'plan-position',
       period: '1912',
@@ -352,30 +341,28 @@ describe('generic attribute coloring', () => {
       uniqueCode: 'code-2',
     });
     const m3 = makeMesh('bldg_3', mat('brick'), {
-      basis: 'find',
+      basis: 'conjecture',
       period: '1930',
       use: 'shop',
       door: 3,
       id: 'obj-3',
       uniqueCode: 'code-3',
     });
-    const scene = makeNode({ name: 'Scene' }, [m1, m2, m3]);
+    const m4 = makeMesh('bldg_4', mat('brick'), {
+      period: '1930',
+    });
+    const scene = makeNode({ name: 'Scene' }, [m1, m2, m3, m4]);
 
     const info = inspectModelScene(scene);
     const attrKeys = (info.attributes ?? []).map((a) => a.key);
-    expect(attrKeys[0]).toBe('basis');
-    expect(attrKeys).toContain('period');
-    expect(attrKeys).toContain('use');
+    // period(4件) が basis(3件)・use(3件) より件数が多いため先頭（basis 特別扱いなし）
+    expect(attrKeys).toEqual(['period', 'basis', 'use']);
     // 数値・内部キー・長文・全件バラバラな一意IDは除外される
     expect(attrKeys).not.toContain('door');
     expect(attrKeys).not.toContain('id');
     expect(attrKeys).not.toContain('_internal');
     expect(attrKeys).not.toContain('note');
     expect(attrKeys).not.toContain('uniqueCode');
-
-    const basisAttr = info.attributes!.find((a) => a.key === 'basis')!;
-    expect(basisAttr.values.map((v) => v.value)).toEqual(['plan-position', 'conjecture', 'find']);
-    expect(basisAttr.values.find((v) => v.value === 'find')?.color).toBe(KNOWN_BASIS_COLORS.find);
   });
 
   it('inherits arbitrary attributes from parent groups and enables panel without basis', () => {
