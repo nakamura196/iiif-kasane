@@ -110,8 +110,9 @@ function ViewerLayout({
   });
 
   useEffect(() => {
-    setOpen(readInitialSidePanelOpen(panelOpen));
-    // Run once on mount to match SidePanel's initial-open behavior.
+    const id = window.requestAnimationFrame(() => setOpen(readInitialSidePanelOpen(panelOpen)));
+    return () => window.cancelAnimationFrame(id);
+    // Run once on mount to match SidePanel's initial-open behavior without SSR hydration mismatch.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
