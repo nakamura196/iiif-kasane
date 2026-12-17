@@ -21,8 +21,8 @@
     {
       "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/portico",
       "type": "Canvas",
-      "width": 4096,
-      "height": 2048,
+      "width": 6144,
+      "height": 3072,
       "behavior": ["equirectangular"],
       "label": { "ja": ["中庭の柱廊"], "en": ["Peristyle Portico"] },
       "summary": {
@@ -50,16 +50,16 @@
                 "type": "Choice",
                 "items": [
                   {
-                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_portico_s.jpg",
-                    "type": "Image",
-                    "format": "image/jpeg",
-                    "label": { "ja": ["標準（軽量版）"], "en": ["Standard (light)"] }
-                  },
-                  {
                     "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_portico.jpg",
                     "type": "Image",
                     "format": "image/jpeg",
-                    "label": { "ja": ["高精細（原寸）"], "en": ["High resolution"] }
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_portico_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
                   }
                 ]
               }
@@ -71,8 +71,8 @@
     {
       "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/court",
       "type": "Canvas",
-      "width": 4096,
-      "height": 2048,
+      "width": 6144,
+      "height": 3072,
       "behavior": ["equirectangular"],
       "label": { "ja": ["中庭"], "en": ["Courtyard"] },
       "summary": {
@@ -100,16 +100,16 @@
                 "type": "Choice",
                 "items": [
                   {
-                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_court_s.jpg",
-                    "type": "Image",
-                    "format": "image/jpeg",
-                    "label": { "ja": ["標準（軽量版）"], "en": ["Standard (light)"] }
-                  },
-                  {
                     "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_court.jpg",
                     "type": "Image",
                     "format": "image/jpeg",
-                    "label": { "ja": ["高精細（原寸）"], "en": ["High resolution"] }
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_court_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
                   }
                 ]
               }
@@ -121,8 +121,8 @@
     {
       "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/room33",
       "type": "Canvas",
-      "width": 4096,
-      "height": 2048,
+      "width": 6144,
+      "height": 3072,
       "behavior": ["equirectangular"],
       "label": { "ja": ["部屋33（広間）"], "en": ["Room 33 (Hall)"] },
       "summary": {
@@ -150,16 +150,16 @@
                 "type": "Choice",
                 "items": [
                   {
-                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_room33_s.jpg",
-                    "type": "Image",
-                    "format": "image/jpeg",
-                    "label": { "ja": ["標準（軽量版）"], "en": ["Standard (light)"] }
-                  },
-                  {
                     "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_room33.jpg",
                     "type": "Image",
                     "format": "image/jpeg",
-                    "label": { "ja": ["高精細（原寸）"], "en": ["High resolution"] }
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_room33_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
                   }
                 ]
               }
@@ -171,8 +171,8 @@
     {
       "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/pool",
       "type": "Canvas",
-      "width": 4096,
-      "height": 2048,
+      "width": 6144,
+      "height": 3072,
       "behavior": ["equirectangular"],
       "label": { "ja": ["水盤のある部屋"], "en": ["Room with Basin"] },
       "summary": {
@@ -200,16 +200,16 @@
                 "type": "Choice",
                 "items": [
                   {
-                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_pool_s.jpg",
-                    "type": "Image",
-                    "format": "image/jpeg",
-                    "label": { "ja": ["標準（軽量版）"], "en": ["Standard (light)"] }
-                  },
-                  {
                     "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_pool.jpg",
                     "type": "Image",
                     "format": "image/jpeg",
-                    "label": { "ja": ["高精細（原寸）"], "en": ["High resolution"] }
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_pool_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
                   }
                 ]
               }
