@@ -134,6 +134,7 @@ export [type] interface PanelContext {
     manifest?: ManifestV4 | null;
     annotationCount?: number;
     localAnnotationCount?: number;
+    modelInspection?: ModelInspection | null;
     shown?: ShownManifest;
     containerLocalAnnotationCount?: number;
 }
@@ -237,7 +238,9 @@ export [value] annotationsAtom3: PrimitiveAtom<Annotation3[]> & WithInitialValue
 export [value] canPlayPuzzle: (props: PanelContext) => boolean
 export [value] canvasLayersAtom: PrimitiveAtom<null | { canvasId: string; items: LayerItem[]; }> & WithInitialValue<null | { canvasId: string; items: LayerItem[]; }>
 export [value] choiceCompareAtom: PrimitiveAtom<{ mode: ChoiceCompareMode; b: Record<string, number>; opacity: number; }> & WithInitialValue<{ mode: ChoiceCompareMode; b: Record<string, number>; opacity: number; }>
+export [value] colorByBasisAtom: PrimitiveAtom<boolean> & WithInitialValue<boolean>
 export [value] compareClipOf: (mode: CompareMode, split: number, lens: LensPoint, direction?: SwipeDirection) => string
+export [value] hiddenModelPartsAtom: PrimitiveAtom<Record<string, boolean>> & WithInitialValue<Record<string, boolean>>
 export [value] infoPanelAtom: PrimitiveAtom<InfoPanelContent | null> & WithInitialValue<InfoPanelContent | null>
 export [value] layerOrderAtom: PrimitiveAtom<Record<string, string[]>> & WithInitialValue<Record<string, string[]>>
 export [value] layerPlaybackAtom: PrimitiveAtom<LayerPlayback | null> & WithInitialValue<LayerPlayback | null>
@@ -249,6 +252,7 @@ export [value] manifestUrlAtom: PrimitiveAtom<null | string> & WithInitialValue<
 export [value] measuringAtom: PrimitiveAtom<boolean> & WithInitialValue<boolean>
 export [value] modelAnimationAtom: PrimitiveAtom<{ clips: number; playing: boolean; }> & WithInitialValue<{ clips: number; playing: boolean; }>
 export [value] modelChoicesAtom: PrimitiveAtom<Record<string, number>> & WithInitialValue<Record<string, number>>
+export [value] modelInspectionAtom: PrimitiveAtom<ModelInspection | null> & WithInitialValue<ModelInspection | null>
 export [value] modelRadiusAtom: PrimitiveAtom<null | number> & WithInitialValue<null | number>
 export [value] paintedModelsAtom: PrimitiveAtom<PaintedModel[]> & WithInitialValue<PaintedModel[]>
 export [value] pointInBox: (box: HTMLElement, e: { clientX: number; clientY: number; }) => LensPoint
@@ -624,6 +628,14 @@ export [type] type AuthTokenMessage = {
     heading?: string;
     note?: string;
 };
+export [type] interface BasisColorState<M extends MaterialLike = MaterialLike> {
+    originals: WeakMap<SceneNodeLike<M>, M | M[]>;
+}
+export [type] interface BasisSummary {
+    key: string;
+    meshCount: number;
+    color: string;
+}
 export [type] interface Box {
     x: number;
     y: number;
@@ -885,7 +897,9 @@ export [type] interface Detection {
 }
 export [type] type DisplayUnit = 'mm' | 'cm' | 'in';
 export [value] EMPTY_FILTER: AnnotationFilter
+export [value] EXCLUDED_BASIS_MATERIALS: ReadonlySet<string>
 export [value] EXPAND_LIMIT: 24
+export [value] FALLBACK_BASIS_PALETTE: readonly string[]
 export [value] FALLBACK_PALETTE: readonly string[]
 export [value] FIT_MARGIN: 1.2
 export [value] FOCUS_DISTANCE_FACTOR: 0.9
@@ -1159,6 +1173,7 @@ export [type] interface InfoPanelContent {
     bibliography: BibliographyItem[];
 }
 export [value] KIND_ORDER: readonly ["supplementing", "painting", "commenting", "describing", "tagging", "classifying", "identifying", "linking", "bookmarking", "questioning", "replying", "editing", "moderating", "highlighting"]
+export [value] KNOWN_BASIS_COLORS: Readonly<Record<string, string>>
 export [value] KOTEN_DET_SIZE: 1024
 export [value] KOTEN_NMS: { score: number; iou: number; scoreMin: number; topK: number; maxKeep: number; }
 export [value] KOTEN_REC_H: 32
@@ -1258,6 +1273,9 @@ export [type] interface MapView {
     center: LngLat;
     zoom: number;
 }
+export [type] interface MaterialLike {
+    name?: string;
+}
 export [type] type MediaKind = 'Model' | 'Image' | 'Video' | 'Audio';
 export [type] interface MediaOption {
     url: string;
@@ -1268,11 +1286,24 @@ export [type] interface MediaOption {
     height?: number;
     duration?: number;
 }
+export [type] interface ModelInspection {
+    basis: BasisSummary[];
+    parts: ModelPart[];
+}
 export [type] interface ModelOption {
     url: string;
     label: unknown;
     body: unknown;
     matrix?: number[];
+}
+export [type] interface ModelPart {
+    id: string;
+    label: string;
+    nodeIndices: number[];
+    nodeNames: string[];
+    count: number;
+    defaultVisible: boolean;
+    basis: string | null;
 }
 export [value] NDL_CLASSES: readonly ["text_block", "line_main", "line_caption", "line_ad", "line_note", "line_note_tochu", "block_fig", "block_ad", "block_pillar", "block_folio", "block_rubi", "block_chart", "block_eqn", "block_cfm", "block_eng", "block_table", "line_title"]
 export [value] NDL_DET_CONF: 0.25
@@ -1533,6 +1564,15 @@ export [type] interface Sam2Point {
 export [type] interface SceneCamera extends DefaultCamera {
     id: string;
     label: unknown;
+}
+export [type] interface SceneNodeLike<M extends MaterialLike = MaterialLike> {
+    name: string;
+    visible: boolean;
+    isMesh?: boolean;
+    parent?: SceneNodeLike<M> | null;
+    children: SceneNodeLike<M>[];
+    userData?: Record<string, unknown>;
+    material?: M | M[];
 }
 export [type] interface SceneStoryAnnotation {
     anno: AnnotationV4;
@@ -1821,16 +1861,20 @@ export [value] annotationTitleOf: (anno: Json) => unknown
 export [value] annotationsOfSelection: <T extends { id: string; hitId?: string; }>(annotations: T[], selectedHit: null | string) => T[]
 export [value] annotationsParams: (on: boolean) => Partial<Record<"annotations" | "autoRotateOnSelect" | "canvas" | "centerX" | "centerY" | "clustering" | "id" | "license" | "mapLat" | "mapLng" | "mapZoom" | "rotation" | "search" | "zoom", null | string>>
 export [value] annotationsTouching: (graph: AnnotationGraph, nodeId: string) => number
+export [value] applyBasisColoring: <M extends MaterialLike>(root: SceneNodeLike<M>, enabled: boolean, state: BasisColorState<M>, getBasisMaterial: (key: string, color: string) => M, colorMap?: ReadonlyMap<string, string> | undefined) => void
 export [value] applyGeorefPatch: (search: string, patch: Partial<Record<"annotations" | "autoRotateOnSelect" | "canvas" | "centerX" | "centerY" | "clustering" | "id" | "license" | "mapLat" | "mapLng" | "mapZoom" | "rotation" | "search" | "zoom", null | string>>) => string
 export [value] applyMatrix: (m: M4, p: [number, number, number]) => [number, number, number]
+export [value] applyPartVisibility: <M extends MaterialLike>(root: SceneNodeLike<M>, parts: readonly ModelPart[], hiddenPartIds: ReadonlySet<string>) => void
 export [value] articleBodiesOf: (bodies: AnnotationBodyItem[]) => AnnotationBodyItem[]
 export [value] articleSandbox: (url: string, pageOrigin: string) => null | string
 export [value] authorizedUrl: (url: string, state: undefined | { phase: string; location?: AuthSubstitute | undefined; substitute?: AuthSubstitute | undefined; }) => null | string
 export [value] autoRotateOnSelectParams: (on: boolean) => Partial<Record<"annotations" | "autoRotateOnSelect" | "canvas" | "centerX" | "centerY" | "clustering" | "id" | "license" | "mapLat" | "mapLng" | "mapZoom" | "rotation" | "search" | "zoom", null | string>>
+export [value] basisColorOf: (key: string, unknownIndex?: number | undefined) => string
 export [value] bboxOf: (rings: Point[][]) => Box
 export [value] bgrTensor: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, mean: number[], std: number[]) => Float32Array<ArrayBufferLike>
 export [value] bodySearchParts: (b: AnnotationBodyItem, assumeHtml?: boolean) => string[]
 export [value] buildAnnotationGraph: (items: GraphItem[], object?: GraphObject | undefined, locale?: string) => AnnotationGraph
+export [value] buildModelParts: <M extends MaterialLike>(nodes: SceneNodeLike<M>[]) => ModelPart[]
 export [value] buildTicks: (physicalLength: number, pixelsPerUnit: number, originPx: number, viewPx: number, startPx?: number) => { ticks: Tick[]; interval: number; }
 export [value] cachedSearchText: (key: object, build: () => string[]) => string
 export [value] candidatesOfManifest: (raw: unknown, locale: string, fallbackLabel?: string) => CompareCandidate[]
@@ -1875,6 +1919,7 @@ export [value] contentSearchUrl: (service: { id: string; }, q: string) => string
 export [value] contentStateOf: (json: unknown) => ContentStateTargets | null
 export [value] convertToV4: (manifest: unknown) => ManifestV4
 export [value] countBy: (values: string[]) => Facet[]
+export [value] createBasisColorState: <M extends MaterialLike = MaterialLike>() => BasisColorState<M>
 export [value] creatorFacets: (annotations: Annotation[]) => Facet[]
 export [value] cropSide: (side: CompareSide, region: ImageRegion) => CompareSide
 export [value] curationCandidatesOf: (curation: unknown, manifests: Map<string, unknown>, locale: string) => CompareCandidate[]
@@ -1934,6 +1979,7 @@ export [value] groupSpreads: (order: number[], mode: ViewingMode, standalone: (i
 export [value] hasAnnotationBody: (d: { text?: string | undefined; label?: string | undefined; }) => boolean
 export [value] hasChronology: (entries: CollectionEntry[]) => boolean
 export [value] hasConnections: (item: GraphItem) => boolean
+export [value] hasModelFeatures: (info: ModelInspection | null | undefined) => boolean
 export [value] hasToc: (manifest: unknown) => boolean
 export [value] highlightParts: (text: string, q: string) => { text: string; hit: boolean; }[]
 export [value] hitUnionXywh: (regions: ContentSearchRegion[], canvasId: string) => undefined | { box: [number, number, number, number]; count: number; }
@@ -1950,7 +1996,9 @@ export [value] imageViewParams: (v: GeorefImageView) => Partial<Record<"annotati
 export [value] imageViewToStage: (v: GeorefImageView, stage: StageGeometry, canvasWidth: number, canvasHeight: number, rotation?: number) => StageView
 export [value] infoCandidateOf: (json: unknown, url: string) => CompareCandidate | null
 export [value] initialExpansion: (graph: AnnotationGraph, rootId: string, limit?: number) => Set<string>
+export [value] initialHiddenPartsOf: (parts: readonly ModelPart[]) => Record<string, boolean>
 export [value] inlineSharedServices: <T>(manifest: T) => T
+export [value] inspectModelScene: <M extends MaterialLike>(root: SceneNodeLike<M>) => ModelInspection
 export [value] intersect: (a: ImageRegion, b: ImageRegion) => ImageRegion | null
 export [value] iouOf: (boxes: ArrayLike<number>, a: number, b: number) => number
 export [value] isAnnotationAt: (a: CanvasAnnotation, seconds: number, instantWindow?: number) => boolean
@@ -1958,6 +2006,7 @@ export [value] isCaptions: (s: SupplementingContent) => boolean
 export [value] isCollectionJson: (raw: unknown) => boolean
 export [value] isComposite: (timeline: Timeline | null) => boolean
 export [value] isCuration: (json: unknown) => boolean
+export [value] isExcludedBasisMaterial: (material?: MaterialLike | null | undefined) => boolean
 export [value] isFilterActive: (f: AnnotationFilter) => boolean
 export [value] isGeoreferencing: (anno: Json) => boolean
 export [value] isImageBody: (b: AnnotationBodyItem) => boolean
@@ -2124,6 +2173,8 @@ export [value] resizeLinearCv: (px: Uint8ClampedArray<ArrayBufferLike>, w: numbe
 export [value] resizeRgba: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, outW: number, outH: number) => Uint8ClampedArray<ArrayBufferLike>
 export [value] resolveCompareItems: (targets: (CanvasTarget & { manifestUrl?: string | undefined; })[], sources: CompareSource[]) => CompareItem[]
 export [value] resolveCuration: (curation: unknown, fetchJson: (url: string) => Promise<unknown>, options?: { pos?: number | undefined; concurrency?: number | undefined; }) => Promise<Json | null>
+export [value] resolveNodeBasis: <M extends MaterialLike>(node: SceneNodeLike<M>) => null | string
+export [value] resolvePartNodes: <M extends MaterialLike>(root: SceneNodeLike<M>) => SceneNodeLike<M>[]
 export [value] resolveRegion: (spec: string | undefined, width: number, height: number) => ImageRegion
 export [value] resolveStyle: (rules: StyleRules | undefined, classes: string[] | undefined) => StyleDeclarations
 export [value] rewriteOldGeoHost: (url: string) => string
