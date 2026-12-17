@@ -9,22 +9,6 @@ import type { Panel, PanelContext } from './types';
 // 3D モデル（GLB）の属性（userData / glTF extras）による色分け切替と、パーツ（ノード）ごとの表示 ON/OFF。
 // モデルに色分け可能な属性または複数パーツがあるときだけ右パネルのタブに表示される。
 
-const KNOWN_ATTR_LABEL_KEYS: Readonly<Record<string, string>> = {
-  basis: 'attrBasis',
-  period: 'attrPeriod',
-  phase: 'attrPhase',
-  category: 'attrCategory',
-  use: 'attrUse',
-  material: 'attrMaterial',
-  state: 'attrState',
-};
-
-const KNOWN_BASIS_VALUE_KEYS: Readonly<Record<string, string>> = {
-  'plan-position': 'basisPlanPosition',
-  conjecture: 'basisConjecture',
-  find: 'basisFind',
-};
-
 function ModelPartsTab() {
   const t = useTranslations('ModelParts');
   const inspection = useAtomValue(modelInspectionAtom);
@@ -58,19 +42,6 @@ function ModelPartsTab() {
   const dotColorMap = dotAttr ? new Map(dotAttr.values.map((v) => [v.value, v.color])) : undefined;
   const hiddenCount = parts.filter((p) => !!hiddenParts[p.id]).length;
 
-  const attrLabel = (key: string): string => {
-    const msgKey = KNOWN_ATTR_LABEL_KEYS[key.toLowerCase()];
-    return msgKey ? t(msgKey) : key;
-  };
-
-  const valueLabel = (attrKey: string, value: string): string => {
-    if (attrKey === 'basis') {
-      const msgKey = KNOWN_BASIS_VALUE_KEYS[value];
-      if (msgKey) return t(msgKey);
-    }
-    return value;
-  };
-
   const setSelectedAttribute = (nextKey: string | null) => {
     setColorAttribute(nextKey);
     setColorByBasis(nextKey === 'basis');
@@ -94,7 +65,7 @@ function ModelPartsTab() {
       {attributes.length > 0 && (
         <section className="space-y-2">
           <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            {attributes.length === 1 && attributes[0].key === 'basis' ? t('basisHeading') : t('coloringHeading')}
+            {t('coloringHeading')}
           </h3>
 
           {attributes.length === 1 ? (
@@ -105,11 +76,7 @@ function ModelPartsTab() {
                 onChange={(e) => setSelectedAttribute(e.target.checked ? attributes[0].key : null)}
                 className="h-4 w-4 accent-blue-600"
               />
-              <span className="font-medium">
-                {attributes[0].key === 'basis'
-                  ? t('colorByBasis')
-                  : t('colorByAttribute', { attr: attrLabel(attributes[0].key) })}
-              </span>
+              <span className="font-medium">{t('colorByAttribute', { attr: attributes[0].key })}</span>
             </label>
           ) : (
             <label className="block space-y-1">
@@ -120,47 +87,36 @@ function ModelPartsTab() {
                 className="w-full rounded border border-[var(--ds-border)] bg-[var(--ds-surface)] px-2.5 py-2 text-sm text-[var(--ds-fg)]"
               >
                 <option value="">{t('coloringNone')}</option>
-                {attributes.map((attr) => {
-                  const label = attrLabel(attr.key);
-                  return (
-                    <option key={attr.key} value={attr.key}>
-                      {label !== attr.key ? `${label} (${attr.key})` : attr.key}
-                    </option>
-                  );
-                })}
+                {attributes.map((attr) => (
+                  <option key={attr.key} value={attr.key}>
+                    {attr.key}
+                  </option>
+                ))}
               </select>
             </label>
           )}
 
           {legendAttr && (
             <ul className="space-y-1.5 pl-0.5">
-              {legendAttr.values.map((item) => {
-                const label = valueLabel(legendAttr.key, item.value);
-                return (
-                  <li key={item.value} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="flex items-center gap-2 min-w-0" title={item.value}>
-                      <span
-                        className="inline-block h-3 w-3 shrink-0 rounded-sm border border-black/15 dark:border-white/20"
-                        style={{ backgroundColor: item.color }}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{label}</span>
-                      {label !== item.value && (
-                        <span className="text-gray-400 dark:text-gray-500 font-mono text-[11px] truncate">
-                          ({item.value})
-                        </span>
-                      )}
-                    </span>
-                    <span className="shrink-0 text-gray-500 dark:text-gray-400 tabular-nums">
-                      {t('meshCount', { count: item.meshCount })}
-                    </span>
-                  </li>
-                );
-              })}
+              {legendAttr.values.map((item) => (
+                <li key={item.value} className="flex items-center justify-between gap-2 text-xs">
+                  <span className="flex items-center gap-2 min-w-0" title={item.value}>
+                    <span
+                      className="inline-block h-3 w-3 shrink-0 rounded-sm border border-black/15 dark:border-white/20"
+                      style={{ backgroundColor: item.color }}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{item.value}</span>
+                  </span>
+                  <span className="shrink-0 text-gray-500 dark:text-gray-400 tabular-nums">
+                    {t('meshCount', { count: item.meshCount })}
+                  </span>
+                </li>
+              ))}
             </ul>
           )}
 
-          <p className="text-xs text-gray-500 dark:text-gray-400">{t('basisNote')}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{t('coloringNote')}</p>
         </section>
       )}
 
