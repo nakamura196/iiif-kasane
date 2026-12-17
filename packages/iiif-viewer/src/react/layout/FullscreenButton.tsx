@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { useTranslations } from '../env';
 
 const subscribeNoop = () => () => {};
@@ -61,7 +61,13 @@ function FullscreenIcon({ active }: { active: boolean }) {
  * Toggles browser Fullscreen API on the enclosing `.iiif-viewer` container (falling back to the nearest ancestor).
  * Hidden automatically when Fullscreen API is unavailable or disabled (e.g. restricted iframes or SSR).
  */
-export default function FullscreenButton({ className = '' }: { className?: string }) {
+export default function FullscreenButton({
+  className = '',
+  targetRef,
+}: {
+  className?: string;
+  targetRef?: RefObject<HTMLElement | null>;
+}) {
   const t = useTranslations('ImageTools');
   const buttonRef = useRef<HTMLButtonElement>(null);
   const supported = useSyncExternalStore(subscribeNoop, isFullscreenSupported, getServerSupported);
@@ -70,8 +76,8 @@ export default function FullscreenButton({ className = '' }: { className?: strin
   const resolveTarget = useCallback((): Element | null => {
     const btn = buttonRef.current;
     if (!btn) return null;
-    return btn.closest('.iiif-viewer') ?? btn.parentElement ?? document.documentElement;
-  }, []);
+    return btn.closest('.iiif-viewer') ?? targetRef?.current ?? btn.parentElement ?? document.documentElement;
+  }, [targetRef]);
 
   useEffect(() => {
     if (!supported) return;
@@ -86,8 +92,8 @@ export default function FullscreenButton({ className = '' }: { className?: strin
   }, [supported, resolveTarget]);
 
   const toggle = useCallback(() => {
-    toggleElementFullscreen(buttonRef.current);
-  }, []);
+    toggleElementFullscreen(targetRef?.current ?? buttonRef.current);
+  }, [targetRef]);
 
   if (!supported) return null;
 
@@ -104,7 +110,7 @@ export default function FullscreenButton({ className = '' }: { className?: strin
       aria-label={label}
       aria-pressed={active}
       title={label}
-      className={`inline-flex items-center justify-center w-8 h-8 rounded border border-[var(--ds-border)] bg-[var(--ds-surface)]/85 text-[var(--ds-fg)] shadow-sm backdrop-blur-sm hover:bg-[var(--ds-surface-2)] transition-colors ${className}`.trim()}
+      className={`inline-flex items-center justify-center w-7 h-7 rounded border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:bg-[var(--ds-surface-2)] transition-colors ${className}`.trim()}
     >
       <FullscreenIcon active={active} />
     </button>
