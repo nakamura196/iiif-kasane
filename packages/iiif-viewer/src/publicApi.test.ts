@@ -60,7 +60,7 @@ describe('<iiif-kasane> tag', () => {
         usedKeys.add(n.name.text);
       }
     });
-    const expected = ['environment', 'pager', 'panelOpen', 'tab'];
+    const expected = ['environment', 'pager', 'panelOpen', 'panelPosition', 'panelTabs', 'tab'];
     expect(sorted(parsedKeys), 'Keys parsed from the options attribute changed').toEqual(expected);
     expect(sorted([...usedKeys]), 'Keys of the options attribute no longer all reach the viewer').toEqual(expected);
   });
@@ -68,6 +68,8 @@ describe('<iiif-kasane> tag', () => {
   it('accepts these values (narrowing them breaks pages that use the tag)', () => {
     let tabs: string[] | undefined;
     const themes = new Set<string>();
+    const panelPositions = new Set<string>();
+    const panelTabs = new Set<string>();
     const typeofChecks = new Set<string>();
     walk(element, (n) => {
       if (ts.isVariableDeclaration(n) && n.name.getText() === 'TABS' && n.initializer && ts.isArrayLiteralExpression(n.initializer)) {
@@ -75,11 +77,15 @@ describe('<iiif-kasane> tag', () => {
       }
       if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken) {
         if (n.left.getText() === 'themeAttr' && str(n.right)) themes.add(str(n.right)!);
+        if (n.left.getText() === 'panelPosition' && str(n.right)) panelPositions.add(str(n.right)!);
+        if (n.left.getText() === 'panelTabs' && str(n.right)) panelTabs.add(str(n.right)!);
         if (ts.isTypeOfExpression(n.left) && str(n.right)) typeofChecks.add(`${n.left.expression.getText()}:${str(n.right)}`);
       }
     });
     expect(sorted(tabs ?? []), 'Tabs accepted in options.tab changed').toEqual(['annotations', 'metadata']);
     expect(sorted([...themes]), 'Values accepted in the theme attribute changed').toEqual(['auto', 'dark', 'light']);
+    expect(sorted([...panelPositions]), 'Values accepted in options.panelPosition changed').toEqual(['left', 'right']);
+    expect(sorted([...panelTabs]), 'Values accepted in options.panelTabs changed').toEqual(['rail', 'top']);
     for (const c of ['panelOpen:boolean', 'pager:boolean', 'environment:string', 'tab:string']) {
       expect([...typeofChecks], `The check "${c}" for the options value is gone`).toContain(c);
     }
