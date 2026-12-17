@@ -220,6 +220,8 @@ export function InfoView(ctx: PanelContext) {
   const info = useAbout(ctx);
   if (!info) return null;
   const page = info.container && hasInfo(info.container) ? info.container : undefined;
+  const manifestHref =
+    ctx.shown?.url && /^(https?:\/\/|\/)/i.test(ctx.shown.url) ? safeAboutUrl(ctx.shown.url) : '';
   return (
     <div className="p-6 space-y-6">
       {page && (
@@ -231,6 +233,18 @@ export function InfoView(ctx: PanelContext) {
       <div className="space-y-3">
         <Heading>{t('thisResource')}</Heading>
         <InfoScope scope={info.manifest} title />
+        {manifestHref && (
+          <Section title={t('manifest')}>
+            <a
+              href={manifestHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${LINK_CLASS} break-all text-xs`}
+            >
+              {manifestHref}
+            </a>
+          </Section>
+        )}
       </div>
       {info.ranges.length > 0 && (
         <div className="space-y-3">
