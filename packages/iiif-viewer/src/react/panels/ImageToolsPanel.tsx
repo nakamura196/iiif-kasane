@@ -14,8 +14,10 @@ import {
   isDefaultImageAdjustments,
   isDefaultImageTransform,
   isDefaultViewingOverride,
+  isEquirectangularCanvas,
   normalizeRotation,
   rawCanvasOf,
+  resolvePanoramaMode,
   stepRotation,
   viewingOf,
   type ViewingDirection,
@@ -24,7 +26,12 @@ import {
   type ViewingModeOverride,
 } from '../../core';
 import { useTranslations } from '../env';
-import { imageAdjustmentsAtom, imageTransformAtom, viewingOverrideAtom } from '../internalState';
+import {
+  imageAdjustmentsAtom,
+  imageTransformAtom,
+  panoramaOverrideAtom,
+  viewingOverrideAtom,
+} from '../internalState';
 import type { Panel, PanelContext } from './types';
 
 const ACTION_BTN =
@@ -89,21 +96,34 @@ function SliderRow({
   );
 }
 
-function ImageToolsTab({ manifest }: PanelContext) {
+function ImageToolsTab({ manifest, container, shown }: PanelContext) {
   const t = useTranslations('ImageTools');
   const [adjustments, setAdjustments] = useAtom(imageAdjustmentsAtom);
   const [transform, setTransform] = useAtom(imageTransformAtom);
   const [viewingOverride, setViewingOverride] = useAtom(viewingOverrideAtom);
+  const [panoramaOverrides, setPanoramaOverrides] = useAtom(panoramaOverrideAtom);
 
   const pageCount = useMemo(() => containersOf(manifest).length, [manifest]);
   const isCollection = (manifest as { type?: string } | null)?.type === 'Collection';
   const showViewingControls = !isCollection && pageCount >= 2;
   const manifestViewing = useMemo(() => viewingOf(manifest), [manifest]);
 
+  const rawCanvas = useMemo(
+    () => (container ? rawCanvasOf(shown?.raw ?? manifest, container.id) ?? rawCanvasOf(manifest, container.id) : undefined),
+    [container, shown, manifest],
+  );
+  const autoPanorama = useMemo(
+    () => isEquirectangularCanvas(rawCanvas, shown?.raw ?? manifest),
+    [rawCanvas, shown, manifest],
+  );
+  const panoramaOverride = container ? panoramaOverrides[container.id] : undefined;
+  const panoramaActive = resolvePanoramaMode(autoPanorama, panoramaOverride);
+  const panoramaDefault = panoramaOverride === undefined;
+
   const adjDefault = isDefaultImageAdjustments(adjustments);
   const transformDefault = isDefaultImageTransform(transform);
   const viewingDefault = isDefaultViewingOverride(viewingOverride);
-  const allDefault = adjDefault && transformDefault && (!showViewingControls || viewingDefault);
+  const allDefault = adjDefault && transformDefault && panoramaDefault && (!showViewingControls || viewingDefault);
 
   const modeLabel = (mode: ViewingMode): string => {
     switch (mode) {
@@ -135,6 +155,14 @@ function ImageToolsTab({ manifest }: PanelContext) {
     setAdjustments({ ...DEFAULT_IMAGE_ADJUSTMENTS });
     setTransform({ ...DEFAULT_IMAGE_TRANSFORM });
     setViewingOverride({ ...DEFAULT_VIEWING_OVERRIDE });
+    if (container) {
+      setPanoramaOverrides((prev) => {
+        if (!(container.id in prev)) return prev;
+        const next = { ...prev };
+        delete next[container.id];
+        return next;
+      });
+    }
   };
 
   const angleDisplay = Math.round(normalizeRotation(transform.rotation));
@@ -343,6 +371,29 @@ function ImageToolsTab({ manifest }: PanelContext) {
               ))}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* 360° equirectangular panorama toggle */}
+      {container && (
+        <section className="space-y-2 pt-2 border-t border-[var(--ds-border)]">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            {t('panoramaHeading')}
+          </h3>
+          <button
+            type="button"
+            data-testid="image-tools-panorama-toggle"
+            aria-pressed={panoramaActive}
+            onClick={() =>
+              setPanoramaOverrides((prev) => ({
+                ...prev,
+                [container.id]: !panoramaActive,
+              }))
+            }
+            className={`w-full ${TOGGLE_BTN(panoramaActive)}`}
+          >
+            {panoramaActive ? t('panoramaToggleOn') : t('panoramaToggleOff')}
+          </button>
         </section>
       )}
 

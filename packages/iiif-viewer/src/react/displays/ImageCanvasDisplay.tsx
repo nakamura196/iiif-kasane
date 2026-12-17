@@ -8,9 +8,11 @@ import {
   choiceSidesOf,
   detailWidthOf,
   imageChoiceOf,
+  isEquirectangularCanvas,
   normalizeRotation,
   physdimOf,
   rawCanvasOf,
+  resolvePanoramaMode,
   type CanvasImages,
   type CanvasPainting,
   type ImageAnnotation,
@@ -36,7 +38,7 @@ import {
   layerPlaybackOptionsAtom,
   layerSettingsAtom,
 } from '../atoms';
-import { imageAdjustmentsAtom, imageTransformAtom } from '../internalState';
+import { imageAdjustmentsAtom, imageTransformAtom, panoramaOverrideAtom } from '../internalState';
 import { useContentLocale, useTranslations } from '../env';
 import { usePlayback } from '../playback';
 import ChoiceBar, { compareBIndex, type ChoiceCompareControls } from './ChoiceBar';
@@ -48,6 +50,7 @@ import ImageLayerView from './ImageTiles';
 import VideoLayerView from './VideoLayerView';
 import { LoadingChip, LoadingOverlay } from '../layout/Loading';
 import ImageView from './ImageView';
+import Panorama360View from './Panorama360View';
 import PhysicalRuler from './PhysicalRuler';
 import { useRawManifest } from './rawManifest';
 import { useVideoPoster } from './videoPoster';
@@ -79,11 +82,13 @@ function ImageBody({
   images,
   paintings,
   physdim,
+  autoPanorama,
 }: {
   props: DisplayProps;
   images: CanvasImages;
   paintings: CanvasPainting[];
   physdim?: Physdim;
+  autoPanorama: boolean;
 }) {
   const t = useTranslations('Viewer');
   const locale = useContentLocale();
@@ -100,6 +105,8 @@ function ImageBody({
   const setCanvasLayers = useSetAtom(canvasLayersAtom);
   const imageAdjustments = useAtomValue(imageAdjustmentsAtom);
   const imageTransform = useAtomValue(imageTransformAtom);
+  const [panoramaOverrides, setPanoramaOverrides] = useAtom(panoramaOverrideAtom);
+  const panoramaActive = resolvePanoramaMode(autoPanorama, panoramaOverrides[container.id]);
   const imageFilter = useMemo(() => buildImageFilter(imageAdjustments), [imageAdjustments]);
   const userRotation = normalizeRotation(imageTransform.rotation);
   const userMirror = imageTransform.mirror;
@@ -198,6 +205,9 @@ function ImageBody({
     return o ? labelIn(o.label, locale) || decodeURIComponent(o.url.split('/').pop() ?? o.url) : '';
   };
 
+  const primaryImage = drawn.find((it) => !isVideoLayer(it.layer));
+  const showPanorama = panoramaActive && Boolean(primaryImage) && !(sides && cmp.mode !== 'single');
+
   return (
     <>
       {bars.map((b) => (
@@ -218,8 +228,15 @@ function ImageBody({
             })}
         </ChoiceBar>
       ))}
-      <div className="relative flex-1 min-h-0 min-w-0">
-        {sides && cmp.mode !== 'single' ? (
+      <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
+        {showPanorama && primaryImage ? (
+          <Panorama360View
+            key={primaryImage.layer.url}
+            src={primaryImage.layer.url}
+            imageFilter={imageFilter}
+            onExit360={() => setPanoramaOverrides((prev) => ({ ...prev, [container.id]: false }))}
+          />
+        ) : sides && cmp.mode !== 'single' ? (
           <ImageCompareView
             sides={sides}
             mode={cmp.mode}
@@ -300,9 +317,9 @@ function ImageBody({
           })()
         )}
         <AuthPrompt />
-        {failedBase && items.length === 1 && !authPending && <FailedHint />}
-        {waitingBase && <LoadingOverlay label={t('imageLoading')} />}
-        {!waitingBase && baseShown && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
+        {!showPanorama && failedBase && items.length === 1 && !authPending && <FailedHint />}
+        {!showPanorama && waitingBase && <LoadingOverlay label={t('imageLoading')} />}
+        {!showPanorama && !waitingBase && baseShown && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
       </div>
     </>
   );
@@ -419,6 +436,10 @@ function ImageCanvasDisplay(props: DisplayProps) {
   const physdim = useMemo(() => physdimOf(source), [source]);
   // the images, and the videos placed with them (recipe 0036 with a clip): all drawn as layers
   const imagePaintings = useMemo(() => layerPaintingsOf(images.paintings), [images]);
+  const autoPanorama = useMemo(
+    () => isEquirectangularCanvas(source, raw ?? props.manifest),
+    [source, raw, props.manifest],
+  );
 
   if (waiting) {
     return (
@@ -440,7 +461,15 @@ function ImageCanvasDisplay(props: DisplayProps) {
 
   let body: React.ReactNode;
   if (imagePaintings.length > 0) {
-    body = <ImageBody props={props} images={images} paintings={imagePaintings} physdim={physdim} />;
+    body = (
+      <ImageBody
+        props={props}
+        images={images}
+        paintings={imagePaintings}
+        physdim={physdim}
+        autoPanorama={autoPanorama}
+      />
+    );
   } else if (mediaPainting) {
     const kind = mediaPainting.options.find((o) => o.kind === 'Video' || o.kind === 'Audio')!.kind as 'Video' | 'Audio';
     body = <MediaBody props={props} images={images} kind={kind} />;
