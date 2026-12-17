@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
+  buildImageFilter,
+  buildImageTransformCss,
   canvasImagesOf,
   isLayerVisible,
   labelIn,
@@ -23,7 +25,13 @@ import { imageCanvasDisplay } from './ImageCanvasDisplay';
 import ImageLayerView, { useImageInfo } from './ImageTiles';
 import { OverlayLayer } from './ImageView';
 import { storyOpenAtom } from '../overlays/storyState';
-import { compareAtom, compareMultiAtom, focusAtom } from '../internalState';
+import {
+  compareAtom,
+  compareMultiAtom,
+  focusAtom,
+  imageAdjustmentsAtom,
+  imageTransformAtom,
+} from '../internalState';
 import { useRawManifest } from './rawManifest';
 import { usePageOrder, useSeekOnFocus } from './structureState';
 import { containedBox, regionBox, type PageBox } from './pageBox';
@@ -106,6 +114,8 @@ function StagedPage({
   inStrip,
   lazy,
   active,
+  imageFilter,
+  imageTransform,
   onClick,
 }: {
   container: ContainerInfo;
@@ -115,6 +125,8 @@ function StagedPage({
   inStrip?: boolean;
   lazy?: boolean;
   active?: boolean;
+  imageFilter?: string;
+  imageTransform?: string;
   onClick?: () => void;
 }) {
   const locale = useContentLocale();
@@ -158,6 +170,14 @@ function StagedPage({
     return () => io.disconnect();
   }, [near, inStrip]);
 
+  const mediaStyle =
+    imageFilter || imageTransform
+      ? {
+          ...(imageFilter ? { filter: imageFilter } : {}),
+          ...(imageTransform ? { transform: imageTransform, transformOrigin: 'center center' } : {}),
+        }
+      : undefined;
+
   if (inStrip) {
     const stageW = size.w;
     const stageH = size.h;
@@ -174,21 +194,23 @@ function StagedPage({
           active ? 'ring-2 ring-blue-500' : ''
         }`}
       >
-        {stageW > 0 &&
-          cw > 0 &&
-          ch > 0 &&
-          near &&
-          paint.layers.map((it) => (
-            <ImageLayerView
-              key={it.key}
-              layer={it.layer}
-              canvasWidth={cw}
-              canvasHeight={ch}
-              stage={stage}
-              opacity={it.opacity}
-              showLoading={false}
-            />
-          ))}
+        <div className="absolute inset-0" style={mediaStyle}>
+          {stageW > 0 &&
+            cw > 0 &&
+            ch > 0 &&
+            near &&
+            paint.layers.map((it) => (
+              <ImageLayerView
+                key={it.key}
+                layer={it.layer}
+                canvasWidth={cw}
+                canvasHeight={ch}
+                stage={stage}
+                opacity={it.opacity}
+                showLoading={false}
+              />
+            ))}
+        </div>
       </div>
     );
   }
@@ -210,21 +232,23 @@ function StagedPage({
         style={stageW > 0 ? { left, top, width: stageW, height: stageH } : { width: 0, height: 0 }}
         className={`absolute overflow-hidden ${onClick ? 'cursor-pointer' : ''} ${active ? 'ring-2 ring-blue-500' : ''}`}
       >
-        {stageW > 0 &&
-          cw > 0 &&
-          ch > 0 &&
-          near &&
-          paint.layers.map((it, idx) => (
-            <ImageLayerView
-              key={it.key}
-              layer={it.layer}
-              canvasWidth={cw}
-              canvasHeight={ch}
-              stage={stage}
-              opacity={it.opacity}
-              showLoading={idx === 0}
-            />
-          ))}
+        <div className="absolute inset-0" style={mediaStyle}>
+          {stageW > 0 &&
+            cw > 0 &&
+            ch > 0 &&
+            near &&
+            paint.layers.map((it, idx) => (
+              <ImageLayerView
+                key={it.key}
+                layer={it.layer}
+                canvasWidth={cw}
+                canvasHeight={ch}
+                stage={stage}
+                opacity={it.opacity}
+                showLoading={idx === 0}
+              />
+            ))}
+        </div>
       </div>
     </div>
   );
@@ -240,6 +264,8 @@ function PageImage({
   inStrip,
   lazy,
   active,
+  imageFilter,
+  imageTransform,
   onClick,
 }: {
   container: ContainerInfo;
@@ -250,6 +276,8 @@ function PageImage({
   inStrip?: boolean;
   lazy?: boolean;
   active?: boolean;
+  imageFilter?: string;
+  imageTransform?: string;
   onClick?: () => void;
 }) {
   const locale = useContentLocale();
@@ -271,6 +299,8 @@ function PageImage({
         inStrip={inStrip}
         lazy={lazy}
         active={active}
+        imageFilter={imageFilter}
+        imageTransform={imageTransform}
         onClick={onClick}
       />
     );
@@ -280,6 +310,14 @@ function PageImage({
   const h = paint.height ?? container.height;
   const ratio = w && h ? `${w} / ${h}` : undefined;
   const base = vertical ? 'w-full h-auto' : 'h-full w-auto';
+  const imgStyle =
+    ratio || imageFilter || imageTransform
+      ? {
+          ...(ratio ? { aspectRatio: ratio } : {}),
+          ...(imageFilter ? { filter: imageFilter } : {}),
+          ...(imageTransform ? { transform: imageTransform, transformOrigin: 'center center' } : {}),
+        }
+      : undefined;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -289,7 +327,7 @@ function PageImage({
       draggable={false}
       onClick={onClick}
       data-canvas-id={container.id}
-      style={ratio ? { aspectRatio: ratio } : undefined}
+      style={imgStyle}
       className={`${base} object-contain ${onClick ? 'cursor-pointer' : ''} ${
         active ? 'ring-2 ring-blue-500' : ''
       } ${align === 'left' ? 'ml-auto' : align === 'right' ? 'mr-auto' : ''}`}
@@ -304,12 +342,16 @@ function Spread({
   waitingRaw,
   direction,
   labels,
+  imageFilter,
+  imageTransform,
 }: {
   pages: ContainerInfo[];
   paints: Array<PagePaint | null>;
   waitingRaw?: boolean;
   direction: string;
   labels?: string[];
+  imageFilter?: string;
+  imageTransform?: string;
 }) {
   const vertical = direction === 'top-to-bottom' || direction === 'bottom-to-top';
   const reversed = direction === 'right-to-left' || direction === 'bottom-to-top';
@@ -334,11 +376,27 @@ function Spread({
                   {labels[pageIndex]}
                 </figcaption>
                 <div className="flex-1 min-h-0 min-w-0 flex">
-                  <PageImage container={c} paint={paint} waitingRaw={waitingRaw} vertical={vertical} align={align} />
+                  <PageImage
+                    container={c}
+                    paint={paint}
+                    waitingRaw={waitingRaw}
+                    vertical={vertical}
+                    align={align}
+                    imageFilter={imageFilter}
+                    imageTransform={imageTransform}
+                  />
                 </div>
               </figure>
             ) : (
-              <PageImage container={c} paint={paint} waitingRaw={waitingRaw} vertical={vertical} align={align} />
+              <PageImage
+                container={c}
+                paint={paint}
+                waitingRaw={waitingRaw}
+                vertical={vertical}
+                align={align}
+                imageFilter={imageFilter}
+                imageTransform={imageTransform}
+              />
             )}
           </div>
         );
@@ -355,6 +413,8 @@ function Strip({
   order,
   selected,
   direction,
+  imageFilter,
+  imageTransform,
   onSelect,
 }: {
   containers: ContainerInfo[];
@@ -363,6 +423,8 @@ function Strip({
   order: number[];
   selected: number;
   direction: string;
+  imageFilter?: string;
+  imageTransform?: string;
   onSelect: (index: number) => void;
 }) {
   const vertical = direction === 'top-to-bottom' || direction === 'bottom-to-top';
@@ -394,6 +456,8 @@ function Strip({
             inStrip
             lazy
             active={i === selected}
+            imageFilter={imageFilter}
+            imageTransform={imageTransform}
             onClick={() => onSelect(i)}
           />
         </div>
@@ -565,6 +629,10 @@ function PagedDisplay(props: DisplayProps) {
   const settings = useAtomValue(layerSettingsAtom);
   const orderMap = useAtomValue(layerOrderAtom);
   const setCanvasLayers = useSetAtom(canvasLayersAtom);
+  const imageAdjustments = useAtomValue(imageAdjustmentsAtom);
+  const imageTransformState = useAtomValue(imageTransformAtom);
+  const imageFilter = useMemo(() => buildImageFilter(imageAdjustments), [imageAdjustments]);
+  const imageTransform = useMemo(() => buildImageTransformCss(imageTransformState), [imageTransformState]);
 
   const [compare, setCompare] = useAtom(compareAtom);
   // Leave side-by-side comparison once the reader moves away from its anchor Canvas (for example via the Pages tab).
@@ -650,6 +718,8 @@ function PagedDisplay(props: DisplayProps) {
         order={order}
         selected={selectedIndex}
         direction={viewing.direction}
+        imageFilter={imageFilter}
+        imageTransform={imageTransform}
         onSelect={select}
       />
     );
@@ -661,6 +731,8 @@ function PagedDisplay(props: DisplayProps) {
         waitingRaw={waitingRaw}
         direction={comparing ? 'left-to-right' : viewing.direction}
         labels={multiItems ? multiItems.map((m) => m.manifestLabel) : undefined}
+        imageFilter={imageFilter}
+        imageTransform={imageTransform}
       />
     );
   } else {

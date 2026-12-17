@@ -1,0 +1,39 @@
+{
+  "Info": {
+    "imageTools": "表示調整"
+  },
+  "ImageTools": {
+    "adjustmentsHeading": "画像調整",
+    "brightness": "明るさ",
+    "contrast": "コントラスト",
+    "saturation": "彩度",
+    "grayscale": "グレースケール",
+    "invert": "白黒反転",
+    "resetAdjustments": "リセット",
+    "transformHeading": "回転・反転",
+    "rotateLeft": "90° 左回転",
+    "rotateRight": "90° 右回転",
+    "angle": "角度",
+    "angleDegrees": "{deg}°",
+    "flipHorizontal": "左右反転",
+    "resetTransform": "リセット",
+    "viewingHeading": "表示モード・開き方向",
+    "viewingMode": "表示モード",
+    "modeAuto": "資料の既定",
+    "modeIndividuals": "単頁",
+    "modePaged": "見開き",
+    "modeContinuous": "連続スクロール",
+    "viewingDirection": "開き方向",
+    "directionAuto": "資料の既定",
+    "directionLtr": "左開き (LTR)",
+    "directionRtl": "右開き (RTL)",
+    "manifestDefaultNote": "既定: {mode} / {direction}",
+    "directionTtb": "上から下",
+    "directionBtt": "下から上",
+    "modeUnordered": "順序指定なし",
+    "resetViewing": "リセット",
+    "resetAll": "すべてリセット",
+    "enterFullscreen": "全画面表示",
+    "exitFullscreen": "全画面を終了"
+  }
+}

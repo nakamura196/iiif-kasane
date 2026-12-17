@@ -3,10 +3,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
+  buildImageFilter,
   canvasImagesOf,
   choiceSidesOf,
   detailWidthOf,
   imageChoiceOf,
+  normalizeRotation,
   physdimOf,
   rawCanvasOf,
   type CanvasImages,
@@ -34,6 +36,7 @@ import {
   layerPlaybackOptionsAtom,
   layerSettingsAtom,
 } from '../atoms';
+import { imageAdjustmentsAtom, imageTransformAtom } from '../internalState';
 import { useContentLocale, useTranslations } from '../env';
 import { usePlayback } from '../playback';
 import ChoiceBar, { compareBIndex, type ChoiceCompareControls } from './ChoiceBar';
@@ -95,6 +98,11 @@ function ImageBody({
   const setSettings = useSetAtom(layerSettingsAtom);
   const order = useAtomValue(layerOrderAtom)[container.id];
   const setCanvasLayers = useSetAtom(canvasLayersAtom);
+  const imageAdjustments = useAtomValue(imageAdjustmentsAtom);
+  const imageTransform = useAtomValue(imageTransformAtom);
+  const imageFilter = useMemo(() => buildImageFilter(imageAdjustments), [imageAdjustments]);
+  const userRotation = normalizeRotation(imageTransform.rotation);
+  const userMirror = imageTransform.mirror;
 
   // every image (each option of a Choice too) is a layer; the Layers tab changes how they are drawn
   const items = useMemo(() => layerItemsOf(paintings, { videos: true }), [paintings]);
@@ -229,6 +237,9 @@ function ImageBody({
             canvasHeight={height}
             detailWidth={detailWidthOf(items.map((it) => it.layer))}
             container={container}
+            rotation={userRotation}
+            mirror={userMirror}
+            imageFilter={imageFilter}
             extra={<AnnotationBoxes annotations={annotations} canvasWidth={width} canvasHeight={height} />}
             over={
               physdim
@@ -274,7 +285,18 @@ function ImageBody({
           // neither the Canvas nor the image says how big it is: the plain image
           (() => {
             const first = drawn.find((it) => !isVideoLayer(it.layer));
-            return first && <ImageView key={first.layer.url} src={first.layer.url} container={container} />;
+            return (
+              first && (
+                <ImageView
+                  key={first.layer.url}
+                  src={first.layer.url}
+                  container={container}
+                  rotation={userRotation}
+                  mirror={userMirror}
+                  imageFilter={imageFilter}
+                />
+              )
+            );
           })()
         )}
         <AuthPrompt />

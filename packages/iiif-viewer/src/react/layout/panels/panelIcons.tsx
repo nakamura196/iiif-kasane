@@ -74,6 +74,16 @@ const BUILTIN_ICONS: Record<string, ReactNode> = {
       <path d="m3 14 9 5 9-5" />
     </svg>
   ),
+  imageTools: (
+    <svg {...ICON_PROPS}>
+      <path d="M4 7h16" />
+      <circle cx="9" cy="7" r="2" />
+      <path d="M4 12h16" />
+      <circle cx="15" cy="12" r="2" />
+      <path d="M4 17h16" />
+      <circle cx="11" cy="17" r="2" />
+    </svg>
+  ),
   modelParts: (
     <svg {...ICON_PROPS}>
       <path d="M12 3 4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Z" />

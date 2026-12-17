@@ -1,7 +1,15 @@
 // State shared inside the viewer that is not part of the public API (atoms.ts is exported as a whole).
 
 import { atom, type createStore } from 'jotai';
-import type { CompareItem } from '../core';
+import {
+  DEFAULT_IMAGE_ADJUSTMENTS,
+  DEFAULT_IMAGE_TRANSFORM,
+  DEFAULT_VIEWING_OVERRIDE,
+  type CompareItem,
+  type ImageAdjustments,
+  type ImageTransform,
+  type ViewingOverride,
+} from '../core';
 import type { NavRequest } from './displays/structureState';
 
 /**
@@ -63,12 +71,24 @@ export const compareMultiAtom = atom<CompareMulti | null>(null);
 /** The alternative page order chosen (the id of a sequence Range). null: the original order. */
 export const sequenceIdAtom = atom<string | null>(null);
 
-/** Leave the sequence, focus and compare of the manifest shown. */
+/** User-adjusted 2D image filters (brightness, contrast, saturation, grayscale, invert). */
+export const imageAdjustmentsAtom = atom<ImageAdjustments>({ ...DEFAULT_IMAGE_ADJUSTMENTS });
+
+/** User-controlled 2D viewing rotation (degrees) and horizontal flip. */
+export const imageTransformAtom = atom<ImageTransform>({ ...DEFAULT_IMAGE_TRANSFORM });
+
+/** Manual overrides for multi-page layout mode (single / paged / continuous) and reading direction (LTR / RTL). */
+export const viewingOverrideAtom = atom<ViewingOverride>({ ...DEFAULT_VIEWING_OVERRIDE });
+
+/** Leave the sequence, focus, compare and reading-tool state of the manifest shown. */
 export function resetViewState(store: ReturnType<typeof createStore>): void {
   store.set(sequenceIdAtom, null);
   store.set(focusAtom, null);
   store.set(compareAtom, []);
   store.set(compareMultiAtom, null);
+  store.set(imageAdjustmentsAtom, { ...DEFAULT_IMAGE_ADJUSTMENTS });
+  store.set(imageTransformAtom, { ...DEFAULT_IMAGE_TRANSFORM });
+  store.set(viewingOverrideAtom, { ...DEFAULT_VIEWING_OVERRIDE });
 }
 
 /**

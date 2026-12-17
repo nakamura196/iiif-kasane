@@ -10,6 +10,7 @@ import {
   canvasBehaviorsOf,
   groupSpreads,
   orderOf,
+  resolveViewing,
   sequencesOf,
   viewingOf,
   type CanvasTarget,
@@ -24,6 +25,7 @@ import {
   pickedPageAtom,
   resetViewState,
   sequenceIdAtom,
+  viewingOverrideAtom,
 } from '../internalState';
 import {
   isContentLoading,
@@ -68,8 +70,9 @@ export interface PageOrder {
 /** Work out how the manifest is viewed: page order and spreads. */
 export function usePageOrder(manifest: ManifestV4 | null | undefined, containers: ContainerInfo[]): PageOrder {
   const sequenceId = useAtomValue(sequenceIdAtom);
+  const viewingOverride = useAtomValue(viewingOverrideAtom);
   return useMemo(() => {
-    const viewing = viewingOf(manifest);
+    const viewing = resolveViewing(viewingOf(manifest), viewingOverride);
     const sequences = sequencesOf(manifest);
     const chosen = sequences.find((s) => s.id === sequenceId) ?? null;
     const order = orderOf(containers, chosen);
@@ -79,7 +82,7 @@ export function usePageOrder(manifest: ManifestV4 | null | undefined, containers
       return b.includes('non-paged') || b.includes('facing-pages');
     };
     return { viewing, sequences, order, groups: groupSpreads(order, viewing.mode, standalone) };
-  }, [manifest, containers, sequenceId]);
+  }, [manifest, containers, sequenceId, viewingOverride]);
 }
 
 type Store = ReturnType<typeof createStore>;

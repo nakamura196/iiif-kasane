@@ -1,0 +1,39 @@
+{
+  "Info": {
+    "imageTools": "Image tools"
+  },
+  "ImageTools": {
+    "adjustmentsHeading": "Image adjustments",
+    "brightness": "Brightness",
+    "contrast": "Contrast",
+    "saturation": "Saturation",
+    "grayscale": "Grayscale",
+    "invert": "Invert colours",
+    "resetAdjustments": "Reset",
+    "transformHeading": "Rotation & flip",
+    "rotateLeft": "Rotate 90° left",
+    "rotateRight": "Rotate 90° right",
+    "angle": "Angle",
+    "angleDegrees": "{deg}°",
+    "flipHorizontal": "Flip horizontally",
+    "resetTransform": "Reset",
+    "viewingHeading": "Page layout & direction",
+    "viewingMode": "Layout",
+    "modeAuto": "Manifest default",
+    "modeIndividuals": "Single page",
+    "modePaged": "Two-page spread",
+    "modeContinuous": "Continuous scroll",
+    "viewingDirection": "Reading direction",
+    "directionAuto": "Manifest default",
+    "directionLtr": "Left to right",
+    "directionRtl": "Right to left",
+    "manifestDefaultNote": "Default: {mode} / {direction}",
+    "directionTtb": "Top to bottom",
+    "directionBtt": "Bottom to top",
+    "modeUnordered": "Unordered",
+    "resetViewing": "Reset",
+    "resetAll": "Reset all",
+    "enterFullscreen": "Enter fullscreen",
+    "exitFullscreen": "Exit fullscreen"
+  }
+}
