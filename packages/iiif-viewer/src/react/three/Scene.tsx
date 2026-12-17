@@ -9,6 +9,7 @@ import Annotations from '../three/Annotations';
 import ModelErrorBoundary from './ModelErrorBoundary';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
+  colorAttributeAtom,
   colorByBasisAtom,
   hiddenModelPartsAtom,
   manifestAtom,
@@ -25,7 +26,7 @@ import {
 import MeasureMarks, { useMeasure } from './MeasureTool';
 import { createBasisMaterialPool, type BasisMaterialPool } from './modelPartsThree';
 import {
-  applyBasisColoring,
+  applyAttributeColoring,
   applyPartVisibility,
   chosenOption,
   createBasisColorState,
@@ -283,6 +284,7 @@ export default function Scene({
   const [paintedModels] = useAtom(paintedModelsAtom);
   const [choices, setChoices] = useAtom(modelChoicesAtom);
   const [modelInspection, setModelInspection] = useAtom(modelInspectionAtom);
+  const [colorAttribute, setColorAttribute] = useAtom(colorAttributeAtom);
   const [colorByBasis, setColorByBasis] = useAtom(colorByBasisAtom);
   const [hiddenParts, setHiddenParts] = useAtom(hiddenModelPartsAtom);
   const model = useGLTF(glbUrl);
@@ -339,31 +341,39 @@ export default function Scene({
     basisPoolRef.current = pool;
 
     setModelInspection(inspection);
+    setColorAttribute(null);
     setColorByBasis(false);
     setHiddenParts(initialHidden);
 
     return () => {
-      applyBasisColoring(sceneRoot, false, colorState, pool.get);
+      applyAttributeColoring(sceneRoot, null, colorState, pool.get);
       applyPartVisibility(sceneRoot, inspection.parts, new Set(Object.keys(initialHidden)));
       pool.dispose();
       basisColorStateRef.current = null;
       basisPoolRef.current = null;
       setModelInspection(null);
+      setColorAttribute(null);
       setColorByBasis(false);
       setHiddenParts({});
     };
-  }, [model, mainMatrix, animationRoot, setModelInspection, setColorByBasis, setHiddenParts]);
+  }, [model, mainMatrix, animationRoot, setModelInspection, setColorAttribute, setColorByBasis, setHiddenParts]);
 
-  // 推定根拠の色分け ON/OFF を実描画ツリーへ反映
+  // 選択された属性による色分け ON/OFF を実描画ツリーへ反映
   useEffect(() => {
     const container = mainMatrix ? animationRoot.current?.children[0] : animationRoot.current;
     const sceneRoot = container?.children[0] as unknown as SceneNodeLike<Material> | undefined;
     const colorState = basisColorStateRef.current;
     const pool = basisPoolRef.current;
     if (!sceneRoot || !colorState || !pool || !modelInspection) return;
-    const colorMap = new Map(modelInspection.basis.map((b) => [b.key, b.color]));
-    applyBasisColoring(sceneRoot, colorByBasis, colorState, pool.get, colorMap);
-  }, [model, mainMatrix, animationRoot, colorByBasis, modelInspection]);
+    const activeAttr = colorAttribute ?? (colorByBasis ? 'basis' : null);
+    const attrMeta = activeAttr ? modelInspection.attributes?.find((a) => a.key === activeAttr) : undefined;
+    const colorMap = attrMeta
+      ? new Map(attrMeta.values.map((v) => [v.value, v.color]))
+      : activeAttr === 'basis'
+        ? new Map(modelInspection.basis.map((b) => [b.key, b.color]))
+        : undefined;
+    applyAttributeColoring(sceneRoot, activeAttr, colorState, pool.get, colorMap);
+  }, [model, mainMatrix, animationRoot, colorAttribute, colorByBasis, modelInspection]);
 
   // パーツの ON/OFF を実描画ツリーへ反映
   useEffect(() => {

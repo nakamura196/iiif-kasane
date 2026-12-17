@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyAttributeColoring,
   applyBasisColoring,
   applyPartVisibility,
   basisColorOf,
@@ -10,6 +11,7 @@ import {
   inspectModelScene,
   isExcludedBasisMaterial,
   KNOWN_BASIS_COLORS,
+  resolveNodeAttribute,
   resolveNodeBasis,
   resolvePartNodes,
   type MaterialLike,
@@ -326,5 +328,103 @@ describe('applyPartVisibility and initialHiddenPartsOf', () => {
     // すべて表示で plan も表示される
     applyPartVisibility(scene, info.parts, new Set());
     expect(plan.visible).toBe(true);
+  });
+});
+
+describe('generic attribute coloring', () => {
+  it('detects arbitrary string attributes, prioritizes basis, and filters noise', () => {
+    const m1 = makeMesh('bldg_1', mat('wood'), {
+      basis: 'plan-position',
+      period: '1912',
+      use: 'shop',
+      door: 1,
+      id: 'obj-1',
+      _internal: 'skip',
+      note: 'x'.repeat(80),
+      uniqueCode: 'code-1',
+    });
+    const m2 = makeMesh('bldg_2', mat('wood'), {
+      basis: 'conjecture',
+      period: '1912',
+      use: 'residence',
+      door: 2,
+      id: 'obj-2',
+      uniqueCode: 'code-2',
+    });
+    const m3 = makeMesh('bldg_3', mat('brick'), {
+      basis: 'find',
+      period: '1930',
+      use: 'shop',
+      door: 3,
+      id: 'obj-3',
+      uniqueCode: 'code-3',
+    });
+    const scene = makeNode({ name: 'Scene' }, [m1, m2, m3]);
+
+    const info = inspectModelScene(scene);
+    const attrKeys = (info.attributes ?? []).map((a) => a.key);
+    expect(attrKeys[0]).toBe('basis');
+    expect(attrKeys).toContain('period');
+    expect(attrKeys).toContain('use');
+    // 数値・内部キー・長文・全件バラバラな一意IDは除外される
+    expect(attrKeys).not.toContain('door');
+    expect(attrKeys).not.toContain('id');
+    expect(attrKeys).not.toContain('_internal');
+    expect(attrKeys).not.toContain('note');
+    expect(attrKeys).not.toContain('uniqueCode');
+
+    const basisAttr = info.attributes!.find((a) => a.key === 'basis')!;
+    expect(basisAttr.values.map((v) => v.value)).toEqual(['plan-position', 'conjecture', 'find']);
+    expect(basisAttr.values.find((v) => v.value === 'find')?.color).toBe(KNOWN_BASIS_COLORS.find);
+  });
+
+  it('inherits arbitrary attributes from parent groups and enables panel without basis', () => {
+    const child = makeMesh('mesh_a', mat('stucco'));
+    const group = makeNode({ name: 'block_a', userData: { period: '1912' } }, [child]);
+    const scene = makeNode({ name: 'Scene' }, [group]);
+
+    expect(resolveNodeAttribute(child, 'period')).toBe('1912');
+    const info = inspectModelScene(scene);
+    expect(info.basis).toEqual([]);
+    expect(info.attributes?.map((a) => a.key)).toEqual(['period']);
+    expect(hasModelFeatures(info)).toBe(true);
+  });
+
+  it('restores meshes that lack the newly selected attribute when switching axes A -> B -> null', () => {
+    const origA = mat('orig-a');
+    const origB = mat('orig-b');
+    const origBoth = mat('orig-both');
+    const mA = makeMesh('only_basis', origA, { basis: 'conjecture' });
+    const mB = makeMesh('only_period', origB, { period: '1930' });
+    const mBoth = makeMesh('both', origBoth, { basis: 'plan-position', period: '1912' });
+    const scene = makeNode({ name: 'Scene' }, [mA, mB, mBoth]);
+
+    const state = createBasisColorState<TestMaterial>();
+    const cache = new Map<string, TestMaterial>();
+    const getMat = (key: string, color: string): TestMaterial => {
+      const hit = cache.get(key);
+      if (hit) return hit;
+      const created: TestMaterial = { id: `colored:${key}`, name: key, color };
+      cache.set(key, created);
+      return created;
+    };
+
+    // 1. basis で色分け: mA と mBoth が塗られ、mB は元のまま
+    applyAttributeColoring(scene, 'basis', state, getMat);
+    expect((mA.material as TestMaterial).id).toBe('colored:conjecture');
+    expect((mBoth.material as TestMaterial).id).toBe('colored:plan-position');
+    expect(mB.material).toBe(origB);
+
+    // 2. period へ直接切替: mA は元に戻り、mB と mBoth が period の色に塗られる
+    applyAttributeColoring(scene, 'period', state, getMat);
+    expect(mA.material).toBe(origA);
+    expect((mB.material as TestMaterial).id).toBe('colored:period:1930');
+    expect((mBoth.material as TestMaterial).id).toBe('colored:period:1912');
+
+    // 3. null（色分けなし）で全メッシュ復元
+    applyAttributeColoring(scene, null, state, getMat);
+    expect(mA.material).toBe(origA);
+    expect(mB.material).toBe(origB);
+    expect(mBoth.material).toBe(origBoth);
   });
 });
