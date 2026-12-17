@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
   canvasParamTarget,
@@ -46,6 +46,8 @@ interface Props {
   onSelect: (index: number) => void;
   /** false: hide the previous / next buttons (the host page has its own). The arrow keys still work. */
   pager?: boolean;
+  /** Optional toolbar actions rendered on the right side of the top bar, outside the media canvas. */
+  actions?: ReactNode;
 }
 
 const isEditable = (el: EventTarget | null): boolean => {
@@ -62,7 +64,7 @@ const isEditable = (el: EventTarget | null): boolean => {
 // It also receives the requests of the table of contents (right panel), opens the Canvas that
 // the content state or `start` points to, and takes a dropped iiif-content link.
 // Nothing is shown for a single container.
-export default function ContainerList({ containers, selected, onSelect, pager = true }: Props) {
+export default function ContainerList({ containers, selected, onSelect, pager = true, actions }: Props) {
   const t = useTranslations('Structure');
   const manifest = useAtomValue(manifestAtom);
   const shown = useAtomValue(shownManifestAtom);
@@ -319,8 +321,9 @@ export default function ContainerList({ containers, selected, onSelect, pager = 
 
   const showPager = pager && !isCollection && containers.length >= 2;
   const showBack = canGoBack;
+  const hasActions = actions !== undefined && actions !== null && actions !== false;
 
-  if (!showPager && !showBack && !backFailed) {
+  if (!showPager && !showBack && !backFailed && !hasActions) {
     return (
       <div hidden>
         <span ref={sentinel} />
@@ -342,46 +345,55 @@ export default function ContainerList({ containers, selected, onSelect, pager = 
   const [leftIcon, rightIcon] = arrows.vertical ? (leftIsNext ? [arrows.next, arrows.prev] : [arrows.prev, arrows.next]) : ['‹', '›'];
 
   return (
-    <div className="bg-[var(--ds-surface)] border-b border-[var(--ds-border)]">
+    <div className="shrink-0 bg-[var(--ds-surface)] border-b border-[var(--ds-border)]" data-testid="viewer-topbar">
       <span ref={sentinel} hidden />
-      {showBack && (
-        <div className="p-1.5">
-          <button type="button" className={btn} onClick={back}>
-            {`‹ ${t('back')}`}
-          </button>
+      {(showBack || showPager || hasActions) && (
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 py-1">
+          <div className="flex items-center justify-start min-w-0">
+            {showBack && (
+              <button type="button" className={btn} onClick={back}>
+                {`‹ ${t('back')}`}
+              </button>
+            )}
+          </div>
+          {showPager ? (
+            <div className="flex items-center justify-center gap-2" role="group" aria-label={t('pager')}>
+              <button
+                type="button"
+                className={btn}
+                disabled={leftIsNext ? !hasNext : !hasPrev}
+                onClick={() => step(leftIsNext ? 1 : -1)}
+                aria-label={leftIsNext ? t('next') : t('prev')}
+                title={leftIsNext ? t('next') : t('prev')}
+              >
+                {leftIcon}
+              </button>
+              <span className="text-sm tabular-nums text-[var(--ds-fg)]" aria-live="polite">
+                {progress}
+              </span>
+              <button
+                type="button"
+                className={btn}
+                disabled={leftIsNext ? !hasPrev : !hasNext}
+                onClick={() => step(leftIsNext ? -1 : 1)}
+                aria-label={leftIsNext ? t('prev') : t('next')}
+                title={leftIsNext ? t('prev') : t('next')}
+              >
+                {rightIcon}
+              </button>
+            </div>
+          ) : (
+            <div />
+          )}
+          <div className="flex items-center justify-end gap-1 min-w-0" data-testid="viewer-toolbar">
+            {actions}
+          </div>
         </div>
       )}
       {backFailed && (
         <p className="px-2 py-1 text-sm text-[var(--ds-fg)]" role="alert">
           {t('backError')}
         </p>
-      )}
-      {showPager && (
-        <div className="flex items-center justify-center gap-2 p-1.5" role="group" aria-label={t('pager')}>
-          <button
-            type="button"
-            className={btn}
-            disabled={leftIsNext ? !hasNext : !hasPrev}
-            onClick={() => step(leftIsNext ? 1 : -1)}
-            aria-label={leftIsNext ? t('next') : t('prev')}
-            title={leftIsNext ? t('next') : t('prev')}
-          >
-            {leftIcon}
-          </button>
-          <span className="text-sm tabular-nums text-[var(--ds-fg)]" aria-live="polite">
-            {progress}
-          </span>
-          <button
-            type="button"
-            className={btn}
-            disabled={leftIsNext ? !hasPrev : !hasNext}
-            onClick={() => step(leftIsNext ? -1 : 1)}
-            aria-label={leftIsNext ? t('prev') : t('next')}
-            title={leftIsNext ? t('prev') : t('next')}
-          >
-            {rightIcon}
-          </button>
-        </div>
       )}
     </div>
   );

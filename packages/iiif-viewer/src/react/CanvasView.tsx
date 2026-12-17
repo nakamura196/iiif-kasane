@@ -25,11 +25,11 @@ export interface CanvasViewProps {
 }
 
 const TOOLBAR_BTN_BASE =
-  'inline-flex items-center justify-center w-8 h-8 rounded border shadow-sm backdrop-blur-sm transition-colors';
+  'inline-flex items-center justify-center w-7 h-7 rounded border transition-colors';
 const TOOLBAR_BTN_IDLE =
-  'border-[var(--ds-border)] bg-[var(--ds-surface)]/85 text-[var(--ds-fg)] hover:bg-[var(--ds-surface-2)]';
+  'border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-fg)] hover:bg-[var(--ds-surface-2)]';
 const TOOLBAR_BTN_ACTIVE =
-  'border-blue-500 bg-blue-50/95 dark:bg-blue-950/95 text-blue-700 dark:text-blue-300';
+  'border-blue-500 bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300';
 
 /**
  * The shown Canvas / Scene of the surrounding `ViewerProvider`: the page buttons and the image,
@@ -89,10 +89,87 @@ export function CanvasView({ pager, renderActions, className = '' }: CanvasViewP
   const stripLabel = thumbnailStripOpen ? tBrowsing('hideThumbnailStrip') : tBrowsing('showThumbnailStrip');
   const shortcutsLabel = tBrowsing('shortcutsButton');
 
+  const toolbarActions = (
+    <>
+      {hasMultiplePages && (
+        <button
+          type="button"
+          data-testid="viewer-gallery-button"
+          onClick={() => setGalleryOpen((prev) => !prev)}
+          aria-label={galleryLabel}
+          aria-pressed={galleryOpen}
+          title={galleryLabel}
+          className={`${TOOLBAR_BTN_BASE} ${galleryOpen ? TOOLBAR_BTN_ACTIVE : TOOLBAR_BTN_IDLE}`}
+        >
+          <svg
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+        </button>
+      )}
+      {hasMultiplePages && (
+        <button
+          type="button"
+          data-testid="viewer-thumbnail-strip-button"
+          onClick={() => setThumbnailStripOpen((prev) => !prev)}
+          aria-label={stripLabel}
+          aria-pressed={thumbnailStripOpen}
+          title={stripLabel}
+          className={`${TOOLBAR_BTN_BASE} ${thumbnailStripOpen ? TOOLBAR_BTN_ACTIVE : TOOLBAR_BTN_IDLE}`}
+        >
+          <svg
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="10" rx="1.5" />
+            <rect x="3" y="17" width="4" height="3" rx="0.5" />
+            <rect x="10" y="17" width="4" height="3" rx="0.5" />
+            <rect x="17" y="17" width="4" height="3" rx="0.5" />
+          </svg>
+        </button>
+      )}
+      <button
+        type="button"
+        data-testid="viewer-shortcuts-button"
+        onClick={() => setShortcutsHelpOpen((prev) => !prev)}
+        aria-label={shortcutsLabel}
+        aria-pressed={shortcutsHelpOpen}
+        title={shortcutsLabel}
+        className={`${TOOLBAR_BTN_BASE} ${shortcutsHelpOpen ? TOOLBAR_BTN_ACTIVE : TOOLBAR_BTN_IDLE}`}
+      >
+        <span className="text-sm font-semibold leading-none" aria-hidden="true">?</span>
+      </button>
+      <FullscreenButton targetRef={rootRef} />
+    </>
+  );
+
   return (
     <div ref={rootRef} className={`min-h-0 min-w-0 flex flex-col bg-gray-100 dark:bg-gray-900 ${className}`.trim()}>
-      <ContainerList containers={containers} selected={selectedIndex} onSelect={select} pager={pager} />
-      <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
+      <ContainerList
+        containers={containers}
+        selected={selectedIndex}
+        onSelect={select}
+        pager={pager}
+        actions={display && container ? toolbarActions : undefined}
+      />
+      <div className="relative flex-1 min-h-0 min-w-0 flex flex-col" data-testid="viewer-stage">
         {display && container ? view : <div className="relative flex-1 min-h-0 min-w-0">{view}</div>}
         {hasMultiplePages && galleryOpen && (
           <GalleryView
@@ -103,78 +180,6 @@ export function CanvasView({ pager, renderActions, className = '' }: CanvasViewP
             onClose={() => setGalleryOpen(false)}
           />
         )}
-        <div
-          className="absolute top-2 right-2 z-20 flex items-center gap-1"
-          onPointerDown={(e) => e.stopPropagation()}
-          onDoubleClick={(e) => e.stopPropagation()}
-        >
-          {hasMultiplePages && (
-            <button
-              type="button"
-              data-testid="viewer-gallery-button"
-              onClick={() => setGalleryOpen((prev) => !prev)}
-              aria-label={galleryLabel}
-              aria-pressed={galleryOpen}
-              title={galleryLabel}
-              className={`${TOOLBAR_BTN_BASE} ${galleryOpen ? TOOLBAR_BTN_ACTIVE : TOOLBAR_BTN_IDLE}`}
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.75}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-              </svg>
-            </button>
-          )}
-          {hasMultiplePages && (
-            <button
-              type="button"
-              data-testid="viewer-thumbnail-strip-button"
-              onClick={() => setThumbnailStripOpen((prev) => !prev)}
-              aria-label={stripLabel}
-              aria-pressed={thumbnailStripOpen}
-              title={stripLabel}
-              className={`${TOOLBAR_BTN_BASE} ${thumbnailStripOpen ? TOOLBAR_BTN_ACTIVE : TOOLBAR_BTN_IDLE}`}
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.75}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="4" width="18" height="10" rx="1.5" />
-                <rect x="3" y="17" width="4" height="3" rx="0.5" />
-                <rect x="10" y="17" width="4" height="3" rx="0.5" />
-                <rect x="17" y="17" width="4" height="3" rx="0.5" />
-              </svg>
-            </button>
-          )}
-          <button
-            type="button"
-            data-testid="viewer-shortcuts-button"
-            onClick={() => setShortcutsHelpOpen((prev) => !prev)}
-            aria-label={shortcutsLabel}
-            aria-pressed={shortcutsHelpOpen}
-            title={shortcutsLabel}
-            className={`${TOOLBAR_BTN_BASE} ${shortcutsHelpOpen ? TOOLBAR_BTN_ACTIVE : TOOLBAR_BTN_IDLE}`}
-          >
-            <span className="text-sm font-semibold leading-none" aria-hidden="true">?</span>
-          </button>
-          <FullscreenButton />
-        </div>
         <ShortcutsHelpDialog open={shortcutsHelpOpen} onClose={() => setShortcutsHelpOpen(false)} />
       </div>
       {hasMultiplePages && thumbnailStripOpen && (

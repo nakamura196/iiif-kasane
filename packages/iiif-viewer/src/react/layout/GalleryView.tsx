@@ -55,7 +55,7 @@ export default function GalleryView({
       data-testid="viewer-gallery"
       className="absolute inset-0 z-10 flex flex-col bg-gray-100 dark:bg-gray-900 overflow-hidden"
     >
-      <div className="shrink-0 flex items-center gap-2 px-3 py-2 pr-36 border-b border-[var(--ds-border)] bg-[var(--ds-surface)]">
+      <div className="shrink-0 flex items-center gap-2 px-3 py-2 border-b border-[var(--ds-border)] bg-[var(--ds-surface)]">
         <span className="text-sm font-medium text-[var(--ds-fg)]">{t('galleryTitle')}</span>
         <span className="text-xs tabular-nums text-[var(--ds-fg)] opacity-65">
           {t('galleryCount', { count: order.length })}
