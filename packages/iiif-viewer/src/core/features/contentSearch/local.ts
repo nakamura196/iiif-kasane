@@ -109,6 +109,7 @@ export function searchLocalAnnotations(sources: LocalSearchSource[], q: string, 
           match: text.slice(start, end),
           ...(before ? { before } : {}),
           ...(after ? { after } : {}),
+          ...(a.time ? { time: [a.time.start, a.time.end ?? a.time.start] as [number, number] } : {}),
           ...(a.granularity ? { granularity: a.granularity } : {}),
         });
         if (out.length >= maxMatches) return out;

@@ -484,7 +484,10 @@ export const timedTextsOf = (container: unknown): TimedText[] => {
   for (const raw of pages) {
     const page = obj(raw);
     for (const anno of asList(page?.items).map(obj)) {
-      if (!anno || motivationsOf(anno).includes('painting')) continue;
+      if (!anno) continue;
+      const motivations = motivationsOf(anno);
+      if (motivations.includes('painting')) continue;
+      if (motivations.length > 0 && motivations.every((m) => m === 'tagging')) continue;
       const time = targetTimeOf(anno.target);
       if (!time) continue;
       // a time and a place in the picture (an object seen in a video) is drawn over the video and listed
@@ -492,7 +495,7 @@ export const timedTextsOf = (container: unknown): TimedText[] => {
       if (targetRegionOf(anno.target)) continue;
       const values = asList(anno.body)
         .map(obj)
-        .filter((b): b is Json => !!b && b.type === 'TextualBody')
+        .filter((b): b is Json => !!b && b.type === 'TextualBody' && str(b.purpose) !== 'tagging')
         .map((b) => plainText(str(b.value) ?? '', str(b.format) === 'text/html'))
         .filter(Boolean);
       const bodyValue = str(anno.bodyValue);
