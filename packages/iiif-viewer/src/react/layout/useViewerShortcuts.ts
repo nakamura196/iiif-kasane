@@ -1,19 +1,23 @@
 'use client';
 
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
   has2dImageContainer,
   isEditableShortcutTarget,
+  isEquirectangularCanvas,
+  resolvePanoramaMode,
   resolveViewerShortcut,
   stepRotation,
   type ContainerInfo,
   type ManifestV4,
 } from '../../core';
+import { shownManifestAtom } from '../atoms';
 import { usePageOrder } from '../displays/structureState';
 import {
   galleryOpenAtom,
   imageTransformAtom,
+  panoramaOverrideAtom,
   shortcutsHelpOpenAtom,
   thumbnailStripOpenAtom,
 } from '../internalState';
@@ -67,17 +71,29 @@ export function useViewerShortcuts({
   const setThumbnailStripOpen = useSetAtom(thumbnailStripOpenAtom);
   const [helpOpen, setHelpOpen] = useAtom(shortcutsHelpOpenAtom);
   const setImageTransform = useSetAtom(imageTransformAtom);
+  const panoramaOverrides = useAtomValue(panoramaOverrideAtom);
+  const shown = useAtomValue(shownManifestAtom);
 
   const isCollection = (manifest as { type?: string } | null)?.type === 'Collection';
   const hasMultiplePages = !isCollection && containers.length >= 2;
   const { viewing, groups } = usePageOrder(manifest, containers);
 
   const rawCanvas = useMemo(() => {
-    if (!container || !manifest?.items) return undefined;
-    return manifest.items.find((item) => (item as { id?: string }).id === container.id);
-  }, [container, manifest]);
+    if (!container) return undefined;
+    const rawItems = (shown?.raw as { items?: unknown[] } | undefined)?.items ?? manifest?.items;
+    return rawItems?.find((item) => (item as { id?: string }).id === container.id);
+  }, [container, manifest, shown]);
 
-  const is2dImage = useMemo(() => has2dImageContainer(container, rawCanvas), [container, rawCanvas]);
+  const panoramaActive = useMemo(() => {
+    if (!container) return false;
+    const auto = isEquirectangularCanvas(rawCanvas, shown?.raw ?? manifest);
+    return resolvePanoramaMode(auto, panoramaOverrides[container.id]);
+  }, [container, rawCanvas, shown, manifest, panoramaOverrides]);
+
+  const is2dImage = useMemo(
+    () => !panoramaActive && has2dImageContainer(container, rawCanvas),
+    [panoramaActive, container, rawCanvas],
+  );
 
   const stateRef = useRef({
     hasMultiplePages,

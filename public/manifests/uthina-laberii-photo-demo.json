@@ -1,0 +1,222 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json",
+  "type": "Manifest",
+  "label": {
+    "ja": ["ラベリイ家の邸宅 360° パノラマ（ウティナ）"],
+    "en": ["Domus Laberiorum 360° Panoramas (Uthina)"]
+  },
+  "summary": {
+    "ja": ["Roman West 3D Atlas（小川潤氏）のウティナ・ラベリイ家の邸宅 写実版 360° パノラマ 4 地点を 1 つの IIIF マニフェストにまとめた検証用データです。"],
+    "en": ["Demo IIIF manifest bundling four 360° equirectangular panoramas of the Domus Laberiorum (Uthina) from Roman West 3D Atlas by Jun Ogawa."]
+  },
+  "requiredStatement": {
+    "label": { "ja": ["出典"], "en": ["Attribution"] },
+    "value": {
+      "ja": ["Roman West 3D Atlas（小川潤）: https://junjun7613.github.io/3D_atlas_roman_africa/photo.html?site=uthina&b=laberii&p=portico"],
+      "en": ["Roman West 3D Atlas (Jun Ogawa): https://junjun7613.github.io/3D_atlas_roman_africa/photo.html?site=uthina&b=laberii&p=portico"]
+    }
+  },
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/portico",
+      "type": "Canvas",
+      "width": 6144,
+      "height": 3072,
+      "behavior": ["equirectangular"],
+      "label": { "ja": ["中庭の柱廊"], "en": ["Peristyle Portico"] },
+      "summary": {
+        "ja": ["幾何学文様のモザイクの床と、赤と黄土の壁画。"],
+        "en": ["Geometric mosaic floor with red and ochre wall paintings."]
+      },
+      "thumbnail": [
+        {
+          "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_portico_t.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/portico/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/portico/anno",
+              "type": "Annotation",
+              "motivation": "painting",
+              "target": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/portico",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_portico.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_portico_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/court",
+      "type": "Canvas",
+      "width": 6144,
+      "height": 3072,
+      "behavior": ["equirectangular"],
+      "label": { "ja": ["中庭"], "en": ["Courtyard"] },
+      "summary": {
+        "ja": ["泉水と像、刈り込んだ生垣の庭。"],
+        "en": ["Courtyard with fountain basin, statue, and trimmed hedges."]
+      },
+      "thumbnail": [
+        {
+          "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_court_t.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/court/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/court/anno",
+              "type": "Annotation",
+              "motivation": "painting",
+              "target": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/court",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_court.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_court_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/room33",
+      "type": "Canvas",
+      "width": 6144,
+      "height": 3072,
+      "behavior": ["equirectangular"],
+      "label": { "ja": ["部屋33（広間）"], "en": ["Room 33 (Hall)"] },
+      "summary": {
+        "ja": ["ディオニュソスがイカリオスにぶどうを授けるモザイクの部屋。"],
+        "en": ["Hall featuring the mosaic of Dionysus offering grapes to Ikarios."]
+      },
+      "thumbnail": [
+        {
+          "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_room33_t.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/room33/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/room33/anno",
+              "type": "Annotation",
+              "motivation": "painting",
+              "target": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/room33",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_room33.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_room33_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/pool",
+      "type": "Canvas",
+      "width": 6144,
+      "height": 3072,
+      "behavior": ["equirectangular"],
+      "label": { "ja": ["水盤のある部屋"], "en": ["Room with Basin"] },
+      "summary": {
+        "ja": ["水の底に、田園のモザイクが見える。"],
+        "en": ["Pastoral mosaic visible beneath the water of the basin."]
+      },
+      "thumbnail": [
+        {
+          "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_pool_t.jpg",
+          "type": "Image",
+          "format": "image/jpeg"
+        }
+      ],
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/pool/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/pool/anno",
+              "type": "Annotation",
+              "motivation": "painting",
+              "target": "https://kasane.ldas.jp/manifests/uthina-laberii-photo-demo.json/canvas/pool",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_pool.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["高精細（原寸 6144×3072）"], "en": ["High resolution (6144×3072)"] }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/photo/uthina_laberii_pool_s.jpg",
+                    "type": "Image",
+                    "format": "image/jpeg",
+                    "label": { "ja": ["軽量版（3072×1536）"], "en": ["Standard (3072×1536)"] }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

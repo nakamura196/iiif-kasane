@@ -89,6 +89,9 @@ export const thumbnailStripOpenAtom = atom(false);
 /** Whether the keyboard shortcuts reference dialog is open. */
 export const shortcutsHelpOpenAtom = atom(false);
 
+/** Per-canvas manual override for equirectangular 360° panorama mode (true = 360°, false = flat 2D). */
+export const panoramaOverrideAtom = atom<Record<string, boolean>>({});
+
 /** Leave the sequence, focus, compare and reading-tool state of the manifest shown. */
 export function resetViewState(store: ReturnType<typeof createStore>): void {
   store.set(sequenceIdAtom, null);
@@ -100,6 +103,7 @@ export function resetViewState(store: ReturnType<typeof createStore>): void {
   store.set(viewingOverrideAtom, { ...DEFAULT_VIEWING_OVERRIDE });
   store.set(galleryOpenAtom, false);
   store.set(shortcutsHelpOpenAtom, false);
+  store.set(panoramaOverrideAtom, {});
 }
 
 /**

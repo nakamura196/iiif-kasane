@@ -53,6 +53,24 @@ export const SAMPLES: Sample[] = [
     manifest: withBasePath('/manifests/si-triceratops.json'), tab: 'story',
   },
   {
+    id: 'uthina-3d-parts', media: '3d',
+    title: { ja: '3D モデルの属性色分け・パーツ切替（ウティナ）', en: '3D attribute coloring and part toggles (Uthina)' },
+    note: {
+      ja: 'Roman West 3D Atlas（小川潤氏）のウティナ・ラベリイ家の邸宅モデル。glTF の extras 属性を自動検出して色分けし、屋根や柱などパーツ単位の表示切替と、軽量版・詳細版の Choice 切替ができます',
+      en: 'Domus Laberiorum (Uthina) from Roman West 3D Atlas by Jun Ogawa. Automatically color-codes meshes by glTF extras attributes, toggles parts such as roofs and columns, and switches between light and detailed models via Choice',
+    },
+    manifest: withBasePath('/manifests/uthina-laberii-demo.json'), tab: 'modelParts',
+  },
+  {
+    id: 'uthina-panorama-360', media: 'image',
+    title: { ja: '360° パノラマ写真（ウティナ 4 地点）', en: '360° equirectangular panoramas (Uthina, 4 viewpoints)' },
+    note: {
+      ja: 'Roman West 3D Atlas（小川潤氏）のウティナ・ラベリイ家の邸宅 写実版 360° パノラマ 4 地点を 1 つのマニフェストにまとめた例。behavior: ["equirectangular"] で自動判定し、ドラッグで見渡し・平面 (2D) 切替・ギャラリー移動ができます',
+      en: 'Four 360° equirectangular panoramas of Domus Laberiorum (Uthina) from Roman West 3D Atlas by Jun Ogawa in one manifest. Auto-detected via behavior: ["equirectangular"] with interactive drag-to-look, flat 2D toggle, and gallery navigation',
+    },
+    manifest: withBasePath('/manifests/uthina-laberii-photo-demo.json'),
+  },
+  {
     id: 'video-transcript', media: 'video',
     title: { ja: '動画と時刻つき文字起こし', en: 'Video with timed transcript' },
     note: {

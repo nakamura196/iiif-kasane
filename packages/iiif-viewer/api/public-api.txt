@@ -878,6 +878,8 @@ export [type] interface CurationSelection {
 export [value] DEFAULT_IMAGE_ADJUSTMENTS: Readonly<ImageAdjustments>
 export [value] DEFAULT_IMAGE_TRANSFORM: Readonly<ImageTransform>
 export [value] DEFAULT_KIND: "commenting"
+export [value] DEFAULT_PANORAMA_FOV: 72
+export [value] DEFAULT_PANORAMA_VIEW: PanoramaViewState
 export [value] DEFAULT_VIEWING_OVERRIDE: Readonly<ViewingOverride>
 export [value] DISCOVERY_MAX_ITEMS: 100
 export [type] interface DatedEntry {
@@ -1241,7 +1243,11 @@ export [type] interface LocalSearchSource {
     canvasId: string;
     annotations: CanvasAnnotation[];
 }
+export [value] MAX_PANORAMA_FOV: 100
+export [value] MAX_PANORAMA_PITCH: 85
 export [value] MAX_ZOOM: 18
+export [value] MIN_PANORAMA_FOV: 30
+export [value] MIN_PANORAMA_PITCH: -85
 export [value] MIN_ZOOM: 1
 export [type] interface ManifestV4 {
     '@context': string | string[];
@@ -1456,6 +1462,11 @@ export [type] interface PaintingOption {
     url: string;
     label?: unknown;
     layer?: ImageLayer;
+}
+export [type] interface PanoramaViewState {
+    yaw: number;
+    pitch: number;
+    fov: number;
 }
 export [type] interface ParsedManifest {
     modelUrl: string | null;
@@ -1969,6 +1980,8 @@ export [value] chosenOption: (model: PaintedModel, choices: Record<string, numbe
 export [value] chosenUrl: (model: PaintedModel, choices: Record<string, number>) => string
 export [value] chronologyOf: (entries: CollectionEntry[]) => Chronology
 export [value] clampAdjustmentPercent: (value: number) => number
+export [value] clampPanoramaFov: (fov: number) => number
+export [value] clampPanoramaPitch: (pitch: number) => number
 export [value] clampZoom: (z: number) => number
 export [value] classColorOf: (out: InferenceOutput, label: string | undefined) => string | undefined
 export [value] clearPresentChoices: (chosen: readonly string[], present: readonly string[]) => string[]
@@ -2085,6 +2098,8 @@ export [value] isDefaultImageAdjustments: (adj: ImageAdjustments) => boolean
 export [value] isDefaultImageTransform: (transform: ImageTransform) => boolean
 export [value] isDefaultViewingOverride: (override: ViewingOverride) => boolean
 export [value] isEditableShortcutTarget: (target: ShortcutTargetInfo | null | undefined) => boolean
+export [value] isEquirectangularBehavior: (behavior: unknown) => boolean
+export [value] isEquirectangularCanvas: (rawCanvas: unknown, rawManifest?: unknown) => boolean
 export [value] isExcludedBasisMaterial: (material?: MaterialLike | null | undefined) => boolean
 export [value] isFilterActive: (f: AnnotationFilter) => boolean
 export [value] isGeoreferencing: (anno: Json) => boolean
@@ -2256,6 +2271,7 @@ export [value] resolveCuration: (curation: unknown, fetchJson: (url: string) => 
 export [value] resolveHorizontalPageStep: (key: "ArrowLeft" | "ArrowRight", direction: ViewingDirection) => -1 | 1
 export [value] resolveNodeAttribute: <M extends MaterialLike>(node: SceneNodeLike<M>, attributeKey: string) => null | string
 export [value] resolveNodeBasis: <M extends MaterialLike>(node: SceneNodeLike<M>) => null | string
+export [value] resolvePanoramaMode: (autoDetected: boolean, override: boolean | undefined) => boolean
 export [value] resolvePartNodes: <M extends MaterialLike>(root: SceneNodeLike<M>) => SceneNodeLike<M>[]
 export [value] resolveRegion: (spec: string | undefined, width: number, height: number) => ImageRegion
 export [value] resolveStyle: (rules: StyleRules | undefined, classes: string[] | undefined) => StyleDeclarations
@@ -2362,6 +2378,7 @@ export [value] warpAt: (w: AlignWarp, x: number, y: number) => [number, number]
 export [value] wikidataIdOf: (url: string | undefined) => string | undefined
 export [value] wikidataLabelUrl: (id: string, locale: string) => string
 export [value] withReferenceLabels: (page: unknown, reference: unknown) => unknown
+export [value] wrapPanoramaYaw: (yaw: number) => number
 export [value] xyCutRanks: (rawBoxes: Box[]) => number[]
 export [value] yearText: (year: number, locale: string) => string
 export [value] yoloDecode: (data: ArrayLike<number>, channels: number, n: number, at: YoloPlacement, scoreMin: number, boxes: number[], scores: number[], classes: number[]) => void

@@ -34,6 +34,14 @@
     "resetViewing": "Reset",
     "resetAll": "Reset all",
     "enterFullscreen": "Enter fullscreen",
-    "exitFullscreen": "Exit fullscreen"
+    "exitFullscreen": "Exit fullscreen",
+    "panoramaHeading": "360° panorama",
+    "panoramaToggleOn": "360° panorama active",
+    "panoramaToggleOff": "View as 360° panorama",
+    "panoramaReset": "Reset view",
+    "panoramaExit2d": "Flat 2D",
+    "panoramaHint": "Drag to look around · Scroll to zoom",
+    "panoramaLoading": "Loading 360° image…",
+    "panoramaFallback": "WebGL 360° view is unavailable; showing flat image."
   }
 }

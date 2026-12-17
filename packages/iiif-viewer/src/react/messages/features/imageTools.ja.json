@@ -34,6 +34,14 @@
     "resetViewing": "リセット",
     "resetAll": "すべてリセット",
     "enterFullscreen": "全画面表示",
-    "exitFullscreen": "全画面を終了"
+    "exitFullscreen": "全画面を終了",
+    "panoramaHeading": "360° パノラマ表示",
+    "panoramaToggleOn": "360° パノラマで表示中",
+    "panoramaToggleOff": "360° パノラマで表示",
+    "panoramaReset": "視点リセット",
+    "panoramaExit2d": "平面 (2D)",
+    "panoramaHint": "ドラッグで 360° 見渡し・ホイールで拡大縮小",
+    "panoramaLoading": "360° 画像を読み込んでいます…",
+    "panoramaFallback": "WebGL で 360° 表示できないため平面画像で表示しています。"
   }
 }
