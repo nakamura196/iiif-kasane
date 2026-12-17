@@ -1,0 +1,561 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m06.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m06: 東京関東地方 大震災惨害實况 大正十二年九月一日二日三日"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "兵庫県篠山町（現・丹波篠山市）の郷土新聞であった兵阪新聞社のクレジットがある作品。「第一報」で紹介される静岡県内の被災状況は、現存する映像ではこのフッテージでしか見ることができない。他作品との重複が多い「第二報」「第四報」の撮影は、地震発生から十日後あたりまでをカバーしていると推測される。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m06"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "26"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "白黒"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作"
+        ]
+      },
+      "value": {
+        "ja": [
+          "兵阪新聞社"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m06.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/2rdodEIJogQ/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 1611,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=2rdodEIJogQ",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 1611
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（8件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "田方郡大場（現・三島市大場）の惨状"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>田方郡大場（だいば）の中心街を襲った地震被害の様子と、対処に追われる人々の姿を描く。</p><dl><dt><strong>推定場所</strong></dt><dd>田方郡中郷村大場。<br>最初のカットは、大場の派出所（駐在所）（現住所：三島市大場23-5付近［公会堂の敷地の、向かって左手］）。次のカットでは、左手に3軒の建物をパン撮影しているが、3軒目が駿河銀行大場支店（現住所：三島市大場27-1付近）。3番目のカットは撮影場所が不明。4番目のカットでは、現住所で三島市大場28-6付近から東方を撮影していると考えられ、最後のカットでは、平出自転車店にパン撮影されている。<br>シークエンスを辿ると、平出自転車店の向かい側に警察の派出所がある。大場誌編纂委員会編『大場誌』（大場町内会、2000年）350頁には「大場駿河銀行と上町付近」という写真があり、中央遠景に消防の望楼が写っており、この付近を撮影したと考えられる。</dd><dt><strong>旧住所</strong></dt><dd>田方郡中郷村大字大場字上町</dd><dt><strong>現住所</strong></dt><dd>三島市大場23-5地先</dd><dt><strong>推定根拠（場所）</strong></dt><dd>現住所の特定については、Googleマップを参照した。<br>大場の派出所（駐在所）<a href=\"https://goo.gl/maps/zUbyNSS1NXdBQGoa7\">https://goo.gl/maps/zUbyNSS1NXdBQGoa7</a><br>駿河銀行大場支店 <a href=\"https://goo.gl/maps/NpudRfccKyCcem8q8\">https://goo.gl/maps/NpudRfccKyCcem8q8</a><br>4番目のカットの撮影地点 <a href=\"https://goo.gl/maps/znid4MzD9WfB1Wer7\">https://goo.gl/maps/znid4MzD9WfB1Wer7</a><br>平出自転車店 <a href=\"https://goo.gl/maps/6DUWeLjhtwuEa2eXA\">https://goo.gl/maps/6DUWeLjhtwuEa2eXA</a></dd><dt><strong>典拠</strong></dt><dd><ul><li>「平出自転車店」については、静岡郵便局編『静岡県電話番号簿』（1933年）158頁に記載がある。</li><li>また、同自転車店の被災状況写真は、大阪每日新聞社編『關東震災畵報 第一輯』（1923年）にも掲載されている（ページ番号なし、「二階は無事な家（三島）」という写真）。 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/966747/38\">https://dl.ndl.go.jp/info:ndljp/pid/966747/38</a></li><li>大場誌編纂委員会編『大場誌』（大場町内会、2000年）</li><li>加えて、現地の方へのヒアリング調査も行った。</li></ul></dd></dl><p><small>クリップ m06_001（00:01:00:10–00:01:55:10） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "静岡県",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=60.42,115.42"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "三嶋大社境内の避難民"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>三嶋大社境内に避難する人々と、石燈籠の落石。</p><dl><dt><strong>推定場所</strong></dt><dd>三島大社境内、本殿南東の社叢と、総門の南側の参道の石燈籠</dd><dt><strong>旧住所</strong></dt><dd>田方郡三島町宮町</dd><dt><strong>現住所</strong></dt><dd>三島市大宮町2丁目1付近</dd><dt><strong>推定根拠（場所）</strong></dt><dd>絵葉書（「隋神門（大正末頃）」（若林淳之監修『写真集 静岡県の絵はがき』（羽衣出版、1993年）154頁）</dd><dt><strong>典拠</strong></dt><dd><ul><li>若林淳之監修『写真集 静岡県の絵はがき』（羽衣出版、1993年）</li><li>加えて現地調査を行った。</li></ul></dd></dl><p><small>クリップ m06_002（00:02:01:10–00:02:42:13） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "静岡県",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=121.42,162.54"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "駿河駅に止まった機関車"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>東海道本線駿河駅（現・御殿場線駿河小山駅）で避難所になったという蒸気機関車</p><dl><dt><strong>推定場所</strong></dt><dd>東海道本線駿河駅（現・御殿場線駿河小山駅）</dd><dt><strong>旧住所</strong></dt><dd>駿東郡小山町小山</dd><dt><strong>現住所</strong></dt><dd>駿東郡小山町小山</dd><dt><strong>推定撮影時間</strong></dt><dd>9月3日以降に駿河駅へ至って撮影か。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>小山町史編さん専門委員会編『小山町史 第8巻近現代通史編』（小山町、1998年）464頁に「駿河駅に残る車両一両も避難所とな」ったとある。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>東海道本線の富士岡-岩波間は地震発生後、9月1日当日のうちに、また御殿場-富士岡間は9月3日に開通。</dd><dt><strong>典拠</strong></dt><dd><ul><li>小山町史編さん専門委員会編『小山町史 第8巻近現代通史編』（小山町、1998年）</li><li>鐵道省『國有鐵道震災誌』（1927年）219頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1869382/171\">https://dl.ndl.go.jp/info:ndljp/pid/1869382/171</a></li></ul></dd></dl><p><small>クリップ m06_004（00:05:00:15–00:05:15:10） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "静岡県",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=300.62,315.42"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_005",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "森村橋付近で避難生活を送る人々"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>富士紡績の発展に貢献した森村市左衛門を記念し、1906年に開橋した森村橋は、東海道本線（当時）と同社小山工場とを結ぶトロッコ軌道が鮎沢川に架かる橋。</p><dl><dt><strong>推定場所</strong></dt><dd>富士瓦斯紡績小山工場の森村橋。<br>橋の背後の高台には、従前は小山第一工場寄宿舎（右手）と同食堂（左手）が見えていたが、『大正十二年関東大震災静岡県被害状況写真帖』によれば、震災発生時点では別の建物に建て替わっていたようである。</dd><dt><strong>旧住所</strong></dt><dd>駿東郡小山町菅沼</dd><dt><strong>現住所</strong></dt><dd>駿東郡小山町菅沼</dd><dt><strong>推定根拠（場所）</strong></dt><dd>静岡県小山町殖産興業遺産 関連図面 森村𣘺架設及護岸石垣工事願書類「小山第一二工場配置圖」（1916年）<br>富士紡績株式会社社史編集委員会編『富士紡績百年史 上巻』（富士紡績、1997年）口絵の鳥瞰写真「明治末期の小山工場」<br>『大正十二年関東大震災静岡県被害状況写真帖』（クレジット、発行年表記なし）頁番号なし 写真「駿東郡小山町菅沼 富士紡績株式会社 第一、第二工場 震災被害ノ全景」</dd><dt><strong>典拠</strong></dt><dd><ul><li>静岡県小山町殖産興業遺産 関連図面 森村𣘺架設及護岸石垣工事願書類「小山第一二工場配置圖」（1916年） （土木学会附属土木図書館 図面・史料アーカイブス）<a href=\"https://drawing.library-jsce.jp/2018/oyamacho/drawing/oyamacho-01-028.html\">https://drawing.library-jsce.jp/2018/oyamacho/drawing/oyamacho-01-028.html</a></li><li>富士紡績株式会社社史編集委員会編『富士紡績百年史 上巻』（富士紡績、1997年）口絵の鳥瞰写真「明治末期の小山工場」</li><li>『大正十二年関東大震災静岡県被害状況写真帖』（クレジット、発行年表記なし）頁番号なし 写真「駿東郡小山町菅沼 富士紡績株式会社 第一、第二工場 震災被害ノ全景」 （静岡県立中央図書館デジタルアーカイブ ふじのくにアーカイブ）<a href=\"https://multi.tosyokan.pref.shizuoka.jp/digital-library/detail?tilcod=0000000027-SZ00356\">https://multi.tosyokan.pref.shizuoka.jp/digital-library/detail?tilcod=0000000027-SZ00356</a></li></ul></dd></dl><p><small>クリップ m06_005（00:05:30:02–00:05:40:23） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_005.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "静岡県",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=330.08,340.96"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_006",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "第五相沢川橋梁の落橋"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>地震によって落橋した、東海道本線（現・御殿場線）駿河駅と足柄駅の間、相沢川（鮎沢川）に架かる橋梁。</p><dl><dt><strong>推定場所</strong></dt><dd>駿東郡足柄村</dd><dt><strong>旧住所</strong></dt><dd>駿東郡足柄村</dd><dt><strong>現住所</strong></dt><dd>駿東郡小山町</dd><dt><strong>推定根拠（場所）</strong></dt><dd>『大正十二年関東大震災静岡県被害状況写真帖』所載の「足柄村地内東海道線第百〇五號鉄（ママ）橋ノ震害」と背景の山の稜線が一致する（橋梁自体は復旧工事が進んでいる）。</dd><dt><strong>典拠</strong></dt><dd><ul><li>『大正十二年関東大震災静岡県被害状況写真帖』頁番号なし 写真「足柄村地内東海道線第百〇五號鉄（ママ）橋ノ震害」 （静岡県立中央図書館デジタルアーカイブ ふじのくにアーカイブ）<a href=\"https://multi.tosyokan.pref.shizuoka.jp/digital-library/detail?tilcod=0000000027-SZ00356\">https://multi.tosyokan.pref.shizuoka.jp/digital-library/detail?tilcod=0000000027-SZ00356</a></li></ul></dd></dl><p><small>クリップ m06_006（00:06:23:11–00:06:37:13） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_006.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "静岡県",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=383.46,397.54"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_007",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "被災した伊東・大川橋"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>伊東大川に架かる鉄筋コンクリート造の大川橋は、震災3ヶ月弱前の1923年6月10日に渡り初めが行われたばかりだったが、地震により損傷した。</p><dl><dt><strong>推定場所</strong></dt><dd>田方郡伊東町</dd><dt><strong>旧住所</strong></dt><dd>田方郡伊東町</dd><dt><strong>現住所</strong></dt><dd>伊東市渚町、松原町</dd><dt><strong>推定根拠（場所）</strong></dt><dd>特徴的な橋の欄干</dd><dt><strong>典拠</strong></dt><dd><ul><li>鈴木茂『伊東大川考 その風土と歴史を訪ねて 下』 （城ケ崎文化資料館、2011年）62-63頁</li></ul></dd></dl><p><small>クリップ m06_007（00:06:56:18–00:07:06:09） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_007.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "静岡県",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=416.75,426.38"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_008",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "入京制限の看板が立つ赤羽駅前"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>東京方面への乗車が制限され、人がごった返している赤羽駅前。</p><dl><dt><strong>推定場所</strong></dt><dd>赤羽駅前</dd><dt><strong>旧住所</strong></dt><dd>北豊島郡岩淵町</dd><dt><strong>現住所</strong></dt><dd>北区赤羽1丁目</dd><dt><strong>推定根拠（場所）</strong></dt><dd>最初のカットの左奥に「電話五三」と読めるプレート。『職業別電話名簿 東京之部 橫濵之部 大正十二年版』（1923年）によれば、北千住駅（千住局53番）と赤羽駅（赤羽局53番）が53番。立て看板の左方奥に石垣が見えるため、駅の奥に丘陵地がある赤羽駅と判断。</dd><dt><strong>典拠</strong></dt><dd><ul><li>日本商工通信社編『職業別電話名簿 東京之部 橫濵之部 大正十二年版』（1923年）547-548頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/950546/285、https://dl.ndl.go.jp/info:ndljp/pid/950546/286\">https://dl.ndl.go.jp/info:ndljp/pid/950546/285、https://dl.ndl.go.jp/info:ndljp/pid/950546/286</a></li></ul></dd></dl><p><small>クリップ m06_008（00:25:28:21–00:25:46:03） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_008.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "北",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=1528.88,1546.12"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1/annotations/m06_009",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "避難民らであふれる田端駅周辺と構内"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>田端駅の跨線橋には避難する人々が列をなし、駅構内は貨物列車から降りる人たちであふれかえっている。</p><dl><dt><strong>推定場所</strong></dt><dd>田端駅周辺と駅構内</dd><dt><strong>旧住所</strong></dt><dd>北豊島郡滝野川町田端付近</dd><dt><strong>現住所</strong></dt><dd>北区田端1丁目付近</dd><dt><strong>推定撮影時間</strong></dt><dd>9月8日〜12日（田端駅で岩手県土淵青年団が活動した期間）</dd><dt><strong>推定根拠（場所）</strong></dt><dd>最初のカットに映る跨線橋は『震災五十八景』（1924年）にも見える。また、3番目のカットでは画面右端に「巖手●上 / 土」（●は判読不能）という幟旗が見える。『東京震災録 後輯』（1926年）によれば、岩手県の諸団体が活動した駅は田端駅と川口駅で、そのうち田端駅において岩手郡厨川村救護班（土淵青年団）が田端駅で救護品の荷下ろし、食料、飲料水の配給を実施。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>『東京震災錄 後輯』に、土淵青年団が9月7日に地元を出発し、9月13日に帰郷するまでのあいだに4日滞京作業したと記されている。</dd><dt><strong>典拠</strong></dt><dd><ul><li>關露香著、羽鳥古山画『震災五十八景』（番町書院、1924年）58コマ目・田端駅 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/966762/58\">https://dl.ndl.go.jp/info:ndljp/pid/966762/58</a></li><li>当該の画に先立つ文章の題名は「汽車の避難民 品川と田端驛」。目次の題名は「田端驛」。</li><li>東京市役所編『東京震災錄 後輯』（1926年）第二巻第一篇第二節第二段「東北線方面」第四件「岩手縣の活動」267-268頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1449771/143、https://dl.ndl.go.jp/info:ndljp/pid/1449771/144\">https://dl.ndl.go.jp/info:ndljp/pid/1449771/143、https://dl.ndl.go.jp/info:ndljp/pid/1449771/144</a></li><li>東京市役所編『東京震災錄 後輯』（1926年）第二巻第一篇第二節第二段「東北線方面」第四件「岩手縣の活動」267頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1449771/143\">https://dl.ndl.go.jp/info:ndljp/pid/1449771/143</a></li></ul></dd></dl><p><small>クリップ m06_009（00:25:46:04–00:26:41:20） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m06_009.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "北",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "救助・救護・救援",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m06/canvas/1#t=1546.17,1601.83"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

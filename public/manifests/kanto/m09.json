@@ -1,0 +1,511 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m09.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m09: 関東大震災［伊奈精一版］"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "劇映画の監督として戦前に活躍した伊奈精一が、日活入社以前に朝日新聞のニュースカメラマンとして活動していたという時期に撮影したと見られる震災映像。前半は他作品でも見られるカットでつながれているが、後半の横浜の場面はオリジナルと見られ、移動車から捉えた凄惨たる焦土や街行く被災者の姿とともに、県庁仮庁舎や海軍救護所で要人を写したカットからは、報道的な姿勢を読み取ることもできるだろう。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m09"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "14"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "染色、調色"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作"
+        ]
+      },
+      "value": {
+        "ja": [
+          "伊奈精一"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "スタッフ"
+        ]
+      },
+      "value": {
+        "ja": [
+          "伊奈精一"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m09.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/gc_SppE8obE/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 875,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=gc_SppE8obE",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 875
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（6件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations/m09_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焦土と化した横浜市街地を俯瞰する"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>激しい揺れによる倒潰とその後の火災によって焦土と化した横浜市街地を、山手の地蔵坂から俯瞰したカメラによるパンニング撮影で捉えている。</p><dl><dt><strong>推定場所</strong></dt><dd>地蔵坂付近から西北西〜北東にパン撮影。</dd><dt><strong>旧住所</strong></dt><dd>横浜市石川町3丁目62番地先（西側道路付近）</dd><dt><strong>現住所</strong></dt><dd>横浜市中区山下町15-24番地先（西側道路付近）</dd><dt><strong>推定根拠（場所）</strong></dt><dd>市街地を俯瞰する位置から撮影していて、00:16で画面の奥と右斜め前に向かって真っ直ぐに道路が伸びるシーンがある。当時の地図を参照すると、奥に伸びるのが亀の橋通り（現在の新横浜通り）で、中央の見える瓦礫が横浜市庁舎である。</dd><dt><strong>典拠</strong></dt><dd><ul><li>ほぼ同アングル（本シーンよりやや西寄りの地点から）で撮影された写真が、桝井照藏編『大正十二年九月壹日 大震災記念寫眞帖』（神奈川縣震災寫眞帖頒布事務所、1925年）の口絵一枚目に掲載。 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1915352/7、https://dl.ndl.go.jp/info:ndljp/pid/1915352/8\">https://dl.ndl.go.jp/info:ndljp/pid/1915352/7、https://dl.ndl.go.jp/info:ndljp/pid/1915352/8</a></li></ul></dd></dl><p><small>クリップ m09_001（00:09:14:00–00:10:22:03） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m09_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "横浜",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1#t=554.0,622.12"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations/m09_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "神奈川県庁仮庁舎前の混乱ぶりと忙殺される庁舎内の人々"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>片山東熊の設計により1913年に竣工した神奈川県庁は火災により焼失、9月3日桜木町の海外渡航者身体検査所に仮庁舎が設置された。</p><dl><dt><strong>推定場所</strong></dt><dd>横浜市桜木町の海外渡航者身体検査所に設置された神奈川県庁仮庁舎</dd><dt><strong>旧住所</strong></dt><dd>横浜市桜木町2丁目2番地</dd><dt><strong>現住所</strong></dt><dd>横浜市中区桜木町2丁目2番地</dd><dt><strong>推定撮影時間</strong></dt><dd>9月7日から10月8日のあいだ</dd><dt><strong>推定根拠（場所）</strong></dt><dd>『神奈川縣震災誌』7頁に「櫻木町の海外渡航（者（引用者補足））檢査所に縣廳の假事務所を設け」たとある。建物の外観は『關東震災畵報 第一輯』所載の写真と一致する。外壁に「愛知縣云々」、「陸軍橫濱配給部ハドツク會社内」という張り紙が見える。00:14から映る三名の人物は、背後の壁に「＊濵市長 ＊川縣知事 ＊監察官」と記した紙が掲げられているため、左から順に臨時震災救護事務局の委員だった横浜市長の渡辺勝三郎、神奈川知事の安河内麻吉、内務監察官の三矢宮松とみられる。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>三矢内務監察官の横浜到着は9月5日。愛知県の出張事務所は9月7日から10月8日まで開設。横浜ドックでの陸軍の配給実施期間は不明。</dd><dt><strong>典拠</strong></dt><dd><ul><li>神奈川縣『神奈川縣震災誌』（1927年）「第一章 概説」7頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1446906/31\">https://dl.ndl.go.jp/info:ndljp/pid/1446906/31</a></li><li>大阪每日新聞社編『關東震災畵報 第一輯』（1923年）頁番号なし「橫濱全市で殘つたたつた二つの建物（櫻木町） 右=海外渡航者⾝體檢査所 左=中央職業紹介所」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/966747/30\">https://dl.ndl.go.jp/info:ndljp/pid/966747/30</a></li><li>神奈川縣『神奈川縣震災誌』（1927年）頁番号なし、口絵「臨時震災救護事務局橫濱出張所」（大正十二年十二月十三日撮影）の内部写真 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1446906/26\">https://dl.ndl.go.jp/info:ndljp/pid/1446906/26</a></li><li>臨時震災救護事務局神奈川県支部の「委員」三名の氏名は、神奈川縣警察部編『大正大震火災誌』（1926年）324頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/981925/276\">https://dl.ndl.go.jp/info:ndljp/pid/981925/276</a></li><li>神奈川縣『神奈川縣震災誌』（1927年）「第一章 概説」7頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1446906/31\">https://dl.ndl.go.jp/info:ndljp/pid/1446906/31</a></li><li>東京市役所『東京震災錄 後輯』「第一篇 応急措置 第七章 救援」（1926年） 389頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448445/204\">https://dl.ndl.go.jp/info:ndljp/pid/1448445/204</a></li></ul></dd></dl><p><small>クリップ m09_002（00:10:29:04–00:10:45:08） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m09_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "横浜",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "救助・救護・救援",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1#t=629.17,645.33"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations/m09_003",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "移動する車から捉えた本町通周辺の壊滅的な被害"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>本町通を移動する車から、壊滅的な被害を受けた周囲の街並みや、強い日差しを受けながら歩いている人々の姿を、カメラが捉えている。</p><dl><dt><strong>推定場所</strong></dt><dd>本町5丁目、本町4丁目付近</dd><dt><strong>旧住所</strong></dt><dd>横浜市本町6丁目83番地先（南側）から、同5丁目72番地（第一銀行横浜支店）と同5丁目70番地（横浜海上火災保険株式会社）の間を進む。<br>本町4丁目66〜63番地から同3丁目51〜52番地先へ至る。</dd><dt><strong>現住所</strong></dt><dd>横浜市中区本町6丁目51番地先（南側）から同本町5丁目49番地と同48番地の間を進む。<br>中区本町4丁目38〜34番地から同3丁目28番地先へ至る。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00から00:23までは弁天橋のやや東から本町通りを東進し、本町通りが馬車道との交差点の手前あたりで東南東へ屈折する街並みを映す。00:02あたりで画面の中央に見えるのが第一銀行横浜支店、本町通りを挟んで右手に見えるのが横浜海上火災保険株式会社の各建物である（00:18が『大正十二年九月 大正震災寫眞集 關東戒嚴司令部』の写真に近いアングル）。<br>00:23からは背後から太陽が差している。00:32に映る瓦礫は00:21の中央付近および『大正十二年九月 大正震災寫眞集 關東戒嚴司令部』にも見えるため、本町通りの沿道北側に立地していたと判る。『横濱市土地寶典』によれば、本町3丁目52番地の所有者が澁澤義一であり、彼が関与していた会社を確認し、この瓦礫が澁澤商店のそれと特定した。<br>00:32からは、煉瓦造の瓦礫を右手に見ながら進む。</dd><dt><strong>典拠</strong></dt><dd><ul><li>偕行社『大正十二年九月 大正震災寫眞集 關東戒嚴司令部』（1924年）頁番号なし 写真「橫濱本町附近ノ燒跡」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/966761/123\">https://dl.ndl.go.jp/info:ndljp/pid/966761/123</a></li><li>清水建設「施工実績」写真「第一銀行横浜支店」 <a href=\"https://www.shimz.co.jp/works/jp_off_191106_daiichibankyokohama.html\">https://www.shimz.co.jp/works/jp_off_191106_daiichibankyokohama.html</a></li><li>藤木測量事務所『横濱市土地寶典 縮尺千貳百分之壹』（1916年）頁番号なし （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1014807/16\">https://dl.ndl.go.jp/info:ndljp/pid/1014807/16</a></li><li>「 『人事興信録』データベース 澁澤義一」 （名古屋大学 日本研究のための歴史情報）<a href=\"https://jahis.law.nagoya-u.ac.jp/who/docs/who4-12813\">https://jahis.law.nagoya-u.ac.jp/who/docs/who4-12813</a></li><li>建築寫眞類聚刊行會編『建築寫眞類聚 商店建築 卷二（3期第15）』（洪洋社、1922年）頁番号なし 写真「60 横濱澁澤商店」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/962690/12\">https://dl.ndl.go.jp/info:ndljp/pid/962690/12</a></li></ul></dd></dl><p><small>クリップ m09_003（00:10:47:19–00:11:22:06） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m09_003.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "横浜",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1#t=647.79,682.25"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations/m09_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "荒廃した姿を見せる税関周囲の光景"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>税関構内をパンニングする画面から、倒潰した家屋、沈没した船の煙突、崩れた路面など、荒廃した四囲の光景が目に飛び込んでくる。</p><dl><dt><strong>推定場所</strong></dt><dd>横浜税関構内（イギリス波止場）</dd><dt><strong>現住所</strong></dt><dd>横浜市中区海岸通1丁目1番地</dd><dt><strong>推定根拠（場所）</strong></dt><dd>横浜税関の海事部の北東あたりから北を撮影。その後、東方向へパン（回転）。00:03の中央は税関監視部。00:11の中央の鉄柵は横浜税関海事部（この鉄柵は00:23付近において税関桟橋の旅具検査場の東側に突き出した櫛形桟橋のすぐ南に位置するため）。00:15はイギリス波止場（現在の象の鼻防波堤）付近に沈む船の煙突を写しているものと思われる。00:20は税関桟橋の旅具検査場の南東側に突き出した櫛形桟橋（一番南のもの）。その後、右（南東〜南西へ）にパンして海事部、水上警察部などの焼け跡を写す。00:25の左端には露亜銀行、右端には税関の門柱が映る（中央遠景の焼け跡は山下町22または41番地付近に位置するが、名称の特定はできなかった）。00:26の右端には横浜中央電話局の建設中の庁舎。</dd><dt><strong>典拠</strong></dt><dd><ul><li>營繕管財局『營繕管財局營繕事業年報.（大正十四年度）第一輯』（1934年）頁番号なし、付図「震災直前ニ於ケル横濱稅關設備圖」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1118208/132\">https://dl.ndl.go.jp/info:ndljp/pid/1118208/132</a></li><li>日本聯合通信社出版局『關東大震災寫眞帖』（1923年）写真「横濱港の慘狀」（イギリス波止場） （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/980717/224（刷によっては、101頁のノンブル記載あり\">https://dl.ndl.go.jp/info:ndljp/pid/980717/224（刷によっては、101頁のノンブル記載あり</a>）</li><li>横浜市史資料室『報告書 横浜・関東大震災の記録』（2010年）21頁、写真「46.中央電話局新庁舎」</li><li>一般社団法人日本埋立浚渫協会「21世紀に伝えたい『港湾遺産』 No.5 神奈川・象の鼻防波堤－資料編－」 <a href=\"https://www.umeshunkyo.or.jp/104/05zounohana/data.html\">https://www.umeshunkyo.or.jp/104/05zounohana/data.html</a></li></ul></dd></dl><p><small>クリップ m09_004（00:12:22:01–00:12:51:20） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m09_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "横浜",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1#t=742.04,771.83"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations/m09_005",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "瓦礫が続く海岸通沿いと焼け落ちたグランドホテル"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>海岸通を堀川方向へと向かう車中から見る通り沿いは瓦礫が続き、灰燼と化したグランドホテル跡が傷ましい。</p><dl><dt><strong>推定場所</strong></dt><dd>海岸通から堀川方向を見る。グランドホテル前</dd><dt><strong>旧住所</strong></dt><dd>山下町6番地付近から8番地先（北側）付近</dd><dt><strong>現住所</strong></dt><dd>中区山下町6番地から8番地先（北側）付近</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:07の右端に2-3階建ての瓦礫。側面の開口部を観察すると、道路に面したスパンの様子は不明ながら、そのひとつ右のスパンに開いた窓は一つ。ここに2つ横に並ぶ窓が開いていたら横浜ユナイテッドクラブ（山下町4番地）だが、異なる。このため、オリエンタルパレスホテル（同11番地）と推定。<br>00:12の中央付近遠景の木々の下方に見える白いものと台形をした黒影は00:21の上端にも見える。このため、00:12から始まるシーンと00:20から始まるシーンは同じ場所を撮影したと言える。後者の00:20では手前に自動車、左端に煙突の残骸のある瓦礫が映る。この煙突の残骸の写真は様々な文献に掲載されている。</dd><dt><strong>典拠</strong></dt><dd><ul><li>横浜開港資料館『図説 横浜外国人居留地』（有隣堂、1998年）119頁、写真 横浜ユナイテッドクラブとオリエンタルパレスホテル</li><li>グランドホテルの煙突の残骸は、偕行社『大正十二年九月 大正震災寫眞集 關東戒嚴司令部』（1924年）頁番号なし、写真「横濱グランドホテル燒跡」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1872746/189\">https://dl.ndl.go.jp/info:ndljp/pid/1872746/189</a></li><li>日本聯合通信社出版局『關東大震災寫眞帖』（1923年）写真「惨憺たるグランドホテル」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/980717/242（刷によっては、110頁のノンブル記載あり\">https://dl.ndl.go.jp/info:ndljp/pid/980717/242（刷によっては、110頁のノンブル記載あり</a>）</li><li>などに見える。</li></ul></dd></dl><p><small>クリップ m09_005（00:12:56:06–00:13:23:06） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m09_005.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "横浜",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1#t=776.25,803.25"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1/annotations/m09_006",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "海軍が設置した救護所と日本赤十字社岡山支部の診療活動"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>横浜での救護に派遣された海軍により設置されたテントと、救急にあたった日本赤十字社岡山支部の活動を描く。</p><dl><dt><strong>推定場所</strong></dt><dd>山下橋畔に設けられていた海軍救護所本部</dd><dt><strong>旧住所</strong></dt><dd>新山下町</dd><dt><strong>現住所</strong></dt><dd>横浜市中区新山下町1丁目</dd><dt><strong>推定撮影時間</strong></dt><dd>9月7日から9月13日のあいだ</dd><dt><strong>推定根拠（場所）</strong></dt><dd>2名の将校は大佐の肩章を着けており、右が山城艦長の鳥崎保三、左が春日艦長の百武源吾と見られる。『神奈川縣震災誌』31頁および33頁によれば、日本赤十字社岡山支部は9月7日から9月17日にかけて「新山下町海軍司令部」において、また、9月29日から10月29日にかけて「新山下町天幕内」において、それぞれ救急活動を行なった。春日の横浜での活動が9月13日までだったため、このシーンは山下橋畔に設けられていた海軍救護所本部で撮影されたと考えられる。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>『東京震災録 前輯』5頁によれば、山城は9月3日、春日は9月4日にそれぞれ横浜に到着し、その9月4日には「橫濱山下橋畔ニ海軍救護所本部ヲ設」けられた。また、同書7頁および25頁によれば、山城は9月19日、春日は13日に横浜での任務を終えている。2名の将校は大佐の肩章を着けており、右が山城艦長の鳥崎保三、左が春日艦長の百武源吾と見られる。00:12から日本赤十字社岡山支部の看板が映るが、『神奈川縣震災誌』31頁および33頁によれば、同支部は9月7日から9月17日にかけて「新山下町海軍司令部」において、また、9月29日から10月29日にかけて「新山下町天幕内」において、それぞれ救急活動を行なったという。<br>このうち、山下橋畔は震災当時、既成市街地だったこと、新山下町は埋め立てられたばかりの場所だったこと、さらに『大正大震大火之記念』所載の「横濱市附近燒失地域及避難者集團救護機關配置圖」によれば新山下町付近に「糧食配給所」の印があるため、そこが撮影地点であると考えられる。</dd><dt><strong>典拠</strong></dt><dd><ul><li>神奈川縣『神奈川縣震災誌』（1927年）「第一章 概説」31頁および33頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1446906/43、https://dl.ndl.go.jp/info:ndljp/pid/1446906/44\">https://dl.ndl.go.jp/info:ndljp/pid/1446906/43、https://dl.ndl.go.jp/info:ndljp/pid/1446906/44</a></li><li>東京市役所『東京震災錄 前輯』（1926年）「第一篇 応急措置 第二章 各紀 第二節 政府の活動 坤 活動 辰 海軍省及海軍の活動」5頁、7頁、25頁 (国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448386/376、https://dl.ndl.go.jp/info:ndljp/pid/1448386/377、https://dl.ndl.go.jp/info:ndljp/pid/1448386/386\">https://dl.ndl.go.jp/info:ndljp/pid/1448386/376、https://dl.ndl.go.jp/info:ndljp/pid/1448386/377、https://dl.ndl.go.jp/info:ndljp/pid/1448386/386</a></li><li>内田茂文『大正大震大火之記念』（每日通信社出版部、1923年）52頁と53頁の間「横濱市附近燒失地域及避難者集團救護機關配置圖」</li></ul></dd></dl><p><small>クリップ m09_006（00:13:42:06–00:13:57:15） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m09_006.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "横浜",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "救助・救護・救援",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m09/canvas/1#t=822.25,837.62"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

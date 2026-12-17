@@ -1,0 +1,487 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m07.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m07: 帝都大震災 大正十二年九月一日（別題名 震災ト三井）"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "類焼により建物内部を焼失した三井本館等の被災状況と、三井の寄贈により建設された日比谷公園と上野不忍池畔のバラックの様子を紹介する。同一映像が若干編集を変えながら繰り返しつながれているとともに、フィルム1巻目にあたる冒頭10分は、既存のフィルムからの重複によるものだが、中間字幕の枠飾りのデザインは一貫しているので、全体として1つの作品として取り扱われていた可能性がある。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m07"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "31"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "染色、白黒"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m07.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/tvX9-_CMGTY/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 1894,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=tvX9-_CMGTY",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 1894
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（6件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations/m07_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼損した三井本館の屋上"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>延焼により鉄骨がむき出しになった三井本館の屋上を、三越の上階から見渡す。焦土同然となった周辺の様子も視界に入る。</p><dl><dt><strong>推定場所</strong></dt><dd>三越の店内から北西方向を撮影</dd><dt><strong>旧住所</strong></dt><dd>日本橋区駿河町8番地付近</dd><dt><strong>現住所</strong></dt><dd>中央区日本橋室町1丁目4付近</dd><dt><strong>推定撮影時間</strong></dt><dd>正午前後の時間帯</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00は三越の店内から道路を隔てて向かい側にある三井本館の西翼部の鉄骨造の小屋組を撮影（カメラは北西方向へ向く）。00:09は三越の窓からカメラを突き出して同じく西翼部を北西方向に撮影。本館の背景に三井2号館が映っている。00:18は東翼部を俯瞰して撮影（これ以前のシーンとは撮影場所が高い位置にある）。背景に山口銀行日本橋支店の焼け跡が映っているため、北北東方向にカメラが向いていると分かる。そこから左へパン撮影（北〜北西）。01:27は西翼部1Fの受付入り口を俯瞰して撮影している。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>影の向きから判断した。</dd><dt><strong>典拠</strong></dt><dd><ul><li>山口銀行日本橋支店の場所は、日本橋区本町3丁目3番地（震災豫防評議會編『震災豫防調査會報告第百號（丙）下』230頁）。 （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000006-00002426\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000006-00002426</a></li><li>本館の背後に映る三井2号館の位置については、野村正晴「RC造導入期における事務所建築の構造形式と建築計画 財閥組織による事務所建築とオフィス街の成立過程 その1」（『日本建築学会計画系論文集』第83巻第749号、2018年）1327頁、図2 駿河町一構建造物配置図（大正11年時）。</li></ul></dd></dl><p><small>クリップ m07_001（00:23:09:15–00:24:46:17） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m07_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1#t=1389.62,1486.71"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations/m07_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼損した三井本館の正面や側面"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>延焼により損壊の被害を受けた三井本館の正面や側面を映し出す。</p><dl><dt><strong>推定場所</strong></dt><dd>日本橋区駿河町1番地（三井本館）地先（南西側）の道路上</dd><dt><strong>旧住所</strong></dt><dd>日本橋区駿河町1番地の地先（南西）</dd><dt><strong>現住所</strong></dt><dd>中央区日本橋室町2丁目1-1の地先（南西）</dd><dt><strong>推定撮影時間</strong></dt><dd>正午前後の時間帯</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00は三井本館西側を通る道路を北へ向かって撮影。手前から三井本館、三井2号館、三井4号館が映っている。その後、東へ向けてパン撮影。シーンが切り替わり、三井本館の正面南西付近から東北東方向を撮影。このシーンでは影は非常に短く、また、道路の方位を考えると、北向きに伸びているため、正午前後に撮影されたものと推定できる。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>影の向きから判断した。</dd><dt><strong>典拠</strong></dt><dd><ul><li>4号館については、野村正晴「RC造導入期における事務所建築の構造形式と建築計画 財閥組織による事務所建築とオフィス街の成立過程 その1」（『日本建築学会計画系論文集』第83巻第749号、2018年）1327頁、図2 駿河町一構建造物配置図（大正11年時）。</li></ul></dd></dl><p><small>クリップ m07_002（00:24:50:18–00:25:21:02） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m07_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1#t=1490.75,1521.08"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations/m07_003",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼損した三井本館の内部"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>延焼により損壊の被害を受けた三井本館の内部を映し出す。</p><dl><dt><strong>推定場所</strong></dt><dd>以下にカット単位で詳述</dd><dt><strong>旧住所</strong></dt><dd>日本橋区駿河町1番地</dd><dt><strong>現住所</strong></dt><dd>中央区日本橋室町2丁目1-1</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:19は字幕によれば三井鉱山株式会社の重役室だが、『駿河町新館各階平面図』（公益財団法人三井文庫所蔵）を見ると、同社の重役室は西翼部3Fの中庭側にある。他方、画面の手前左側から中央の奥に向かって柱の列が続いていて、これは廊下のあった位置を示しているものと考えられ、また、奥に見える壁には先述の平面図における重役室のような凸部がない。また、同図によれば本館の廊下は東西方向と南北方向（東西両翼とも）に走っていたが、この画面奥の壁が西に向かっていたと仮定した場合に南に相当する画面の左手からの日差しが弱すぎるため、矛盾が生じる。また、画面奥には凹凸のない壁面に少なくとも5つの開口部（窓）が映っている。『三井各営業店本館建築概要』（公益財団法人三井文庫所蔵）所載の平面図を見ると、先述の『駿河町新館各階平面図』とは細部が異なり、南北方向に走る廊下の南端部には部屋がなく、窓が5つ穿たれた壁にぶつかっており、このシーンと矛盾しない。以上から、このシーンは『駿河町新館各階平面図』における三井鉱山の応接室（重役室から廊下を挟んで西側に位置。『三井各営業店本館建築概要』における西翼部の廊下西側・南から二部屋目）から南南東方向にカメラを向けて撮影されたと判断できる。窓の外にうっすら映るのは三越百貨店の5層目の窓と思われる。00:27は三井本館の西翼部の窓から見た日本銀行本店。00:37は左手に窓が4つ並んでいる。『三井各営業店本館建築概要』の平面図を見ると、窓が同じ奥行きで4つ以上並ぶのは東翼部の東面と西翼部の西面、そして両者の北面である。直前のシーンが西翼部の廊下西側・南から二つ目の部屋を撮影したと思われること、窓の外から強めの日差しが差し込んでいることから、直前シーンの部屋の北隣の部屋（『駿河町新館各階平面図』での三井鉱山の応接室、『三井各営業店本館建築概要』における西翼部の廊下西側・南から三部屋目）を北西方向に撮影したものと考えられる。00:46には金庫のようなものが映っている。00:54は左手にアーチ窓の並ぶ吹き抜け空間が映っていて、右手に廊下と思われる空間が見えるため、2Fの東西方向の廊下から『駿河町新館各階平面図』における「三井銀行営業室客溜」を撮影したと判る。00:59は階段が映っている。『三井各営業店本館建築概要』の平面図を見ると、三井本館の階段には踊り場のあるものとないものがあったが、このシーンでは階段と階段室への入り口（画面右手）とのあいだに踊り場の存在する余地はない。このため、これ以前のシーンで登場した西翼部の階段室を映したものと判る。</dd><dt><strong>典拠</strong></dt><dd><ul><li>三井本館の平面については公益財団法人三井文庫所蔵の『駿河町新館各階平面図』（整理番号―追1829）および『三井各営業店本館建築概要』（整理番号―特859）を典拠としたが、両者は翼部において異なり、本フィルムに記録されている焼け跡の様子と照合すると、後者が震災時点の様子を伝えていると考えられる。</li></ul></dd></dl><p><small>クリップ m07_003（00:25:21:03–00:26:24:11） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m07_003.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1#t=1521.12,1584.46"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations/m07_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼損した三井2号館と本館前での片付け作業"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>三井2号館の損壊状況や本館入口付近での片付け作業が撮られている。米国ハーリンホール・マアヴィン社製の金庫は無事だった。</p><dl><dt><strong>推定場所</strong></dt><dd>以下にカット単位で詳述。</dd><dt><strong>旧住所</strong></dt><dd>日本橋区本革屋町5番地</dd><dt><strong>現住所</strong></dt><dd>中央区日本橋室町2丁目1-1</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:14は三井2号館を下から上へと垂直に撮影。00:50は字幕によれば本館裏手とのことだが、（鉄骨）レンガ造ではないため、三井2号館の南面と判断される。被災状況を確認する人物が手拭いで口を覆っている様子が記録されている（粉塵、臭気などから呼吸器を守るため）。00:57は三井本館と三井2号館のあいだ、01:01は三井2号館の南面。01:06は三井本館の西翼部1Fの受付入り口付近での片付け作業。01:29は「殊勲ノ金庫」とのことで、三井銀行の金庫と思われる。</dd></dl><p><small>クリップ m07_004（00:26:24:12–00:27:57:22） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m07_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1#t=1584.5,1677.92"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations/m07_005",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "日比谷公園内に設置されたバラック"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>三井が建設し、臨時震災救護事務局が寄贈を受け、東京市に管理が委ねられた日比谷公園内のバラックと避難民の生活風景。</p><dl><dt><strong>推定場所</strong></dt><dd>日比谷公園から東、北東、南〜南南西の方角をそれぞれ撮影してる。</dd><dt><strong>旧住所</strong></dt><dd>麹町区西日比谷町</dd><dt><strong>現住所</strong></dt><dd>千代田区日比谷公園１</dd><dt><strong>推定撮影時間</strong></dt><dd>9月下旬の午後の時間帯</dd><dt><strong>推定根拠（場所）</strong></dt><dd>「罹災者避難所 三井寄贈」と妻壁に書かれたバラックの背景に、帝国ホテルの本館中央部分（左手）と同南翼（右手）が映る。その後、カメラは右手にパンしていき、日本勧業銀行本店の屋根（00:36あたりの中央奥）が映る。バラックの路地のシーンは、00:57あたりが東の方角（背景中央に愛国生命保険、同じく右手に帝国ホテルの屋根が映る）を撮影し、次いで01:05あたりは北東方向を撮影（背景右手に愛国生命保険の北西隅が映る）、01:14あたりは東方向を撮影（遠景右手に愛国生命保険の南西隅が映る）している。最後は南〜南南西方向を撮影している。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>影の向きから判断した。警察官が白い夏服を着用している。警察官及消防官服裝規則第11條（明治41年2月内務省訓第1号で改正）によれば、夏服は炎暑の時期、すなわち、およそ6月1日から9月末までの間に着用することになっていた。罹災者の服装も夏の格好なので、地震による混乱（例えば、冬服の焼失など）が先述の規定の運用に影響していなかったとすれば、撮影は9月半ばのバラック竣工以降、同月いっぱいか、おそくとも10月の早いうちまで、ということになる。また、バラックの傍に赤十字マークのついたテントが見える。日本赤十字社『大正一二年關東大震災 日本赤十字社救護誌』（1925年）によれば、同社の日比谷公園での活動は9月13日に開始され、11月15日まで続けられた（76頁）。不忍池のバラックの前後に撮影した場合、クリップ「上野・不忍池畔に設置されたバラック」で記述したように、9月。</dd><dt><strong>典拠</strong></dt><dd><ul><li>警視廳總監官房文書課記錄係編『警察法令類纂 第壹輯』（財團法人自警會、1927年）409頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1464434/230\">https://dl.ndl.go.jp/info:ndljp/pid/1464434/230</a></li><li>日本赤十字社『大正一二年關東大震災 日本赤十字社救護誌』（1925年）76頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/985267/83\">https://dl.ndl.go.jp/info:ndljp/pid/985267/83</a></li></ul></dd></dl><p><small>クリップ m07_005（00:28:27:18–00:30:02:17） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m07_005.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1#t=1707.75,1802.71"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1/annotations/m07_006",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "上野・不忍池畔に設置されたバラック"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>三井が建設し、東京市に管理が委ねられた上野・不忍池畔のバラックの全景を映し出す。</p><dl><dt><strong>推定場所</strong></dt><dd>不忍池の外周部を東南東方向、北〜北北東方向、西方向、南東方向にそれぞれ撮影している。</dd><dt><strong>旧住所</strong></dt><dd>下谷区上野公園</dd><dt><strong>現住所</strong></dt><dd>台東区上野公園2、上野公園4</dd><dt><strong>推定撮影時間</strong></dt><dd>直前のシーンが9月下旬から10月初旬の撮影であると仮定すると、太陽が西に来るのは17時30分から18時頃と計算できるが、10月初旬の18時は日没後である。このため、9月20-25日頃の17:30と推定した。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00は不忍池弁天堂天龍門の西側から東南東方向を撮影。00:09は弁天島から北方に向けて五重塔と上野精養軒を映し、そこから北北東へとパン撮影。00:20は画面手前に市電の軌道があるため、不忍池の東岸を上野の山の上から西に向かって撮影。00:25は観月橋の西北あたりから橋を隔てて南東方向を撮影（画面右手に吉田商店［下谷区上野元黒門町12番地］の鉄骨造5F建ての骨組みが映る）。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>影の向き（観月橋を歩く人物の影が、橋桁にほぼ並行、つまりほぼ真西（太陽はやや南寄り）。「ke!san 生活や実務に役立つ計算サイト 太陽高度（一日の変化）」（カシオ）によれば、この時期に太陽が真西=270度にくるのは17:30頃）、長さから判断した。</dd><dt><strong>典拠</strong></dt><dd><ul><li>天龍門については、伊東博士作品集刊行會編『伊東忠太建築作品』（城南書院、1941年）63頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1058918/39\">https://dl.ndl.go.jp/info:ndljp/pid/1058918/39</a></li><li>市電の軌道の位置は、『東京市下谷区 附. 東京市下役町名一覧表』（東京逓信局編、1921年） （市政専門図書館デジタルアーカイブ）<a href=\"http://www.timr.or.jp/lib_digitalarchives.html\">http://www.timr.or.jp/lib_digitalarchives.html</a></li><li>吉田商店の位置は、震災豫防評議會編『震災豫防調査會報告 第』100号（丙）下（1926年）252頁 （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000006-00002426\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000006-00002426</a></li><li>同書によれば、吉田商店は「工事中ニシテ鐵骨組立ヲ終リタルノミノ時震災及火災ニ罹ル被害ヲ認メズ」とある。</li><li>「ke!san 生活や実務に役立つ計算サイト」（カシオ）<a href=\"https://keisan.casio.jp/exec/system/1185781259\">https://keisan.casio.jp/exec/system/1185781259</a></li></ul></dd></dl><p><small>クリップ m07_006（00:30:05:05–00:30:36:17） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m07_006.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m07/canvas/1#t=1805.21,1836.71"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

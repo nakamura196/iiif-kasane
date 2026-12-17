@@ -1,0 +1,241 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/collection.json",
+  "type": "Collection",
+  "label": {
+    "ja": [
+      "関東大震災映像デジタルアーカイブ（m01〜m10・専門家クリップ 121 件）"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」の公式 YouTube 配信映像（10 作品）と、公開クリップ記述（121 件）をまとめた IIIF Collection です。"
+    ]
+  },
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m01.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m01: 關東大震大火實況（67件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/eRBwkD0-QAU/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m02.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m02: 関東大震災［返還映画版］（5件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/ZuR-0DlRbXM/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m03.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m03: 帝都の大震災 大正十二年九月一日（4件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/k2BrSXvxGH0/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m04.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m04: 東京大震災（5件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/5fIcSTMAawk/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m05.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m05: 関東大震災実況（9件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/6nfpBcv91bw/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m06.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m06: 東京関東地方 大震災惨害實况 大正十二年九月一日二日三日（8件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/2rdodEIJogQ/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m07.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m07: 帝都大震災 大正十二年九月一日（別題名 震災ト三井）（6件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/tvX9-_CMGTY/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m08.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m08: 大正十二年九月一日 帝都大震災大火災 大惨状（5件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/krZ-EK0B6v0/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m09.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m09: 関東大震災［伊奈精一版］（6件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/gc_SppE8obE/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m10.json",
+      "type": "Manifest",
+      "label": {
+        "ja": [
+          "m10: 大正拾弐年九月一日 猛火と屍の東京を踏みて（6件）"
+        ]
+      },
+      "thumbnail": [
+        {
+          "id": "https://i.ytimg.com/vi/GehPJ6ATQ5s/hqdefault.jpg",
+          "type": "Image",
+          "format": "image/jpeg",
+          "width": 480,
+          "height": 360
+        }
+      ]
+    }
+  ]
+}

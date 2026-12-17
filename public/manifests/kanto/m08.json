@@ -1,0 +1,458 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m08.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m08: 大正十二年九月一日 帝都大震災大火災 大惨状"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "文部省製作『關東大震大火實況』とほぼ同一の素材により構成された一本だが、本作にしかないカットやフレームが一部残され、編集も異なるところがある。中間字幕のデザインにある結び柏のロゴから、帝國キネマ演藝が関与していると思われるが、撮影クレジットに東京シネマ商會の芹川勢三と白井茂の連名が記されていることから、文部省が東京シネマ商會から素材を買い上げる前に帝キネに販売していた素材の可能性もある。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m08"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "27"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "白黒"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作"
+        ]
+      },
+      "value": {
+        "ja": [
+          "帝國キネマ演藝"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "スタッフ"
+        ]
+      },
+      "value": {
+        "ja": [
+          "東京シネマ商會［撮影］、芹川勢三、白井茂［撮影技師］"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m08.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/krZ-EK0B6v0/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 1652,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=krZ-EK0B6v0",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 1652
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（5件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/annotations/m08_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "駅舎や車両の被災と無蓋貨車の避難家族"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>被災した牛込駅や焼失した車両とともに、無蓋貨車に避難した一家の中に、幼少期の三木鶏郎の姿が写っている</p><dl><dt><strong>推定場所</strong></dt><dd>牛込駅、牛込駅と飯田町駅の線路敷、不明（前後関係から、飯田町駅か？ これ以降、御茶ノ水の土砂崩れと河道閉塞、水道橋駅（水道橋の南西側の鉄道敷）と続く）</dd><dt><strong>旧住所</strong></dt><dd>麹町区富士見町5丁目13番地先（牛込駅構内）から北西方向（牛込区神楽町1丁目24番地東京物理学校方面）を撮影。</dd><dt><strong>現住所</strong></dt><dd>千代田区富士見2丁目9-7地先（牛込橋南西附近）から北西方向（新宿区神楽坂1丁目3 東京理科大学 6号館附近）を撮影。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>「うしごめ」のプレートがある駅のホームを写した冒頭のカットでは、『東京物理學校五十年小史』（1930年）との照合から、画面の奥に東京物理学校の校舎が見えることがわかる。また、上掲書62頁には、同校の所在地が東京市牛込区神楽町二丁目二十四番地とある。<br>『理大白書―データを中心として―平成24年度版』（2013年）「１.学校法人東京理科大学の沿革 Ⅱ東京物理学校 4 神楽坂校舎の完成」には、「この校舎は後の関東大震災にも倒壊・焼失を免れ、昭和12年撤去時まで現8号館付近に聳えていた」とあるが、上掲の『東京物理學校五十年小史』および東京遞信局による地図『東京市牛込區』（1922年）と比較すると、現在の6号館付近にあったものと考えられる。<br>2カット、3カット目の貨車の位置については、被写体とおもわれる「繁田保吉」の長男・裕司（三木鶏郎）の回想録『三木鶏郎回想録① 青春と戦争と恋と』（1994年）より、牛込駅と飯田町駅の線路敷と推定。<br>また、水道橋駅については『都立工芸高等学校100周年記念誌 都立工芸100年の歩み』（2009年）64頁掲載の写真「水道橋と松平家邸宅（大正6・7〜12年頃 松平公益会提供）」に写る木立ちと05:40（全篇通しのタイム）あたりからの遠景の木立ちが一致する。同写真の手前に水道橋が見えるため、プラットフォーム付近から東北東方向を撮影したことが判る。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京物理學校編『東京物理學校五十年小史』（1930年）写真「現校舎」および62頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1445390/11、https://dl.ndl.go.jp/info:ndljp/pid/1445390/62\">https://dl.ndl.go.jp/info:ndljp/pid/1445390/11、https://dl.ndl.go.jp/info:ndljp/pid/1445390/62</a></li><li>学校法人東京理科大学編『理大白書―データを中心として―平成24年度版』（2013年）「１.学校法人東京理科大学の沿革 Ⅱ東京物理学校 4 神楽坂校舎の完成」4頁 <a href=\"https://www.tus.ac.jp/about/data/data/file/wp24_3.pdf\">https://www.tus.ac.jp/about/data/data/file/wp24_3.pdf</a></li><li>東京遞信局編『東京市牛込區』（遞信協會、1922年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002241\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002241</a></li><li>東京遞信局編『東京市麹町區』（遞信協會、1923年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002347\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002347</a></li><li>三木鶏郎『三木鶏郎回想録① 青春と戦争と恋と』（平凡社、1994年）60-63頁</li><li>「関東大震災の記録映像に三木鶏郎が映っている話」（2022年12月23日） （ウェブサイト「上大岡的音楽生活」）<a href=\"https://us-vocal-school.com/weblog/music_life/archives/00042138.html\">https://us-vocal-school.com/weblog/music_life/archives/00042138.html</a></li><li>東京都立工芸高等学校同窓会「築地工芸会」100周年記念誌編集委員会編『都立工芸高等学校100周年記念誌 都立工芸100年の歩み』（2009年）64頁 写真「水道橋と松平家邸宅（大正6・7〜12年頃 松平公益会提供）」</li></ul></dd></dl><p><small>クリップ m08_001（00:04:29:12–00:05:07:11） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m08_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1#t=269.5,307.46"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/annotations/m08_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "陸軍造兵廠東京工廠の焼跡"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>神田川左岸から見た、激しく焼損している陸軍造兵廠東京工廠の建物</p><dl><dt><strong>推定場所</strong></dt><dd>陸軍造兵廠東京工廠（1923年春、改組。旧称は東京砲兵工廠）</dd><dt><strong>旧住所</strong></dt><dd>神田区三崎町2丁目7番地北方（水道橋駅構内のやや西方）の鉄道敷から北〜北北西（小石川区小石川町一帯）のパン撮影、その後、同地点から北西〜北北西（小石川区小石川町一帯）のパン撮影。</dd><dt><strong>現住所</strong></dt><dd>千代田区神田三崎町2丁目20番地（水道橋駅構内）から東京都文京区後楽1丁目3番地一帯を撮影。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00からは左へ、00:05からは右へ、パン撮影（手前の木に着目すると、終点が一致）。煉瓦造と思われる巨大な構造物が写っている。直前の撮影地点が飯田町付近であったため、陸軍造兵廠東京工廠と推定。一般財団法人日本航空協会所蔵「航空遺産継承基金 ギャラリー 宮原旭氏アルバム」に残る同工廠の空撮写真、防衛研究所に残る同工廠の関東大震災における被害調査記録を照合すると、00:05の左端に同工廠本局（事務所）、中央に銃床庫、00:02の中央に鋳工場の南東にあった煙突（倒壊）、00:00の右端に調整場（特徴的な換気棟で特定）が写る。これらが撮影可能で、かつ、先述の調整場の手前に機工場の残骸が写らない場所は、水道橋（橋梁）から西に進んだ鉄道敷内である。</dd><dt><strong>典拠</strong></dt><dd><ul><li>一般財団法人日本航空協会「航空遺産継承基金 ギャラリー 宮原旭氏アルバム No.009」 <a href=\"http://www.aero.or.jp/isan/gallery/miyahara-album-009/photos/AHA-MA-009-012-003.html\">http://www.aero.or.jp/isan/gallery/miyahara-album-009/photos/AHA-MA-009-012-003.html</a></li><li>防衛研究所戦史研究センター蔵「東京造兵廠」1923年「関東地方震災関係業務詳報附表及附図 陸軍造兵廠小石川構内延焼過程図」「同、附表第三 建造物及器具機械災害調書」</li><li>東京遞信局編『東京市神田區』（遞信協會、1920年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002345\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002345</a></li><li>東京郵便電信局編『東京市小石川区全図』（1898年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00001360\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00001360</a></li></ul></dd></dl><p><small>クリップ m08_002（00:05:52:10–00:06:01:15） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m08_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1#t=352.42,361.62"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/annotations/m08_003",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "京橋端で映画撮影を行っているクルー"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>激甚な被害を受けた京橋のたもとで、ハンドクランクの映画カメラを回している撮影クルー</p><dl><dt><strong>推定場所</strong></dt><dd>京橋の北詰</dd><dt><strong>旧住所</strong></dt><dd>京橋区南伝馬町10番地先（南西）から南南西方向（同区銀座1丁目13番地付近）を撮影。</dd><dt><strong>現住所</strong></dt><dd>中央区京橋3丁目5番地から南南西方向（同区銀座1丁目11番地1号付近）を撮影。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>背後の親柱は京橋のもの（『東京震災録 地圖及寫眞帖』1926年）。親橋の向こうに見える建物は、京橋の南東詰に建っていたもの。震災前の姿は『大正大震大火之記念』（1923年）所載の京橋附近の写真を参照。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京市役所編『東京震災録 地圖及寫眞帖』（1926年）62頁 写真「京橋（九月中旬）」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448473/48\">https://dl.ndl.go.jp/info:ndljp/pid/1448473/48</a></li><li>内田茂文編『大正大震大火之記念』（每日通信社出版部、1923年）頁番号なし「⑵京橋附近」</li><li>東京遞信局『東京市京橋區』（遞信協會、1919年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002346\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002346</a></li></ul></dd></dl><p><small>クリップ m08_003（00:17:24:06–00:17:34:14） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m08_003.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1#t=1044.25,1054.58"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/annotations/m08_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "東北帝國大學救護班の活動"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>上野精養軒に救護出張所を設け、外来患者の診療を行った東北帝國大學救護班の活動風景</p><dl><dt><strong>推定場所</strong></dt><dd>上野精養軒のパーゴラ</dd><dt><strong>旧住所</strong></dt><dd>下谷区上野公園地</dd><dt><strong>現住所</strong></dt><dd>台東区上野公園</dd><dt><strong>推定撮影時間</strong></dt><dd>9月6日または9月7日と推定</dd><dt><strong>推定根拠（場所）</strong></dt><dd>旗に「東北帝國大學救護班」と書かれている。『東京震災録 後輯』（1926年）によれば、同大学は9月5日から9月9日にかけて上野公園自治会館で救護活動に従事し、その間、6日から8日には上野精養軒に出張所を設けた。<br>その後、上野精養軒の出張所は京都帝国大学に譲られたが、その京都帝国大学の活動を記録した築地本願寺による記録映像『関東地方震災 本派本願寺 救護宣伝部』では、本シーンの椅子と同じ背もたれをもった椅子やパーゴラが確認できる。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>パン撮影による2カット目で、00:09あたりのフレームにおいて中央に座るカンカン帽の人物が最年長であると考えられる。『東京震災録 後輯』（1926年）では東北帝国大学の救護班に参加した教授5名の名を挙げており、先述の人物の頬骨の目立つ相貌は第一班に属していた明城彌三吉（当時46歳）のそれに似ている。第二班の到着と第一班との交代は9月7日であった。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京市役所編『東京震災録 後輯』（1926年）263-264頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448445/141、https://dl.ndl.go.jp/info:ndljp/pid/1448445/142\">https://dl.ndl.go.jp/info:ndljp/pid/1448445/141、https://dl.ndl.go.jp/info:ndljp/pid/1448445/142</a></li><li>東京市役所編『東京震災録 後輯』（1926年） 263-264頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448445/141、\">https://dl.ndl.go.jp/info:ndljp/pid/1448445/141、</a> <a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448445/142\">https://dl.ndl.go.jp/info:ndljp/pid/1448445/142</a></li><li>東北大学五十年史編纂室収集写真「明城弥三吉」 （東北大学史料館 東北大学関係写真データベース）<a href=\"http://webdb3.museum.tohoku.ac.jp/tua-photo/photo-img-l.php?mode=i&amp;id=D09-1-50J-036\">http://webdb3.museum.tohoku.ac.jp/tua-photo/photo-img-l.php?mode=i&amp;id=D09-1-50J-036</a></li></ul></dd></dl><p><small>クリップ m08_004（00:26:08:21–00:26:47:00） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m08_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "救助・救護・救援",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1#t=1568.88,1607.0"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1/annotations/m08_006",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "避難する人たちが群れを成す浅草六区"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>家財道具を持って焼け出された人たちや避難する人たちの群れで溢れている浅草六区。</p><dl><dt><strong>推定場所</strong></dt><dd>浅草区田島町94番地</dd><dt><strong>旧住所</strong></dt><dd>浅草区田島町94番地付近</dd><dt><strong>現住所</strong></dt><dd>台東区西浅草2丁目27番地9付近</dd><dt><strong>推定撮影時間</strong></dt><dd>9月1日15時以降</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00からの画面中央付近に「旅人宿 大丸屋」という暖簾が掛かっている。また、画面左端に公衆電話のボックスが見える。00:05からの画面左奥にオペラ館が見え、そこで道路がY字型となっている。この2つのカットは浅草区田島町94番地から北東方向を撮影したあと、レンズを東南東方向に切り替えて撮影したと考えられる。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>付近は9月1日23時台に焼失する。2つめのカットでオペラ館の右手奥に煙が立ち上っている様子が確認できる。これは方向的に9月1日15時以降に延焼した隅田川左岸の大日本麦酒の周辺を焼く炎から生じたものである。</dd><dt><strong>典拠</strong></dt><dd><ul><li>「大丸屋」の所在地は、東京旅館組合本部編『大正十一年三月調 東京旅館下宿名簿』（1922年）114頁 （国立国会図書館デジタルコレクション） <a href=\"https://dl.ndl.go.jp/pid/906109/1/61\">https://dl.ndl.go.jp/pid/906109/1/61</a></li><li>公衆電話ボックスの所在地は、東京中央電話局『東京電話番號簿』（1922年）705頁「東京加入區域内自働電話機設置場所」のうち「田島町九十五番地先」 （東京都立中央図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000009-00227444\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000009-00227444</a></li><li>文部省震災豫防調査會編『東京市火災動態地圖 大正十二年九月大震災』（1924年） （国立国会図書館デジタルコレクション） <a href=\"https://dl.ndl.go.jp/ja/pid/981890/1/33\">https://dl.ndl.go.jp/ja/pid/981890/1/33</a></li></ul></dd></dl><p><small>クリップ m08_006（00:03:15:04–00:03:23:23） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m08_006.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m08/canvas/1#t=195.17,203.96"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

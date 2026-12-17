@@ -1,0 +1,445 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m04.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m04: 東京大震災"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "震災記録の映像に日本語、英語の字幕が挿入され、外国人向けに公開されたと思われる作品。火災炎上中から鎮火後にかけての前半は、『関東大震災』［返還映画版］とカットはほとんど重複し、編集も酷似している。地震発生から数日後と思われる後半は、人々を観察するカメラにも落ち着きが見られ、異なるソースの映像を使用したものと見られる。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m04"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "30"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "白黒、一部染色"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m04.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/5fIcSTMAawk/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 1826,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=5fIcSTMAawk",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 1826
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（5件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/annotations/m04_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "上野広小路から山へと避難する人々"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>上野の山へと逃れるため、家財道具を山積みした人、自転車を漕ぐ人、肩で荷を担ぐ人、はしゃぎまわる子どもなど、人それぞれに避難する姿が描かれる。</p><dl><dt><strong>推定場所</strong></dt><dd>下谷区（現・台東区）</dd><dt><strong>旧住所</strong></dt><dd>下谷区上野元黒門町19-20番地先付近</dd><dt><strong>現住所</strong></dt><dd>台東区上野2丁目12-13番地先付近</dd><dt><strong>推定根拠（場所）</strong></dt><dd>最初のカットの左端に松坂屋東京支店（上野松坂屋）が映っている。また、画面中央やや右手には帝国第二博品館が見える。路面電車の軌道が分岐していることから、上野元黒門町19番地先附近から南を撮影していると判る。2つ目のカットもほぼ同じ場所から北向きに上野公園黒門口を撮影している。</dd><dt><strong>典拠</strong></dt><dd><ul><li>竹中工務店編『承業二十五年記念帖』（1924年）90頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/966907/90\">https://dl.ndl.go.jp/info:ndljp/pid/966907/90</a></li><li>東京逓信局編 『番地界入東京市下谷区全図 大正10年改訂第2版』（逓信協會、1921年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00001312\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00001312</a></li></ul></dd></dl><p><small>クリップ m04_001（00:01:21:21–00:01:51:16） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m04_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1#t=81.88,111.67"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/annotations/m04_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼跡となった神田駅前"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>神田駅の高架上から、左にパンニングするカメラが周囲の焼跡を映し出す。</p><dl><dt><strong>推定場所</strong></dt><dd>神田区（現・千代田区）</dd><dt><strong>旧住所</strong></dt><dd>神田区鍛冶町21番地先付近</dd><dt><strong>現住所</strong></dt><dd>千代田区神田鍛冶町2丁目13番地付近</dd><dt><strong>推定根拠（場所）</strong></dt><dd>画面中央やや右手に上野商店の残骸（現在、神田駅前にある上野ビルディング［千代田区鍛冶町2-6-2］の位置）。神田駅からやや万世橋駅方面へ進んだ高架上から南南東方向を撮影。</dd><dt><strong>典拠</strong></dt><dd><ul><li>震災豫防調査會編『震災豫防調査會報告 第百號丙（下）』（1926年）220頁に記載の「鍛冶町八番地 上野商店 鐵筋混凝土造」</li><li>東京鐡道局寫眞部編 篠原寫眞技師『大正十二年九月一日 關東地方 大震火災記念寫眞帖』（1924年）写真21「神田驛構内ヨリ日本橋方面ヲ見タル市街燒跡ノ慘狀」</li></ul></dd></dl><p><small>クリップ m04_002（00:15:02:12–00:15:24:02） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m04_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1#t=902.5,924.08"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/annotations/m04_003",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "上野駅周辺の焼跡を望む"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>上野駅西側の斜面から、左にパンニングするカメラが、焼失した駅構内から下谷方面を映し出す。</p><dl><dt><strong>推定場所</strong></dt><dd>下谷区（現・台東区）</dd><dt><strong>旧住所</strong></dt><dd>下谷区上野桜木町7番地先</dd><dt><strong>現住所</strong></dt><dd>台東区上野公園17番地9付近</dd><dt><strong>推定根拠（場所）</strong></dt><dd>日本聯合通信社編『關東大震災寫眞帖』（1923年）口絵「上野公園より見たる下谷淺草本所深川方面」とほぼ同じアングル。信濃坂付近からのパン撮影と判る。</dd><dt><strong>典拠</strong></dt><dd><ul><li>日本聯合通信社編『關東大震災寫眞帖』（1923年）頁番号なし 口絵「上野公園より見たる下谷淺草本所深川方面」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/980717/10\">https://dl.ndl.go.jp/info:ndljp/pid/980717/10</a></li></ul></dd></dl><p><small>クリップ m04_003（00:20:53:08–00:21:47:17） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m04_003.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1#t=1253.33,1307.71"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/annotations/m04_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "墜落した神田橋を渡河する人々"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>日本橋川に架かる神田橋が地震により墜落し、仮設の橋を人々が列をなして渡っていく。</p><dl><dt><strong>推定場所</strong></dt><dd>神田区（現・千代田区）</dd><dt><strong>旧住所</strong></dt><dd>神田区錦町1丁目20番地先</dd><dt><strong>現住所</strong></dt><dd>千代田区神田錦町1丁目29番地先</dd><dt><strong>推定根拠（場所）</strong></dt><dd>神田橋の北東の橋詰から、西南西、南西方向を撮影。神田橋を撮影したとされる写真は多数残るが、本クリップのように橋の北東から撮ったものは見当たらない。ただし、神田橋を南東から撮影した写真「無慘に燒け落ちた神田橋の光景」（日本聯合通信社編『關東大震災寫眞帖』［1923年］頁番号なし）を見ると、本クリップで右手前に映る鉄管や橋脚の基礎が一致する。</dd><dt><strong>典拠</strong></dt><dd><ul><li>日本聯合通信社編『關東大震災寫眞帖』（1923年）頁番号なし 写真「無慘に燒け落ちた神田橋の光景」 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/980717/150\">https://dl.ndl.go.jp/info:ndljp/pid/980717/150</a></li></ul></dd></dl><p><small>クリップ m04_004（00:22:04:16–00:22:24:12） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m04_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "復旧",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1#t=1324.67,1344.5"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1/annotations/m04_005",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "不忍池畔の避難民"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>周りを焼跡で囲まれた上野・不忍池畔に避難生活の場を求めた人々や子供たちの姿が描かれる。</p><dl><dt><strong>推定場所</strong></dt><dd>下谷区（現・台東区）</dd><dt><strong>旧住所</strong></dt><dd>下谷区上野元黒門町26番地先付近</dd><dt><strong>現住所</strong></dt><dd>台東区上野公園2丁目14番地先</dd><dt><strong>推定根拠（場所）</strong></dt><dd>不忍池の南東あたりから、北西、南方向へと回りながら撮影している。不忍弁天堂天龍門（伊東博士作品集刊行會編『伊東忠太建築作品』［城南書院、1941年］63頁。戦災で焼失）、料理店岡田（弁天堂南側。東京市役所市史編纂係編『東京案内 下卷』［書肆裳華房、1907年］447頁）、観月橋（須賀健吉編『平和記念東京博覽會案内』［公認平和記念東京博覽會案内発行所、1922年］口絵「觀月橋及池塔（第二會場）」）、吉田商店の焼け跡（下谷区上野元黒門町12番地、鉄骨造5階建て。震災豫防評議會編『震災豫防調査會報告』［1926年］第100号（丙）下、252頁。同書によれば、吉田商店は「工事中ニシテ鐵骨組立ヲ終リタルノミノ時震災及火災ニ罹ル被害ヲ認メズ」とある）から、撮影方向を判断した。</dd><dt><strong>典拠</strong></dt><dd><ul><li>伊東博士作品集刊行會編『伊東忠太建築作品』（城南書院、1941年）63頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1058918/39\">https://dl.ndl.go.jp/info:ndljp/pid/1058918/39</a></li><li>東京市役所市史編纂係編『東京案内 下卷』（書肆裳華房、1907年）447頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/900276/239\">https://dl.ndl.go.jp/info:ndljp/pid/900276/239</a></li><li>須賀健吉編『平和記念東京博覽會案内』（公認平和記念東京博覽會案内発行所、1922年）口絵「觀月橋及池塔（第二會場）」</li><li>震災豫防評議會編『震災豫防調査會報告』（1926年）第100号（丙）下、252頁</li></ul></dd></dl><p><small>クリップ m04_005（00:26:04:08–00:26:52:04） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m04_005.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m04/canvas/1#t=1564.33,1612.17"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

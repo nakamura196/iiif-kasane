@@ -1,0 +1,393 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m03.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m03: 帝都の大震災 大正十二年九月一日"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "震災前のイメージカットから始まる構成で、語り調の中間字幕が印象的な一篇。撮影場所は上野、浅草周辺が多いが、主に震災当日と思われる火炎や強風の激しさに度肝を抜かれる。『関東大震災』［返還映画版］や『東京大震災』との間で多くのカットが重複しているが、編集にはかなりの違いが見られる。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m03"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "14"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "白黒"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "スタッフ"
+        ]
+      },
+      "value": {
+        "ja": [
+          "撮影：岩岡商會"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m03.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/k2BrSXvxGH0/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 847,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=k2BrSXvxGH0",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 847
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（4件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/annotations/m03_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "地割れした道路"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>神田川が大きく蛇行する大曲（現在の新宿区新小川町）附近の道路に、激しい地割れが生じている。</p><dl><dt><strong>推定場所</strong></dt><dd>牛込区（現・新宿区）</dd><dt><strong>旧住所</strong></dt><dd>牛込区東五軒町55番地、新小川町3丁目17・18番地先</dd><dt><strong>現住所</strong></dt><dd>新宿区東五軒町6番地、新小川町7番地先</dd><dt><strong>推定撮影時間</strong></dt><dd>14-15時頃か</dd><dt><strong>推定根拠（場所）</strong></dt><dd>東京市役所編『東京震災錄 地圖及寫眞帖』（1926年）3頁掲載の写真「牛込區東五軒町江戸川べりの地辷り」が本シーンとほぼ同一のアングル。また、田中傑氏所蔵絵葉書「江戸川附近の大龜裂四尺余の大地辷」には上記写真の右端に見える看板が写る。この絵葉書には当時牛込区東五軒町54番地にあった「活動寫眞資料研究會」（日本商工通信社編『職業別電話名簿 東京之部 橫濵之部 大正十二年版』［1923年］450頁）の看板も見えるため、このシーンが同番地附近から東方向へ向けて撮影されたと判る。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>並木の影の向きを考慮すると、太陽は南と西のあいだにあった。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京市役所編『東京震災錄 地圖及寫眞帖』（1926年）3頁 （国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448473/11\">https://dl.ndl.go.jp/info:ndljp/pid/1448473/11</a></li><li>田中傑氏所蔵絵葉書「江戸川附近の大龜裂四尺余の大地辷」</li><li>日本商工通信社編『職業別電話名簿 東京之部 橫濵之部 大正十二年版』（1923年）450頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/950546/237\">https://dl.ndl.go.jp/info:ndljp/pid/950546/237</a></li></ul></dd></dl><p><small>クリップ m03_001（00:01:17:17–00:01:22:22） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m03_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "新宿",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1#t=77.71,82.92"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/annotations/m03_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "損壊した平民病院"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>医師・社会運動家の加治時次郎が木挽町で開業していた平民病院（前・加藤病院）が、地震により大きな被害を受けた。</p><dl><dt><strong>推定場所</strong></dt><dd>京橋区（現・中央区）</dd><dt><strong>旧住所</strong></dt><dd>京橋区木挽町6-10</dd><dt><strong>現住所</strong></dt><dd>中央区銀座7丁目13番地付近</dd><dt><strong>推定撮影時間</strong></dt><dd>午後の早い時間帯</dd><dt><strong>推定根拠（場所）</strong></dt><dd>建物の軒に「平民病院」という箱文字看板。齋藤平八郎編『帝國醫師名簿』（1922年）によれば、当時、「平民病院」は京橋区木挽町6丁目10番地（26頁）と浅草区駒形町15番地（47頁）に所在。このシーンで平民病院の敷地は矩形で角地にある。最後のカットは同病院前から出雲橋を隔てて南金六町や出雲町方面を撮影。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>同一カットがある他作品のフィルムから、太陽がほぼ南から差していることが判る。</dd><dt><strong>典拠</strong></dt><dd><ul><li>齋藤平八郎編『帝國醫師名簿』（帝國醫師名簿發行所、1922年）26頁、47頁 （国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/935097/31、https://dl.ndl.go.jp/info:ndljp/pid/935097/41\">https://dl.ndl.go.jp/info:ndljp/pid/935097/31、https://dl.ndl.go.jp/info:ndljp/pid/935097/41</a></li></ul></dd></dl><p><small>クリップ m03_002（00:01:46:15–00:02:00:11） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m03_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1#t=106.62,120.46"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/annotations/m03_003",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "避難民でごった返す鶯谷駅、日暮里駅とその周辺"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>上野駅の焼失により東北方面との発着駅となった日暮里駅や、隣駅の鶯谷駅周辺は、東京から逃れる多数の避難民でごった返した。</p><dl><dt><strong>推定場所</strong></dt><dd>下谷区（現・台東区）および北豊島郡日暮里町（現・荒川区）</dd><dt><strong>旧住所</strong></dt><dd>下谷区上野桜木町5-1番地先、北豊島郡日暮里町</dd><dt><strong>現住所</strong></dt><dd>台東区根岸1丁目3番地9地先、荒川区西日暮里2-19</dd><dt><strong>推定根拠（場所）</strong></dt><dd>最初のカットに映っている跨線橋は、日暮里駅の跨線橋（東京市役所編『東京震災錄 地圖及寫眞帖』［1926年］82頁、東京鐡道局寫眞部編 篠原寫眞技師『大正十二年九月一日 關東地方 大震火災記念寫眞帖』［1924年］35頁）に比べてかなり短く、乗り入れ路線（ホーム）が少ない鶯谷駅と判る。続くカットは跨線橋の階段に描かれた「につぽり」の文字から、日暮里駅と推察される。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京市役所編『東京震災錄 地圖及寫眞帖』（1926年）82頁 （国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1448473/61\">https://dl.ndl.go.jp/info:ndljp/pid/1448473/61</a></li><li>東京鐡道局寫眞部編 篠原寫眞技師『大正十二年九月一日 關東地方 大震火災記念寫眞帖』（1924年）35頁</li></ul></dd></dl><p><small>クリップ m03_003（00:13:17:05–00:13:54:16） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m03_003.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "荒川",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1#t=797.21,834.67"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1/annotations/m03_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "強風のなかを避難する人たち"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>警視庁裏（有楽町駅前）にあった警視庁幹部官舎の路地から避難する人たちを描く。</p><dl><dt><strong>推定場所</strong></dt><dd>警視庁裏の幹部官舎の路地</dd><dt><strong>旧住所</strong></dt><dd>麹町区有楽町1丁目2番地2の東側地先</dd><dt><strong>現住所</strong></dt><dd>千代田区有楽町1丁目12-1の東側地先</dd><dt><strong>推定撮影時間</strong></dt><dd>9月1日の12時以降13時以前</dd><dt><strong>推定根拠（場所）</strong></dt><dd>最初のカットでは腕組みをする二人組の男の背後に持ち出した荷物を積み上げた人々が写っている。画面中央あたりに洋風の家屋を取り囲む木製の塀に挟まれた路地の入り口が見える。次のカットではこの路地の入り口に近づいて撮影している。路地の奥にあるマンサード屋根の形状が警視庁の本庁舎の右翼東側のそれと一致する。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>画面の左奥から煙が漂ってくる。これは日比谷の山勘横丁にあった一色活版所方面の火災からのものなので、各種記録から9月1日の12時以降13時以前と判る。</dd><dt><strong>典拠</strong></dt><dd><ul><li>『寫真画報 グラヒック 三月十五日號 第三卷第七號』（有樂社、1911年）16-17頁。「新築の警視廳」記事中の「新築警視廳の高樓より見たる東京全市 其二」（写真）の右端に西側から撮影された警視庁の右翼の屋根が写っている。 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/ja/pid/2661443/1/9\">https://dl.ndl.go.jp/ja/pid/2661443/1/9</a></li><li>警視廳消防部編『大正十二年九月 帝都大正震火記録』（1924年）36-37頁 （国立国会図書館デジタルコレクション） <a href=\"https://dl.ndl.go.jp/ja/pid/1916392/1/37\">https://dl.ndl.go.jp/ja/pid/1916392/1/37</a></li><li>文部省震災豫防調査會編『東京市火災動態地圖 大正十二年九月大震災』（1924年） （国立国会図書館デジタルコレクション） <a href=\"https://dl.ndl.go.jp/ja/pid/981890/1/33\">https://dl.ndl.go.jp/ja/pid/981890/1/33</a> <a href=\"https://dl.ndl.go.jp/ja/pid/981890/1/29\">https://dl.ndl.go.jp/ja/pid/981890/1/29</a></li></ul></dd></dl><p><small>クリップ m03_004（00:02:58:06–00:03:05:11） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m03_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "火災",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m03/canvas/1#t=178.25,185.46"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

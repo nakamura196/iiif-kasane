@@ -1,0 +1,555 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/kanto/m10.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "m10: 大正拾弐年九月一日 猛火と屍の東京を踏みて"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "当時、大阪・天王寺に所在した映画製作会社、ハヤカワ藝術映画製作所が、2名の撮影技師を東京に派遣し、被災した街の姿を収めた記録映画。名所を巡る東京見物的な性格を有するがゆえに、吉原の焼跡など、この作品にしか存在が認められない貴重な映像が残されている。元素材となる可燃性フィルムの溶解により、エンドが確認できず、作品の全体像は掴めない。"
+    ]
+  },
+  "metadata": [
+    {
+      "label": {
+        "ja": [
+          "作品ID"
+        ]
+      },
+      "value": {
+        "ja": [
+          "m10"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作年"
+        ]
+      },
+      "value": {
+        "ja": [
+          "1923年"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "長さ（アーカイブ表記）"
+        ]
+      },
+      "value": {
+        "ja": [
+          "10"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "音声"
+        ]
+      },
+      "value": {
+        "ja": [
+          "サイレント"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "色彩"
+        ]
+      },
+      "value": {
+        "ja": [
+          "白黒"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "映写速度"
+        ]
+      },
+      "value": {
+        "ja": [
+          "16 fps"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "製作"
+        ]
+      },
+      "value": {
+        "ja": [
+          "ハヤカワ藝術映画製作所"
+        ]
+      }
+    },
+    {
+      "label": {
+        "ja": [
+          "スタッフ"
+        ]
+      },
+      "value": {
+        "ja": [
+          "見ノ木秀吉、吉田壯［撮影技師］"
+        ]
+      }
+    }
+  ],
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "出典"
+      ],
+      "en": [
+        "Attribution"
+      ]
+    },
+    "value": {
+      "ja": [
+        "国立映画アーカイブ「関東大震災映像デジタルアーカイブ」（https://kantodaishinsai.filmarchives.jp/）および国立映画アーカイブ公式 YouTube チャンネル配信映像"
+      ],
+      "en": [
+        "National Film Archive of Japan, Films of the Great Kanto Earthquake of 1923 (https://kantodaishinsai.filmarchives.jp/) and official NFAJ YouTube channel"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://kantodaishinsai.filmarchives.jp/movies/m10.html",
+      "type": "Text",
+      "label": {
+        "ja": [
+          "関東大震災映像デジタルアーカイブ（作品ページ）"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "provider": [
+    {
+      "id": "https://www.nfaj.go.jp/",
+      "type": "Agent",
+      "label": {
+        "ja": [
+          "国立映画アーカイブ"
+        ],
+        "en": [
+          "National Film Archive of Japan"
+        ]
+      }
+    }
+  ],
+  "thumbnail": [
+    {
+      "id": "https://i.ytimg.com/vi/GehPJ6ATQ5s/hqdefault.jpg",
+      "type": "Image",
+      "format": "image/jpeg",
+      "width": 480,
+      "height": 360
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "全篇（YouTube 埋め込み）"
+        ]
+      },
+      "width": 640,
+      "height": 480,
+      "duration": 651,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/page/video",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://www.youtube.com/watch?v=GehPJ6ATQ5s",
+                "type": "Video",
+                "format": "text/html",
+                "width": 640,
+                "height": 480,
+                "duration": 651
+              },
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations",
+          "type": "AnnotationPage",
+          "label": {
+            "ja": [
+              "専門家クリップ記述（6件）"
+            ]
+          },
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations/m10_001",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼失した如水会館と崩落した一ツ橋"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>1919年竣工の曾禰達蔵設計による東京高等商業学校同窓会の如水会館の被災と、日本橋川に架かる一ツ橋の落橋を写す。</p><dl><dt><strong>推定場所</strong></dt><dd>一ツ橋の南東詰から北北西〜北西へパン撮影</dd><dt><strong>旧住所</strong></dt><dd>麹町区元衛町</dd><dt><strong>現住所</strong></dt><dd>千代田区大手町1丁目4</dd><dt><strong>推定撮影時間</strong></dt><dd>昼ごろか？</dd><dt><strong>推定根拠（場所）</strong></dt><dd>『寫眞集 如水會舘』の平面図と南面写真、『東京高等商業學校一覧』巻末の東京高等商業學校之圖、神田区の地図を比較した。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>太陽がほぼ南から差しているように見えるため。</dd><dt><strong>典拠</strong></dt><dd><ul><li>高梨由太郎編『寫眞集 如水會舘』（洪洋社、1919年）4頁の平面図および7頁の南面写真 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/954712/6、https://dl.ndl.go.jp/info:ndljp/pid/954712/9\">https://dl.ndl.go.jp/info:ndljp/pid/954712/6、https://dl.ndl.go.jp/info:ndljp/pid/954712/9</a></li><li>東京高等商業學校編『東京高等商業學校一覧 從大正八年 至大正九年 附商業敎員養成所一覧』（1919年）巻末の東京高等商業學校之圖 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/941082/222\">https://dl.ndl.go.jp/info:ndljp/pid/941082/222</a></li><li>東京遞信局編『東京市神田區』（遞信協會、1920年） （東京都立図書館デジタルアーカイブ[TOKYOアーカイブ]）<a href=\"https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002345\">https://archive.library.metro.tokyo.lg.jp/da/detail?tilcod=0000000008-00002345</a></li></ul></dd></dl><p><small>クリップ m10_001（00:02:37:08–00:02:45:05） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m10_001.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "千代田",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1#t=157.33,165.21"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations/m10_002",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "壊滅した浅草六区の劇場街"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>浅草公園内の瓢箪池を左手に見ながら、六区劇場街の壊滅的な惨状を捉えている。</p><dl><dt><strong>推定場所</strong></dt><dd>浅草区千束2丁目2番地先（南）から南南西〜西へパン撮影</dd><dt><strong>旧住所</strong></dt><dd>浅草区千束2丁目2番地先（南）</dd><dt><strong>現住所</strong></dt><dd>台東区浅草2丁目14-1地先（南）</dd><dt><strong>推定撮影時間</strong></dt><dd>午前中の早い時間帯</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:09付近で画面奥に映る瓦礫は御国座。00:17付近で画面中央に映る建物は大瀧ます経営の飲食店。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>太陽がほぼ東から差しているように見えるため。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京市行政文書『公園地（浅草） ４冊の３』綴込番号13、公園使用地内建物新築願許可の件 指令案【るなぱーくかぶしきがいしゃ】〔浅草公園〕《ルナパーク株式会社》所収「左側側面図」とフィルム中の瓦礫の開口部位置が一致。 （東京都公文書館 ［情報検索システム 件名詳細］）<a href=\"https://www.soumu.metro.tokyo.lg.jp/01soumu/archives/index.htm\">https://www.soumu.metro.tokyo.lg.jp/01soumu/archives/index.htm</a></li><li>東京市行政文書『公園地（浅草） 冊の２』綴込番号34、公園使用地内建物設計変更願許可の件 指令案（浅草公園地第６区１－１１２他）大瀧ます所収の側面図がフィルム中の建物と一致 （東京都公文書館 ［情報検索システム 件名詳細］）<a href=\"https://www.soumu.metro.tokyo.lg.jp/01soumu/archives/index.htm\">https://www.soumu.metro.tokyo.lg.jp/01soumu/archives/index.htm</a></li></ul></dd></dl><p><small>クリップ m10_002（00:06:07:17–00:06:35:17） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m10_002.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1#t=367.71,395.71"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations/m10_003",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "浅草寺観音堂前で食料を求める人々"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>浅草寺本堂（観音堂）前で、列をなして食料を求めている女性や子供たちの姿を収めている。列の脇に米俵が山と積まれている光景が印象的。</p><dl><dt><strong>推定場所</strong></dt><dd>浅草寺観音堂の向拝のやや西側で撮影</dd><dt><strong>旧住所</strong></dt><dd>浅草区浅草公園第1区</dd><dt><strong>現住所</strong></dt><dd>台東区浅草２丁目３</dd><dt><strong>推定撮影時間</strong></dt><dd>午前中</dd><dt><strong>推定根拠（場所）</strong></dt><dd>00:00から00:10は浅草寺観音堂の向拝のやや西側に立ち、北（観音堂）から東（二天門）をパン撮影。00:11から00:17は同じく浅草寺観音堂の向拝のやや西側に立ち、南南東（仁王門）を撮影後、南へパン撮影。00:18から00:27は浅草寺観音堂のやや南側に立ち、南西（巡査派出所）を撮影後、西南西へパン撮影。00:28から00:34は浅草寺観音堂の南側から北向きに撮影。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>太陽が右斜め前方から差しているように見えるため。</dd><dt><strong>典拠</strong></dt><dd><ul><li>巡査派出所の位置は、東京市公文書『公園地 4冊の2』 綴込番号078、大正3年5月12日付、一乙三六一四、「浅草公園地第一区内所在巡査派出所ヘ電灯供給ノ為地中線布設ノ件」付図 （東京都公文書館 ［情報検索システム 件名詳細］）<a href=\"https://www.soumu.metro.tokyo.lg.jp/01soumu/archives/index.htm\">https://www.soumu.metro.tokyo.lg.jp/01soumu/archives/index.htm</a></li></ul></dd></dl><p><small>クリップ m10_003（00:07:03:08–00:07:37:16） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m10_003.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "救助・救護・救援",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1#t=423.33,457.67"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations/m10_004",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "避難小屋の列と八百屋の立売所"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>避難用の仮小屋と八百屋の立売所が並ぶ道を人々が行き交う。赤子を負ぶった母と子が歩いていく姿をカメラは追っている。</p><dl><dt><strong>推定場所</strong></dt><dd>浅草公園第4区の昆虫館の南西付近で撮影か。</dd><dt><strong>旧住所</strong></dt><dd>浅草区浅草公園第4区</dd><dt><strong>現住所</strong></dt><dd>台東区浅草2丁目7</dd><dt><strong>推定撮影時間</strong></dt><dd>午前中</dd><dt><strong>推定根拠（場所）</strong></dt><dd>直前のシーン（全篇のタイムでは07:44から07:54）は仲見世の煉瓦店舗の廃墟から北北東を撮影しているが、太陽が右=東から差しているため、午前中の早い時間帯での撮影と判る。本クリップの00:00から00:02では太陽は右斜め後方から差している。これが浅草公園付近で撮影されたものと仮定すると、本クリップとクリップ「浅草寺観音堂前で食料を求める人々」のいずれが先に撮影されたかは不明ではあるが、上述の直前のシーンからはやや時間が経過した時点で西側に木立がある場所を撮影したと考えられるため、浅草公園第4区にあった瓢箪池のやや東の木立沿いに北東-南西方向に並んだバラック建築を西から北に向かってパン撮影したものと考えられる。クリップ冒頭には、活動写真館の富士館の半纏を着た男が映っている。00:08からのシーンは直前のシーンに比べて太陽が高くなっているように見える。00:13あたりからフレームの中央に映る母子3人の影は左斜め後ろに伸びているので、花屋敷の南、水族館の北西に北西-南東方向に続く園路沿いを撮影したと考えられる。母子3人はクリップ「焼跡に残る吉原大門の柱と吉原病院の門」の00:20あたりから再び画面中央に映るが、この間、何か買い物をしたのか風呂敷を抱えている。また、カメラを避けるように道の反対側へ行ってしまう。</dd><dt><strong>典拠</strong></dt><dd><ul><li>浅草公園第4区の園路の形状については、『東京市及接續郡部地籍地圖』下巻（東京市區調査會、1912年）浅草區41「馬道町三、五丁目、淺草公園 自一區至六區」 （国立国会図書館デジタルコレクション） <a href=\"https://dl.ndl.go.jp/info:ndljp/pid/966080/106\">https://dl.ndl.go.jp/info:ndljp/pid/966080/106</a></li></ul></dd></dl><p><small>クリップ m10_004（00:07:54:23–00:08:16:20） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m10_004.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "救助・救護・救援",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難生活の場",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1#t=474.96,496.83"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations/m10_005",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "焼跡に残る吉原大門の柱と吉原病院の門"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>福地櫻痴揮毫による書が彫られた大門の門柱越しに見る、焼野原となった吉原の惨状。吉原病院も灰燼に帰した。</p><dl><dt><strong>推定場所</strong></dt><dd>新吉原大門および吉原病院の門</dd><dt><strong>旧住所</strong></dt><dd>浅草区新吉原江戸町8番地のやや東側（新吉原五十軒町5番地）から南南西（右柱）〜南（左柱）を撮影。浅草区千束町2丁目462番地付近で西（門柱拡大）と南西（門柱左手）〜西南西（門柱右手）を撮影。</dd><dt><strong>現住所</strong></dt><dd>東京都台東区千束4丁目33-1のやや東側（同35-4）から南南西〜南を撮影（大門）。同千束3丁目20-3（吉原病院の門）。</dd><dt><strong>推定撮影時間</strong></dt><dd>午前中</dd><dt><strong>推定根拠（場所）</strong></dt><dd>『維新外史』では吉原の大門に刻まれた文字を「春夢正濃 満街櫻雲」（右柱）、「秋信先通 兩行燈影」（左柱）と記している。『古今災害寫眞大觀』は「慘又慘 不夜城吉原遊郭の供養」と題して「新吉原 取締仮事務所」という仮の表札の掛かった門柱を掲載している。</dd><dt><strong>推定根拠（時間）</strong></dt><dd>大門の左柱（南方）を撮影している際に太陽がほぼ東から差している。また、吉原病院の門のカットでは太陽は東〜東北東から差している。</dd><dt><strong>典拠</strong></dt><dd><ul><li>安藤徳器『維新外史』（日本公論社、1940年）331頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1046663/172\">https://dl.ndl.go.jp/info:ndljp/pid/1046663/172</a></li><li>玉井淸文堂編輯部編『古今災害寫眞大觀』（1934年）頁番号なし （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/1274966/96\">https://dl.ndl.go.jp/info:ndljp/pid/1274966/96</a></li></ul></dd></dl><p><small>クリップ m10_005（00:08:26:18–00:09:09:01） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m10_005.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "台東",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "避難",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1#t=506.75,549.04"
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1/annotations/m10_006",
+              "type": "Annotation",
+              "label": {
+                "ja": [
+                  "鞍掛橋越しに見た浜町川周辺の凄まじい焼跡"
+                ]
+              },
+              "motivation": "commenting",
+              "body": [
+                {
+                  "type": "TextualBody",
+                  "value": "<p>日本橋の浜町川に架かっていた鞍掛橋越しに見る焼野原となった周辺の光景。橋詰で復旧に当たっている多くの人の姿も目にすることができる。</p><dl><dt><strong>推定場所</strong></dt><dd>鞍掛橋の北東付近から南南西～南へパン撮影</dd><dt><strong>旧住所</strong></dt><dd>日本橋区馬喰町1丁目17番地先（南西方）の河岸地から南南東〜南方を撮影。</dd><dt><strong>現住所</strong></dt><dd>東京都中央区日本橋馬喰町1丁目4-1地先（南西方）から南南東〜南方を撮影。</dd><dt><strong>推定撮影時間</strong></dt><dd>影の向きが不鮮明なため、撮影時刻は不明。他方、燻っているのか後片付けをしているのか、煙が見え隠れしている。燻ってる場合は地震発生からまだそれほど日が経っていない時期と考えられる。</dd><dt><strong>推定根拠（場所）</strong></dt><dd>映像に映る橋の形状は『日本橋區史 參考畫帖 第一册』「第二 橋梁及名所古蹟」によれば荒布橋（25頁）に似ているが、その場合は手前に退いて撮影することができない。海運橋（同書26頁）にも似ているが、本シーンでの河川の幅員は楓川のそれよりも狭く感じる。他方、同書（23頁）では鞍掛橋の桁下空間がトリミングされているが、00:16の時点で画面中央付近に映る廃墟が同書（126頁）所載の東京銀行（合併を経て震災当時は近江銀行。日本橋区田所町10番地所在）の正面立面と一致する。</dd><dt><strong>典拠</strong></dt><dd><ul><li>東京市日本橋區役所編『日本橋區史 參考畫帖 第一册』（1916年）126頁 （国立国会図書館デジタルコレクション）<a href=\"https://dl.ndl.go.jp/info:ndljp/pid/951555/84\">https://dl.ndl.go.jp/info:ndljp/pid/951555/84</a></li></ul></dd></dl><p><small>クリップ m10_006（00:09:34:21–00:09:51:14） ／ <a href=\"https://kantodaishinsai.filmarchives.jp/clips/m10_006.html\">アーカイブで見る</a></small></p>",
+                  "language": "ja",
+                  "format": "text/html",
+                  "purpose": "commenting"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "場所"
+                    ]
+                  },
+                  "value": "中央",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "焼失",
+                  "language": "ja",
+                  "purpose": "tagging"
+                },
+                {
+                  "type": "TextualBody",
+                  "label": {
+                    "ja": [
+                      "シーン"
+                    ]
+                  },
+                  "value": "倒潰・損壊",
+                  "language": "ja",
+                  "purpose": "tagging"
+                }
+              ],
+              "target": "https://kasane.ldas.jp/manifests/kanto/m10/canvas/1#t=574.88,591.58"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
