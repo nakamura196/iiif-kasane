@@ -1,12 +1,19 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { CanvasView } from './CanvasView';
-import Info, { type InfoTab } from './layout/panels/Info';
-import SidePanel from './layout/SidePanel';
+import Info, { useInfoPanels, type InfoTab, type PanelTabLayout } from './layout/panels/Info';
+import PanelRail from './layout/panels/PanelRail';
+import SidePanel, {
+  readInitialSidePanelOpen,
+  writeSidePanelOpen,
+  type SidePanelPosition,
+} from './layout/SidePanel';
 import type { ViewerSelection, ViewerTarget } from './navigation';
 import type { Panel } from './panels/types';
 import { ViewerProvider, useViewer, type ViewerProviderProps } from './ViewerProvider';
+
+export type { SidePanelPosition, PanelTabLayout };
 
 export interface ViewerActionsState {
   /** The iiif-content given to the viewer. */
@@ -55,6 +62,15 @@ export interface ViewerProps {
    */
   panelOpen?: boolean;
   /**
+   * Which side of the canvas the side panel sits on at wide viewports. Defaults to 'left' (Mirador-style).
+   */
+  panelPosition?: SidePanelPosition;
+  /**
+   * How side panel tabs are arranged on wide viewports: 'rail' (vertical icon rail, default) or 'top' (horizontal tabs).
+   * Narrow viewports always fall back to horizontal tabs below the canvas.
+   */
+  panelTabs?: PanelTabLayout;
+  /**
    * false: hide the previous / next buttons above the image, for a host page that turns the pages
    * itself (through `target`). The arrow keys still turn the pages, and `onSelect` still reports them.
    */
@@ -75,15 +91,63 @@ function ViewerLayout({
   panels,
   hidePanels,
   panelOpen,
+  panelPosition = 'left',
+  panelTabs = 'rail',
   pager,
-}: Pick<ViewerProps, 'tab' | 'onTabChange' | 'renderActions' | 'panels' | 'hidePanels' | 'panelOpen' | 'pager'>) {
+}: Pick<
+  ViewerProps,
+  'tab' | 'onTabChange' | 'renderActions' | 'panels' | 'hidePanels' | 'panelOpen' | 'panelPosition' | 'panelTabs' | 'pager'
+>) {
   const { manifest, container } = useViewer();
+  const [open, setOpen] = useState(true);
+  const panelsState = useInfoPanels({
+    tab,
+    onTabChange,
+    container,
+    manifest,
+    extraPanels: panels,
+    hiddenPanels: hidePanels,
+  });
+
+  useEffect(() => {
+    setOpen(readInitialSidePanelOpen(panelOpen));
+    // Run once on mount to match SidePanel's initial-open behavior.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const updateOpen = (next: boolean) => {
+    setOpen(next);
+    writeSidePanelOpen(next);
+  };
+
+  const handleRailSelect = (id: string) => {
+    if (open && panelsState.active?.id === id) {
+      updateOpen(false);
+      return;
+    }
+    panelsState.selectTab(id);
+    if (!open) updateOpen(true);
+  };
+
+  const isLeft = panelPosition === 'left';
+  const isRail = panelTabs === 'rail';
+  const borderClass = isLeft ? 'sm:border-r' : 'sm:border-l';
+
   return (
     <>
-      <CanvasView pager={pager} renderActions={renderActions} className="flex-1 sm:h-full" />
+      <CanvasView
+        pager={pager}
+        renderActions={renderActions}
+        className={`flex-1 sm:h-full ${isLeft ? 'sm:order-3' : 'sm:order-1'}`}
+      />
       <SidePanel
+        position={panelPosition}
         initialOpen={panelOpen}
-        className="bg-[var(--ds-surface)] shadow-lg overflow-y-auto border-t sm:border-t-0 sm:border-l border-[var(--ds-border)]"
+        open={open}
+        onOpenChange={setOpen}
+        hideDesktopToggle={isRail}
+        wrapperClassName="sm:order-2"
+        className={`bg-[var(--ds-surface)] shadow-lg overflow-y-auto border-t sm:border-t-0 ${borderClass} border-[var(--ds-border)]`}
       >
         <Info
           tab={tab}
@@ -92,17 +156,32 @@ function ViewerLayout({
           manifest={manifest}
           extraPanels={panels}
           hiddenPanels={hidePanels}
+          tabLayout={panelTabs}
+          panelsState={panelsState}
         />
       </SidePanel>
+      {isRail && (
+        <PanelRail
+          className={isLeft ? 'sm:order-1' : 'sm:order-3'}
+          panels={panelsState.available}
+          activeId={panelsState.active?.id}
+          open={open}
+          position={panelPosition}
+          labelOf={panelsState.labelOf}
+          onToggleOpen={() => updateOpen(!open)}
+          onSelectTab={handleRailSelect}
+        />
+      )}
     </>
   );
 }
 
 /**
- * The IIIF viewer: `ViewerProvider` with the default layout (the shown Canvas on the left, the
- * side panel with metadata / annotations / … on the right). It owns its jotai store, so several
- * viewers (or a surrounding app's own store) do not interfere. For another layout, use
- * `ViewerProvider` with `CanvasView`, `AnnotationList`, `Metadata`, … directly.
+ * The IIIF viewer: `ViewerProvider` with the default layout (a Mirador-style vertical icon rail and
+ * side panel on the left, and the shown Canvas on the right; configurable via `panelPosition` and
+ * `panelTabs`). It owns its jotai store, so several viewers (or a surrounding app's own store) do
+ * not interfere. For another layout, use `ViewerProvider` with `CanvasView`, `AnnotationList`,
+ * `Metadata`, … directly.
  */
 export function Viewer({
   iiifContent,

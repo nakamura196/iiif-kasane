@@ -126,6 +126,7 @@ export [type] interface Panel {
     id: string;
     order?: number;
     label?: string;
+    icon?: ReactNode;
     available: (ctx: PanelContext) => boolean;
     Component: ComponentType<PanelContext>;
 }
@@ -138,6 +139,7 @@ export [type] interface PanelContext {
     shown?: ShownManifest;
     containerLocalAnnotationCount?: number;
 }
+export [type] type PanelTabLayout = 'rail' | 'top';
 export [value] Puzzle: (props: PuzzleProps) => Element | null
 export [type] interface PuzzleProps extends PanelContext {
     className?: string;
@@ -156,6 +158,7 @@ export [type] interface ShownManifest {
 }
 export [type] type ShownOrigin = 'content' | 'move' | 'back';
 export [value] SidePanel: (props: Props) => Element
+export [type] type SidePanelPosition = 'left' | 'right';
 export [type] type SwipeDirection = 'horizontal' | 'vertical';
 export [value] SwipeHandle: (props: { boxRef: RefObject<HTMLElement | null>; split: number; onSplit: (percent: number) => void; label?: string | undefined; handleRef?: RefObject<HTMLDivElement | null> | undefined; direction?: SwipeDirection | undefined; }) => Element
 export [value] TINT_COLORS: readonly ["#ff0000", "#00ffff"]
@@ -186,6 +189,8 @@ export [type] interface ViewerProps {
     target?: ViewerTarget;
     onSelect?: (selection: ViewerSelection) => void;
     panelOpen?: boolean;
+    panelPosition?: SidePanelPosition;
+    panelTabs?: PanelTabLayout;
     pager?: boolean;
     environment?: string;
     className?: string;
@@ -2516,10 +2521,23 @@ interface OrtTensor {
 type Props = {
     children: React.ReactNode;
     breakpoint?: 'sm' | 'lg';
+    position?: SidePanelPosition;
     className?: string;
     openOnStart?: boolean;
     initialOpen?: boolean;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    hideDesktopToggle?: boolean;
+    wrapperClassName?: string;
 };
+// packages/iiif-viewer/src/react/layout/panels/Info.tsx#InfoPanelsState
+interface InfoPanelsState {
+    ctx: PanelContext;
+    available: Panel[];
+    active: Panel | undefined;
+    selectTab: (next: InfoTab) => void;
+    labelOf: (panel: Panel) => string;
+}
 // packages/iiif-viewer/src/react/layout/panels/Info.tsx#Props
 type Props = {
     tab?: InfoTab;
@@ -2528,6 +2546,8 @@ type Props = {
     manifest?: ManifestV4 | null;
     extraPanels?: Panel[];
     hiddenPanels?: string[];
+    tabLayout?: PanelTabLayout;
+    panelsState?: InfoPanelsState;
 };
 // packages/iiif-viewer/src/react/three/Canvas.tsx#CanvasComponentProps
 interface CanvasComponentProps {

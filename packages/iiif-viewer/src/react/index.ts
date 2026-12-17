@@ -1,5 +1,11 @@
 // Public API of iiif-kasane: React components on top of ./core.
-export { Viewer, type ViewerProps, type ViewerActionsState } from './Viewer';
+export {
+  Viewer,
+  type ViewerProps,
+  type ViewerActionsState,
+  type SidePanelPosition,
+  type PanelTabLayout,
+} from './Viewer';
 export {
   ViewerProvider,
   useViewer,

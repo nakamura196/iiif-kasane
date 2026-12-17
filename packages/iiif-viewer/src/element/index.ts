@@ -1,4 +1,4 @@
-// <iiif-kasane iiif-content="..." collection="<url> <url>" locale="ja" content-language="zh" theme="auto" options='{"tab":"metadata","panelOpen":false,"pager":false,"environment":"none"}'></iiif-kasane>
+// <iiif-kasane iiif-content="..." collection="<url> <url>" locale="ja" content-language="zh" theme="auto" options='{"tab":"metadata","panelOpen":false,"panelPosition":"left","panelTabs":"rail","pager":false,"environment":"none"}'></iiif-kasane>
 // Light DOM (no shadow root) so that the host page can set --iiif-viewer-* variables.
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -22,6 +22,8 @@ const TABS: readonly InfoTab[] = ['metadata', 'annotations'];
 function parseOptions(raw: string | null): {
   tab?: InfoTab;
   panelOpen?: boolean;
+  panelPosition?: ViewerProps['panelPosition'];
+  panelTabs?: ViewerProps['panelTabs'];
   pager?: boolean;
   environment?: string;
 } {
@@ -29,15 +31,19 @@ function parseOptions(raw: string | null): {
   try {
     const json: unknown = JSON.parse(raw);
     if (typeof json !== 'object' || json === null) return {};
-    const { tab, panelOpen, pager, environment } = json as {
+    const { tab, panelOpen, panelPosition, panelTabs, pager, environment } = json as {
       tab?: unknown;
       panelOpen?: unknown;
+      panelPosition?: unknown;
+      panelTabs?: unknown;
       pager?: unknown;
       environment?: unknown;
     };
     return {
       ...(typeof tab === 'string' && (TABS as readonly string[]).includes(tab) ? { tab: tab as InfoTab } : {}),
       ...(typeof panelOpen === 'boolean' ? { panelOpen } : {}),
+      ...(panelPosition === 'left' || panelPosition === 'right' ? { panelPosition } : {}),
+      ...(panelTabs === 'rail' || panelTabs === 'top' ? { panelTabs } : {}),
       ...(typeof pager === 'boolean' ? { pager } : {}),
       ...(typeof environment === 'string' ? { environment } : {}),
     };
@@ -154,6 +160,8 @@ export class IiifViewerElement extends HTMLElement {
         theme,
         tab: this.tab,
         panelOpen: parseOptions(this.getAttribute('options')).panelOpen,
+        panelPosition: parseOptions(this.getAttribute('options')).panelPosition,
+        panelTabs: parseOptions(this.getAttribute('options')).panelTabs,
         pager: parseOptions(this.getAttribute('options')).pager,
         environment: parseOptions(this.getAttribute('options')).environment,
         onTabChange: (next) => {

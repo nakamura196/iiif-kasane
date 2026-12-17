@@ -3,31 +3,49 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { useTranslations } from '../env';
 
-// 右（狭い画面では下）の説明欄。ボタンで畳み、3D や地図の表示領域を広げる。
-// 畳んだかどうかはページをまたいで同じ値をブラウザに保存する。保存が無ければ、狭い画面では畳んで始める。
-// 横に並ぶときは左の境界で幅を、下に置くときは上の境界で高さを、ドラッグして変えられる。
-// 幅と高さも同じくブラウザに保存する。
+// Collapsible side panel (right or left on wide screens, bottom on narrow screens).
+// Open state, width, and height are persisted in localStorage across pages.
 const STORAGE_KEY = 'iiif3d.sidePanelOpen';
 const WIDTH_KEY = 'iiif3d.sidePanelWidth';
 const HEIGHT_KEY = 'iiif3d.sidePanelHeight';
 const MIN_WIDTH = 240;
-// タブの見出しと数行が見える高さ
 const MIN_HEIGHT = 120;
-// 表示領域が狭くなりすぎないよう、幅は全体の 70%、高さは 80% まで
 const MAX_RATIO = 0.7;
 const MAX_HEIGHT_RATIO = 0.8;
 const NARROW = '(max-width: 639px)';
 
-// Tailwind はクラス名を文字列のまま探すので、区切りの幅ごとに書き分ける
+export type SidePanelPosition = 'left' | 'right';
+
+export function readInitialSidePanelOpen(initialOpen?: boolean, openOnStart = false): boolean {
+  let saved: string | null = null;
+  try {
+    saved = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // Fall back to viewport width when storage is unavailable.
+  }
+  const fallback = saved !== null ? saved === '1' : !window.matchMedia(NARROW).matches;
+  return openOnStart || (initialOpen ?? fallback);
+}
+
+export function writeSidePanelOpen(next: boolean): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next ? '1' : '0');
+  } catch {
+    // Toggling still works when storage is unavailable.
+  }
+}
+
+// Tailwind scans class names statically, so each breakpoint lists full class strings.
 const CLASSES = {
   sm: {
     height: 'h-[50%] sm:h-full',
-    // 画面を回して高さが縮んでも、保存した高さが上限を超えないようにする
     sizedHeight: 'h-[min(var(--side-h),80%)] sm:h-full',
     width: 'sm:w-[30%]',
     sizedWidth: 'sm:w-[var(--side-w)]',
     handle: 'hidden sm:block',
-    closed: 'h-10 sm:h-full sm:w-10 flex-row sm:flex-col border-t sm:border-t-0 sm:border-l',
+    closedLeft: 'h-10 sm:h-full sm:w-10 flex-row sm:flex-col border-t sm:border-t-0 sm:border-r',
+    closedRight: 'h-10 sm:h-full sm:w-10 flex-row sm:flex-col border-t sm:border-t-0 sm:border-l',
+    closedMobileOnly: 'h-10 flex-row border-t sm:hidden',
     desktop: 'hidden sm:block',
     mobile: 'sm:hidden',
   },
@@ -37,7 +55,9 @@ const CLASSES = {
     width: 'lg:w-96',
     sizedWidth: 'lg:w-[var(--side-w)]',
     handle: 'hidden lg:block',
-    closed: 'h-10 lg:h-full lg:w-10 flex-row lg:flex-col border-t lg:border-t-0 lg:border-l',
+    closedLeft: 'h-10 lg:h-full lg:w-10 flex-row lg:flex-col border-t lg:border-t-0 lg:border-r',
+    closedRight: 'h-10 lg:h-full lg:w-10 flex-row lg:flex-col border-t lg:border-t-0 lg:border-l',
+    closedMobileOnly: 'h-10 flex-row border-t lg:hidden',
     desktop: 'hidden lg:block',
     mobile: 'lg:hidden',
   },
@@ -54,55 +74,67 @@ const Chevron = ({ dir }: { dir: 'left' | 'right' | 'up' | 'down' }) => {
 
 type Props = {
   children: React.ReactNode;
-  // 横に並ぶ幅（この幅より狭いと下に置く）
+  /** Breakpoint where the panel moves beside the canvas instead of below it. */
   breakpoint?: 'sm' | 'lg';
+  /** Which side of the canvas the panel sits on at wide viewports. Defaults to 'right' for backwards compatibility. */
+  position?: SidePanelPosition;
   className?: string;
-  // 畳んだ保存があっても開いて始める（リンクが欄の中身を指しているとき）。保存は書き換えない
+  /** Always start open even when localStorage recorded closed (e.g. deep link to a panel tab). */
   openOnStart?: boolean;
-  // 使う側のページが決めた、始めの開閉。保存より優先する（保存は書き換えない）。openOnStart はさらに優先する
+  /** Host-controlled initial open state; overrides localStorage without overwriting it. */
   initialOpen?: boolean;
+  /** Controlled open state. When omitted, SidePanel manages its own state. */
+  open?: boolean;
+  /** Called when the user toggles the panel open or closed. */
+  onOpenChange?: (open: boolean) => void;
+  /** Hide desktop open/close affordances when an external icon rail controls toggling on wide screens. */
+  hideDesktopToggle?: boolean;
+  /** Extra classes applied to the outer SidePanel container (e.g. responsive flex ordering). */
+  wrapperClassName?: string;
 };
 
 export default function SidePanel({
   children,
   breakpoint = 'sm',
+  position = 'right',
   className = '',
   openOnStart = false,
   initialOpen,
+  open: controlledOpen,
+  onOpenChange,
+  hideDesktopToggle = false,
+  wrapperClassName = '',
 }: Props) {
   const t = useTranslations('SidePanel');
   const c = CLASSES[breakpoint];
-  const [open, setOpen] = useState(true);
+  const [innerOpen, setInnerOpen] = useState(true);
+  const open = controlledOpen ?? innerOpen;
   const [width, setWidth] = useState<number | null>(null);
   const [height, setHeight] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = window.localStorage.getItem(STORAGE_KEY);
-    } catch {
-      // 保存が使えないときは画面の幅だけで決める
+    if (controlledOpen === undefined) {
+      setInnerOpen(readInitialSidePanelOpen(initialOpen, openOnStart));
     }
-    const fallback = saved !== null ? saved === '1' : !window.matchMedia(NARROW).matches;
-    setOpen(openOnStart || (initialOpen ?? fallback));
     try {
       const w = Number(window.localStorage.getItem(WIDTH_KEY));
       if (w >= MIN_WIDTH) setWidth(w);
     } catch {
-      // 保存が使えないときは既定の幅
+      // Keep default width when storage is unavailable.
     }
     try {
       const h = Number(window.localStorage.getItem(HEIGHT_KEY));
       if (h >= MIN_HEIGHT) setHeight(h);
     } catch {
-      // 保存が使えないときは既定の高さ
+      // Keep default height when storage is unavailable.
     }
-    // 開いたときの 1 回だけ見る
+    // Run once on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // axis が x なら左の境界で幅を、y なら上の境界で高さを変える
+  // Drag the inner edge (right edge when on the left, left edge when on the right) to resize width,
+  // or the top edge on narrow screens to resize height.
   const startResize = (axis: 'x' | 'y', e: PointerEvent<HTMLDivElement>) => {
     const el = box.current;
     const parent = el?.parentElement;
@@ -118,7 +150,12 @@ export default function SidePanel({
     const own = el.getBoundingClientRect();
     let last = axis === 'x' ? own.width : own.height;
     const move = (ev: globalThis.PointerEvent) => {
-      const size = axis === 'x' ? rect.right - ev.clientX : rect.bottom - ev.clientY;
+      const size =
+        axis === 'x'
+          ? position === 'left'
+            ? ev.clientX - own.left
+            : own.right - ev.clientX
+          : rect.bottom - ev.clientY;
       last = Math.round(Math.min(max, Math.max(min, size)));
       set(last);
     };
@@ -129,7 +166,7 @@ export default function SidePanel({
       try {
         window.localStorage.setItem(key, String(last));
       } catch {
-        // 保存できなくても大きさは変わる
+        // Ignore storage errors; the resized dimension remains active.
       }
     };
     handle.addEventListener('pointermove', move);
@@ -137,36 +174,41 @@ export default function SidePanel({
     handle.addEventListener('pointercancel', up);
   };
 
-  // ダブルクリックで既定の大きさに戻す
+  // Double-click the resize handle to restore the default size.
   const resetSize = (axis: 'x' | 'y') => {
     (axis === 'x' ? setWidth : setHeight)(null);
     try {
       window.localStorage.removeItem(axis === 'x' ? WIDTH_KEY : HEIGHT_KEY);
     } catch {
-      // 保存が使えなくても戻せる
+      // Ignore storage errors.
     }
   };
 
   const toggle = () => {
-    setOpen(!open);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, open ? '0' : '1');
-    } catch {
-      // 保存できなくても開閉はできる
-    }
+    const next = !open;
+    if (controlledOpen === undefined) setInnerOpen(next);
+    onOpenChange?.(next);
+    writeSidePanelOpen(next);
   };
 
   const buttonClass =
     'flex items-center justify-center rounded text-[var(--ds-fg)] hover:bg-[var(--ds-surface-2)] transition-colors';
 
   if (!open) {
+    const closedClass = hideDesktopToggle ? c.closedMobileOnly : position === 'left' ? c.closedLeft : c.closedRight;
     return (
       <div
-        className={`${c.closed} flex-none flex items-start px-1 py-1 bg-[var(--ds-surface)] border-[var(--ds-border)]`}
+        className={`${closedClass} ${wrapperClassName} flex-none flex items-start px-1 py-1 bg-[var(--ds-surface)] border-[var(--ds-border)]`.trim()}
       >
         <button onClick={toggle} className={`${buttonClass} w-full py-1 gap-2`} title={t('open')} aria-expanded={false}>
-          <span className={c.desktop}><Chevron dir="left" /></span>
-          <span className={c.mobile}><Chevron dir="up" /></span>
+          {!hideDesktopToggle && (
+            <span className={c.desktop}>
+              <Chevron dir={position === 'left' ? 'right' : 'left'} />
+            </span>
+          )}
+          <span className={c.mobile}>
+            <Chevron dir="up" />
+          </span>
           <span className={`${c.mobile} text-sm`}>{t('open')}</span>
         </button>
       </div>
@@ -174,10 +216,10 @@ export default function SidePanel({
   }
 
   return (
-    // つまみと閉じるボタンは外側の箱に置く。中身が縦に流れても一緒に流れないように
+    // Keep the resize handles and close button on the outer wrapper so they stay fixed while content scrolls.
     <div
       ref={box}
-      className={`${height ? c.sizedHeight : c.height} ${width ? c.sizedWidth : c.width} flex-none relative`}
+      className={`${height ? c.sizedHeight : c.height} ${width ? c.sizedWidth : c.width} ${wrapperClassName} flex-none relative`.trim()}
       style={{ '--side-w': width ? `${width}px` : undefined, '--side-h': height ? `${height}px` : undefined } as CSSProperties}
     >
       <div
@@ -186,9 +228,8 @@ export default function SidePanel({
         title={t('resize')}
         onPointerDown={(e) => startResize('x', e)}
         onDoubleClick={() => resetSize('x')}
-        className={`${c.handle} absolute left-0 top-0 z-30 h-full w-1.5 -ml-0.5 cursor-col-resize touch-none hover:bg-blue-500/40 active:bg-blue-500/60`}
+        className={`${c.handle} absolute ${position === 'left' ? 'right-0 -mr-0.5' : 'left-0 -ml-0.5'} top-0 z-30 h-full w-1.5 cursor-col-resize touch-none hover:bg-blue-500/40 active:bg-blue-500/60`}
       />
-      {/* 指でもつかめるよう高さを取り、閉じるボタンの手前で止める。中央の短い線が目印 */}
       <div
         role="separator"
         aria-orientation="horizontal"
@@ -201,12 +242,16 @@ export default function SidePanel({
       </div>
       <button
         onClick={toggle}
-        className={`${buttonClass} absolute top-1.5 right-1.5 z-20 w-7 h-7 bg-[var(--ds-surface)] border border-[var(--ds-border)]`}
+        className={`${buttonClass} ${hideDesktopToggle ? c.mobile : ''} absolute top-1.5 right-1.5 z-20 w-7 h-7 bg-[var(--ds-surface)] border border-[var(--ds-border)]`}
         title={t('close')}
         aria-expanded={true}
       >
-        <span className={c.desktop}><Chevron dir="right" /></span>
-        <span className={c.mobile}><Chevron dir="down" /></span>
+        <span className={c.desktop}>
+          <Chevron dir={position === 'left' ? 'left' : 'right'} />
+        </span>
+        <span className={c.mobile}>
+          <Chevron dir="down" />
+        </span>
       </button>
       <div className={`h-full w-full ${className}`}>{children}</div>
     </div>

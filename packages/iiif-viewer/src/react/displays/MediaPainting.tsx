@@ -83,9 +83,12 @@ export default function MediaPainting({
       <YouTubeView
         videoId={youTubeId}
         start={youTubeStartOf(option.url)}
+        width={container.width}
+        height={container.height}
         tracks={tracks}
         mediaRef={mediaRef}
         onTimeUpdate={setCurrentTime}
+        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : undefined}
       />
     );
   }

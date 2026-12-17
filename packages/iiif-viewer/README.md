@@ -124,6 +124,16 @@ to start with it closed, for example when the viewer is one pane among others. T
 open it. Without `panelOpen`, the viewer uses the reader's last choice, or opens it on wide screens.
 On the tag, use `options='{"panelOpen":false}'`.
 
+### Side panel position and tab layout
+
+By default on wide screens, the viewer uses a Mirador-style layout: a vertical icon rail and collapsible
+side panel on the left (`panelPosition="left"`, `panelTabs="rail"`). Narrow viewports automatically fall
+back to horizontal tabs below the canvas.
+
+Pass `panelPosition="right"` to place the side panel on the right, or `panelTabs="top"` to render
+horizontal tabs above the panel instead of the vertical icon rail.
+On the tag, use `options='{"panelPosition":"right","panelTabs":"top"}'`.
+
 ### Hiding the page buttons
 
 A host page that turns the pages itself (through `target`) can pass `pager={false}` to hide the

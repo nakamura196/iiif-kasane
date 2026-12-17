@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { parseVtt, type VttCue } from '../../core';
 import { useTranslations } from '../env';
 import type { CaptionTrack } from './MediaView';
@@ -90,9 +90,13 @@ interface Props {
   videoId: string;
   /** seconds; where the video opens */
   start?: number;
+  width?: number;
+  height?: number;
   tracks?: CaptionTrack[];
   mediaRef: MutableRefObject<HTMLMediaElement | null>;
   onTimeUpdate?: (seconds: number) => void;
+  /** Spatial annotation overlay placed in a box matching the video's aspect ratio. */
+  overlay?: ReactNode;
 }
 
 // YouTube 側の字幕（CC）は、こちらの字幕を出している間は消す（同じ字幕が二重に出ないように）。
@@ -106,7 +110,16 @@ const ownCaptions = (player: YTPlayer, on: boolean) => {
   }
 };
 
-export default function YouTubeView({ videoId, start = 0, tracks = [], mediaRef, onTimeUpdate }: Props) {
+export default function YouTubeView({
+  videoId,
+  start = 0,
+  width,
+  height,
+  tracks = [],
+  mediaRef,
+  onTimeUpdate,
+  overlay,
+}: Props) {
   const t = useTranslations('Viewer');
   const host = useRef<HTMLDivElement>(null);
   // 再生できなかった理由。'api' は YouTube の部品そのものが読み込めなかったとき、数値は YouTube のエラー番号
@@ -252,6 +265,11 @@ export default function YouTubeView({ videoId, start = 0, tracks = [], mediaRef,
     );
   }
 
+  const boxStyle =
+    width && height
+      ? { width: `min(100cqw, calc(100cqh * ${width / height}))`, aspectRatio: `${width} / ${height}` }
+      : { width: '100%', height: '100%' };
+
   return (
     <div className="w-full h-full flex flex-col bg-black">
       {tracks.length > 0 && (
@@ -273,8 +291,11 @@ export default function YouTubeView({ videoId, start = 0, tracks = [], mediaRef,
           </label>
         </div>
       )}
-      <div className="relative flex-1 min-h-0" style={{ containerType: 'inline-size' }}>
-        <div ref={host} className="absolute inset-0 [&>iframe]:w-full [&>iframe]:h-full" />
+      <div className="relative flex-1 min-h-0 flex items-center justify-center" style={{ containerType: 'size' }}>
+        <div className="relative" style={boxStyle}>
+          <div ref={host} className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full" />
+          {overlay}
+        </div>
         {line && (
           <div className="pointer-events-none absolute inset-x-0 bottom-24 flex justify-center px-4">
             <div

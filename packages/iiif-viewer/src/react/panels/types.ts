@@ -1,8 +1,8 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import type { ContainerInfo, ManifestV4, ModelInspection } from '../../core';
 import type { ShownManifest } from '../atoms';
 
-// The contract of one tab of the right panel. A new tab adds one file to panels/ with these types
+// The contract of one tab of the side panel. A new tab adds one file to panels/ with these types
 // (it joins the list by itself). Its text goes in Info.<id> of messages/features/<feature>.{ja,en}.json.
 export interface PanelContext {
   container?: ContainerInfo;
@@ -28,6 +28,8 @@ export interface Panel {
   order?: number;
   /** Tab name. Without it the name comes from Info.<id> in the viewer's messages (tabs added by the host page give their own). */
   label?: string;
+  /** Optional icon rendered in the vertical icon rail. Without it a built-in icon for `id` (or a generic fallback) is used. */
+  icon?: ReactNode;
   /** Whether the tab is shown for this container. */
   available: (ctx: PanelContext) => boolean;
   Component: ComponentType<PanelContext>;
