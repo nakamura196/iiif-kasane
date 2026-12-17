@@ -11,6 +11,7 @@ describe('PANELS', () => {
       'structure',
       'layers',
       'map',
+      'modelParts',
       'rights',
       'transcript',
       'annotationTranscript',

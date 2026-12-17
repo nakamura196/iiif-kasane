@@ -1,16 +1,39 @@
 'use client';
 
-import { startTransition, Suspense, useEffect, useImperativeHandle, useMemo, useRef, type Ref } from 'react';
+import { memo, startTransition, Suspense, useEffect, useImperativeHandle, useMemo, useRef, type Ref, type RefObject } from 'react';
 import { Clone, useAnimations, useGLTF, Bounds } from '@react-three/drei';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
-import { Box3, Group, PerspectiveCamera, Points, PointsMaterial, Sphere, Vector3, type Object3D } from 'three';
+import { Box3, Group, PerspectiveCamera, Points, PointsMaterial, Sphere, Vector3, type AnimationClip, type Material, type Object3D } from 'three';
 import gsap from 'gsap';
 import Annotations from '../three/Annotations';
 import ModelErrorBoundary from './ModelErrorBoundary';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { manifestAtom, measuringAtom, modelAnimationAtom, modelChoicesAtom, modelRadiusAtom, paintedModelsAtom, sceneIdAtom, showAnnotationsAtom } from '../atoms';
+import {
+  colorByBasisAtom,
+  hiddenModelPartsAtom,
+  manifestAtom,
+  measuringAtom,
+  modelAnimationAtom,
+  modelChoicesAtom,
+  modelInspectionAtom,
+  modelRadiusAtom,
+  paintedModelsAtom,
+  sceneIdAtom,
+  showAnnotationsAtom,
+} from '../atoms';
 import MeasureMarks, { useMeasure } from './MeasureTool';
-import { sceneSpatialScaleOf, upgradeUrl } from '../../core';
+import { createBasisMaterialPool, type BasisMaterialPool } from './modelPartsThree';
+import {
+  applyBasisColoring,
+  applyPartVisibility,
+  createBasisColorState,
+  initialHiddenPartsOf,
+  inspectModelScene,
+  sceneSpatialScaleOf,
+  upgradeUrl,
+  type BasisColorState,
+  type SceneNodeLike,
+} from '../../core';
 import { defaultCameraOf, type DefaultCamera } from '../../core';
 import { runFocusFlight, type Vec3 } from '../../core';
 import { fitView, topView } from '../../core';
@@ -163,6 +186,26 @@ function useModelAnimation(model: { animations: import('three').AnimationClip[] 
   return root;
 }
 
+// A model with animations is drawn as it is loaded, not as a copy: the copy rebuilds each light
+// with a new target, so a spot light that the animation moves would keep pointing at the origin.
+// Memoized on `model` so re-renders of Scene (e.g. toggling basis coloring, parts, or annotations)
+// do not cause <Clone> to re-spread original `visible` / `material` props over the cloned meshes.
+const ModelBody = memo(function ModelBody({
+  model,
+  rootRef,
+  onClickRef,
+}: {
+  model: { scene: Object3D; animations: AnimationClip[] };
+  rootRef: RefObject<Group | null>;
+  onClickRef: RefObject<((e: ThreeEvent<MouseEvent>) => void) | undefined>;
+}) {
+  return (
+    <group ref={rootRef} onClick={(e) => onClickRef.current?.(e)}>
+      {model.animations.length > 0 ? <primitive object={model.scene} /> : <Clone object={model.scene} />}
+    </group>
+  );
+});
+
 export default function Scene({
   glbUrl,
   extraModels = [],
@@ -177,6 +220,9 @@ export default function Scene({
   const sceneId = useAtomValue(sceneIdAtom);
   const [paintedModels] = useAtom(paintedModelsAtom);
   const [choices, setChoices] = useAtom(modelChoicesAtom);
+  const [modelInspection, setModelInspection] = useAtom(modelInspectionAtom);
+  const [colorByBasis, setColorByBasis] = useAtom(colorByBasisAtom);
+  const [hiddenParts, setHiddenParts] = useAtom(hiddenModelPartsAtom);
   const model = useGLTF(glbUrl);
   useSizedPoints(model.scene);
   const upgrades = useMemo(
@@ -199,13 +245,65 @@ export default function Scene({
   const spatialScale = useMemo(() => sceneSpatialScaleOf(manifest, sceneId), [manifest, sceneId]);
   const measuring = useAtomValue(measuringAtom) && !!spatialScale;
   const measure = useMeasure(measuring);
-  // A model with animations is drawn as it is loaded, not as a copy: the copy rebuilds each light
-  // with a new target, so a spot light that the animation moves would keep pointing at the origin.
-  const body = (
-    <group ref={animationRoot} onClick={measure.onClick}>
-      {model.animations.length > 0 ? <primitive object={model.scene} /> : <Clone object={model.scene} />}
-    </group>
-  );
+  const onClickRef = useRef<((e: ThreeEvent<MouseEvent>) => void) | undefined>(measure.onClick);
+  useEffect(() => {
+    onClickRef.current = measure.onClick;
+  }, [measure.onClick]);
+
+  // モデルの推定根拠（userData.basis）とパーツ一覧を読み取り、モデル切替・アンマウント時に後始末する
+  const basisColorStateRef = useRef<BasisColorState<Material> | null>(null);
+  const basisPoolRef = useRef<BasisMaterialPool | null>(null);
+
+  useEffect(() => {
+    const sceneRoot = animationRoot.current?.children[0] as unknown as SceneNodeLike<Material> | undefined;
+    if (!sceneRoot) return;
+
+    const inspection = inspectModelScene(sceneRoot);
+    const initialHidden = initialHiddenPartsOf(inspection.parts);
+    const colorState = createBasisColorState<Material>();
+    const pool = createBasisMaterialPool();
+    basisColorStateRef.current = colorState;
+    basisPoolRef.current = pool;
+
+    setModelInspection(inspection);
+    setColorByBasis(false);
+    setHiddenParts(initialHidden);
+
+    return () => {
+      applyBasisColoring(sceneRoot, false, colorState, pool.get);
+      applyPartVisibility(sceneRoot, inspection.parts, new Set(Object.keys(initialHidden)));
+      pool.dispose();
+      basisColorStateRef.current = null;
+      basisPoolRef.current = null;
+      setModelInspection(null);
+      setColorByBasis(false);
+      setHiddenParts({});
+    };
+  }, [model, animationRoot, setModelInspection, setColorByBasis, setHiddenParts]);
+
+  // 推定根拠の色分け ON/OFF を実描画ツリーへ反映
+  useEffect(() => {
+    const sceneRoot = animationRoot.current?.children[0] as unknown as SceneNodeLike<Material> | undefined;
+    const colorState = basisColorStateRef.current;
+    const pool = basisPoolRef.current;
+    if (!sceneRoot || !colorState || !pool || !modelInspection) return;
+    const colorMap = new Map(modelInspection.basis.map((b) => [b.key, b.color]));
+    applyBasisColoring(sceneRoot, colorByBasis, colorState, pool.get, colorMap);
+  }, [model, animationRoot, colorByBasis, modelInspection]);
+
+  // パーツの ON/OFF を実描画ツリーへ反映
+  useEffect(() => {
+    const sceneRoot = animationRoot.current?.children[0] as unknown as SceneNodeLike<Material> | undefined;
+    if (!sceneRoot || !modelInspection) return;
+    const hiddenSet = new Set(
+      Object.entries(hiddenParts)
+        .filter(([, hidden]) => hidden)
+        .map(([id]) => id),
+    );
+    applyPartVisibility(sceneRoot, modelInspection.parts, hiddenSet);
+  }, [model, animationRoot, hiddenParts, modelInspection]);
+
+  const body = <ModelBody model={model} rootRef={animationRoot} onClickRef={onClickRef} />;
 
   return (
     <>

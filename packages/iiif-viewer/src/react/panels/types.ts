@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { ContainerInfo, ManifestV4 } from '../../core';
+import type { ContainerInfo, ManifestV4, ModelInspection } from '../../core';
 
 // 右パネルのタブ 1 つ分の契約。新しいタブは、このファイルの型で panels/ に 1 ファイルを足す
 // （一覧には自動で入る）。文言は messages/features/<機能>.{ja,en}.json の Info.<id> に書く。
@@ -10,6 +10,8 @@ export interface PanelContext {
   annotationCount?: number;
   /** Number of annotation pages made in the browser (inference results etc.), not counting search marks. */
   localAnnotationCount?: number;
+  /** Inspected basis keys and toggleable parts of the currently loaded 3D model. */
+  modelInspection?: ModelInspection | null;
 }
 
 export interface Panel {

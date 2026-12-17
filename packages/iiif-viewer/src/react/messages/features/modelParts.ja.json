@@ -1,0 +1,17 @@
+{
+  "Info": {
+    "modelParts": "パーツ"
+  },
+  "ModelParts": {
+    "basisHeading": "推定根拠の色分け",
+    "colorByBasis": "推定根拠で色分けする",
+    "basisPlanPosition": "平面図に基づく位置",
+    "basisConjecture": "推定復元",
+    "basisNote": "水面など一部の表現は元のまま保ちます。",
+    "meshCount": "{count} 件",
+    "partsHeading": "パーツの表示",
+    "showAll": "すべて表示",
+    "partCount": "{count} 個",
+    "empty": "表示を切り替えられるパーツがありません。"
+  }
+}

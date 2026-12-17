@@ -1,0 +1,17 @@
+{
+  "Info": {
+    "modelParts": "Parts"
+  },
+  "ModelParts": {
+    "basisHeading": "Reconstruction basis",
+    "colorByBasis": "Color by basis",
+    "basisPlanPosition": "Plan position",
+    "basisConjecture": "Conjecture",
+    "basisNote": "Materials such as water keep their original appearance.",
+    "meshCount": "{count}",
+    "partsHeading": "Parts",
+    "showAll": "Show all",
+    "partCount": "{count}",
+    "empty": "No toggleable parts in this model."
+  }
+}
