@@ -8,6 +8,7 @@ import {
   curationMemberAt,
   compareIndexesOf,
   containersOf,
+  isEditableShortcutTarget,
   labelIn,
   matchTargets,
   remoteGroupsOf,
@@ -21,7 +22,14 @@ import {
   type ContainerInfo,
 } from '../core';
 import { manifestAtom, shownManifestAtom } from './atoms';
-import { backFailedAtom, compareAtom, compareMultiAtom, focusAtom } from './internalState';
+import {
+  backFailedAtom,
+  compareAtom,
+  compareMultiAtom,
+  focusAtom,
+  galleryOpenAtom,
+  shortcutsHelpOpenAtom,
+} from './internalState';
 import {
   navRequestAtom,
   nextSeq,
@@ -42,13 +50,11 @@ interface Props {
 
 const isEditable = (el: EventTarget | null): boolean => {
   if (!(el instanceof HTMLElement)) return false;
-  return (
-    el.isContentEditable ||
-    el instanceof HTMLInputElement ||
-    el instanceof HTMLTextAreaElement ||
-    el instanceof HTMLSelectElement ||
-    el instanceof HTMLMediaElement
-  );
+  return isEditableShortcutTarget({
+    tagName: el.tagName,
+    isContentEditable: el.isContentEditable,
+    role: el.getAttribute('role'),
+  });
 };
 
 // The page navigation of a manifest: previous / next and the arrow keys. The list of the pages
@@ -68,6 +74,8 @@ export default function ContainerList({ containers, selected, onSelect, pager = 
   const locale = useContentLocale();
   const { open, back, canGoBack } = useManifestSwitch();
   const backFailed = useAtomValue(backFailedAtom);
+  const galleryOpen = useAtomValue(galleryOpenAtom);
+  const helpOpen = useAtomValue(shortcutsHelpOpenAtom);
   const { viewing, groups } = usePageOrder(manifest, containers);
   const sentinel = useRef<HTMLSpanElement>(null);
   // targets that wait for the manifest being opened (a content state, a drop)
@@ -219,9 +227,9 @@ export default function ContainerList({ containers, selected, onSelect, pager = 
   }, [manifest, type, open]);
 
   // --- keyboard: arrow keys follow the viewing direction ---
-  const keyRef = useRef({ step, rtl, btt, groups, go });
+  const keyRef = useRef({ step, rtl, btt, groups, go, galleryOpen, helpOpen });
   useEffect(() => {
-    keyRef.current = { step, rtl, btt, groups, go };
+    keyRef.current = { step, rtl, btt, groups, go, galleryOpen, helpOpen };
   });
   useEffect(() => {
     const host = sentinel.current?.parentElement?.parentElement;
@@ -230,7 +238,9 @@ export default function ContainerList({ containers, selected, onSelect, pager = 
     host.classList.add('outline-none');
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || isEditable(e.target)) return;
-      const { step: move, rtl: isRtl, btt: isBtt, groups: gs, go: goTo } = keyRef.current;
+      const { step: move, rtl: isRtl, btt: isBtt, groups: gs, go: goTo, galleryOpen: inGallery, helpOpen: inHelp } =
+        keyRef.current;
+      if (inGallery || inHelp) return;
       let handled = true;
       switch (e.key) {
         case 'ArrowRight':
