@@ -285,6 +285,8 @@ export [value] visibleAnnotationsAtom: Atom<Annotation[]>
 
 // ===== ./core (src/core/index.ts) =====
 export [value] ACCESS_ORDER: AuthProfile[]
+export [value] ADJUSTMENT_MAX: 200
+export [value] ADJUSTMENT_MIN: 0
 export [value] ALLOWED_PROPERTIES: Record<string, Check>
 export [type] interface AboutAgent {
     id?: string;
@@ -873,7 +875,10 @@ export [type] interface CurationSelection {
     readable: boolean;
     members: CurationMember[];
 }
+export [value] DEFAULT_IMAGE_ADJUSTMENTS: Readonly<ImageAdjustments>
+export [value] DEFAULT_IMAGE_TRANSFORM: Readonly<ImageTransform>
 export [value] DEFAULT_KIND: "commenting"
+export [value] DEFAULT_VIEWING_OVERRIDE: Readonly<ViewingOverride>
 export [value] DISCOVERY_MAX_ITEMS: 100
 export [type] interface DatedEntry {
     entry: CollectionEntry;
@@ -1112,6 +1117,13 @@ export [type] interface IIIFAnnotation {
 }
 export [type] type IIIFLocalized = Record<string, string[]>;
 export [type] type IIIFMotivation = string | string[];
+export [type] interface ImageAdjustments {
+    brightness: number;
+    contrast: number;
+    saturation: number;
+    grayscale: boolean;
+    invert: boolean;
+}
 export [type] interface ImageAnnotation {
     id: string;
     text: string;
@@ -1166,6 +1178,10 @@ export [type] interface ImageToCanvas {
     y: number;
     scaleX: number;
     scaleY: number;
+}
+export [type] interface ImageTransform {
+    rotation: number;
+    mirror: boolean;
 }
 export [type] interface InferenceOutput {
     kind: 'lines' | 'regions' | 'description';
@@ -1817,12 +1833,18 @@ export [type] interface ViewResult {
     target: Vec3;
 }
 export [type] type ViewingDirection = 'left-to-right' | 'right-to-left' | 'top-to-bottom' | 'bottom-to-top';
+export [type] type ViewingDirectionOverride = Extract<ViewingDirection, 'left-to-right' | 'right-to-left'>;
 export [type] interface ViewingInfo {
     direction: ViewingDirection;
     mode: ViewingMode;
     behavior: string[];
 }
 export [type] type ViewingMode = 'individuals' | 'paged' | 'continuous' | 'unordered';
+export [type] type ViewingModeOverride = Extract<ViewingMode, 'individuals' | 'paged' | 'continuous'>;
+export [type] interface ViewingOverride {
+    mode: ViewingModeOverride | null;
+    direction: ViewingDirectionOverride | null;
+}
 export [type] interface VimeoRef {
     id: string;
     hash?: string;
@@ -1897,6 +1919,8 @@ export [value] bboxOf: (rings: Point[][]) => Box
 export [value] bgrTensor: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, mean: number[], std: number[]) => Float32Array<ArrayBufferLike>
 export [value] bodySearchParts: (b: AnnotationBodyItem, assumeHtml?: boolean) => string[]
 export [value] buildAnnotationGraph: (items: GraphItem[], object?: GraphObject | undefined, locale?: string) => AnnotationGraph
+export [value] buildImageFilter: (adj: ImageAdjustments) => string | undefined
+export [value] buildImageTransformCss: (transform: ImageTransform) => string | undefined
 export [value] buildModelParts: <M extends MaterialLike>(nodes: SceneNodeLike<M>[], attributeKeys?: readonly string[]) => ModelPart[]
 export [value] buildTicks: (physicalLength: number, pixelsPerUnit: number, originPx: number, viewPx: number, startPx?: number) => { ticks: Tick[]; interval: number; }
 export [value] cachedSearchText: (key: object, build: () => string[]) => string
@@ -1918,6 +1942,7 @@ export [value] chosenLayersOf: (paintings: CanvasPainting[], indexOf: (p: Canvas
 export [value] chosenOption: (model: PaintedModel, choices: Record<string, number>) => ModelOption
 export [value] chosenUrl: (model: PaintedModel, choices: Record<string, number>) => string
 export [value] chronologyOf: (entries: CollectionEntry[]) => Chronology
+export [value] clampAdjustmentPercent: (value: number) => number
 export [value] clampZoom: (z: number) => number
 export [value] classColorOf: (out: InferenceOutput, label: string | undefined) => string | undefined
 export [value] clearPresentChoices: (chosen: readonly string[], present: readonly string[]) => string[]
@@ -1999,6 +2024,7 @@ export [value] granularityRank: (g: string) => number
 export [value] groupByRegion: <T extends Regional>(annotations: T[]) => RegionGroup<T>[]
 export [value] groupMatchesByCanvas: (matches: ContentSearchMatch[]) => Map<string, ContentSearchMatch[]>
 export [value] groupSpreads: (order: number[], mode: ViewingMode, standalone: (index: number) => boolean) => number[][]
+export [value] has2dImageContainer: (container: ContainerInfo | undefined, rawCanvas?: unknown) => boolean
 export [value] hasAnnotationBody: (d: { text?: string | undefined; label?: string | undefined; }) => boolean
 export [value] hasChronology: (entries: CollectionEntry[]) => boolean
 export [value] hasConnections: (item: GraphItem) => boolean
@@ -2029,6 +2055,9 @@ export [value] isCaptions: (s: SupplementingContent) => boolean
 export [value] isCollectionJson: (raw: unknown) => boolean
 export [value] isComposite: (timeline: Timeline | null) => boolean
 export [value] isCuration: (json: unknown) => boolean
+export [value] isDefaultImageAdjustments: (adj: ImageAdjustments) => boolean
+export [value] isDefaultImageTransform: (transform: ImageTransform) => boolean
+export [value] isDefaultViewingOverride: (override: ViewingOverride) => boolean
 export [value] isExcludedBasisMaterial: (material?: MaterialLike | null | undefined) => boolean
 export [value] isFilterActive: (f: AnnotationFilter) => boolean
 export [value] isGeoreferencing: (anno: Json) => boolean
@@ -2105,6 +2134,7 @@ export [value] nextZoomDistance: (current: number, zoomIn: boolean, factor: numb
 export [value] niceInterval: (pixelsPerUnit: number, targetPx?: number) => number
 export [value] nms: (boxes: ArrayLike<number>, scores: ArrayLike<number>, o: NmsOptions) => number[]
 export [value] normalizeAngle: (degrees: number) => number
+export [value] normalizeRotation: (degrees: number) => number
 export [value] normalizeSearchText: (s: string) => string
 export [value] northUpRotation: (pairs: GeorefPair[]) => null | number
 export [value] openingStep: (story: Story, index: number, selected: null | string) => null | number
@@ -2201,6 +2231,7 @@ export [value] resolveNodeBasis: <M extends MaterialLike>(node: SceneNodeLike<M>
 export [value] resolvePartNodes: <M extends MaterialLike>(root: SceneNodeLike<M>) => SceneNodeLike<M>[]
 export [value] resolveRegion: (spec: string | undefined, width: number, height: number) => ImageRegion
 export [value] resolveStyle: (rules: StyleRules | undefined, classes: string[] | undefined) => StyleDeclarations
+export [value] resolveViewing: (base: ViewingInfo, override: ViewingOverride) => ViewingInfo
 export [value] rewriteOldGeoHost: (url: string) => string
 export [value] rgbTensor: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, mean: number[], std: number[]) => Float32Array<ArrayBufferLike>
 export [value] rotateLeft: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number) => Uint8ClampedArray<ArrayBufferLike>
@@ -2253,6 +2284,7 @@ export [value] startOf: (manifest: unknown, containers: ContainerInfo[]) => Star
 export [value] stepArrows: (direction: ViewingDirection) => StepArrows
 export [value] stepAt: (scroll: StoryScroll, x: number) => null | number
 export [value] stepInName: (url: string) => null | number
+export [value] stepRotation: (current: number, delta: number) => number
 export [value] stepTarget: (step: StoryStep, canvasSize?: undefined | { width?: number | undefined; height?: number | undefined; }) => CanvasTarget
 export [value] stepText: (step: StoryStep, locale: string) => { heading?: string | undefined; bodies: AnnotationBodyItem[]; }
 export [value] storyBodies: (step: StoryStep, locale: string) => AnnotationBodyItem[]

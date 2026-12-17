@@ -242,9 +242,11 @@ export default function ImageLayerView({
   const baseReady = baseTiles ? baseTileKeys.every((k) => settledTiles.has(k)) : baseSettled;
   if (scheme && baseReady && stage.boxW > 0 && stage.stageW > 0) {
     const toCanvas = canvasWidth / stage.stageW;
-    // the box seen from the stage: its centre turned back, and the bounds of the turned box
+    // the box seen from the stage: its centre turned (and flipped) back, and the bounds of the turned box
     const seen = (v: { scale: number; tx: number; ty: number }) => {
-      const [cx, cy] = rotatePoint(-v.tx / v.scale, -v.ty / v.scale, -(stage.rotation ?? 0));
+      const [rx, ry] = rotatePoint(-v.tx / v.scale, -v.ty / v.scale, -(stage.rotation ?? 0));
+      const cx = stage.mirror ? -rx : rx;
+      const cy = ry;
       const r = ((stage.rotation ?? 0) * Math.PI) / 180;
       const c = Math.abs(Math.cos(r));
       const sn = Math.abs(Math.sin(r));

@@ -23,20 +23,23 @@ export interface StageInfo {
   boxH: number;
   /** Clockwise degrees the stage is turned about its centre (0 when absent). */
   rotation?: number;
+  /** True when the stage is flipped horizontally about its centre. */
+  mirror?: boolean;
   /** While the view glides to a region: where it started (the tiles keep what lies between). */
   from?: ViewState;
 }
 
 /**
  * Zoom and move of the view (`tx`, `ty`: CSS pixels from the box centre).
- * `rotation` (clockwise degrees) turns the stage about its centre: a point at stage offset d
- * shows at t + scale · R(rotation) · d from the box centre.
+ * `rotation` (clockwise degrees) and `mirror` (horizontal flip) turn the stage about its centre:
+ * a point at stage offset d shows at t + scale · R(rotation) · M(mirror) · d from the box centre.
  */
 export interface ViewState {
   scale: number;
   tx: number;
   ty: number;
   rotation?: number;
+  mirror?: boolean;
 }
 
 /** (x, y) turned clockwise by `degrees` (y down, as on screen). */
@@ -77,21 +80,58 @@ export function viewForRegion(
 }
 
 /**
- * The whole stage turned by `rotation` (clockwise degrees), fitted into the box.
- * Unturned, this is INITIAL_VIEW; turned, the stage is shrunk so that its corners stay inside.
+ * The whole stage turned by `rotation` (clockwise degrees) and optionally horizontally flipped (`mirror`),
+ * fitted into the box. Unturned and unflipped, this is INITIAL_VIEW; turned, the stage is shrunk so that
+ * its corners stay inside.
  */
 export const homeView = (
   s: { stageW: number; stageH: number; boxW: number; boxH: number },
   rotation = 0,
+  mirror = false,
 ): ViewState => {
-  if (!rotation) return INITIAL_VIEW;
+  if (!rotation && !mirror) return INITIAL_VIEW;
+  if (!rotation) return { scale: 1, tx: 0, ty: 0, mirror: true };
   const r = (rotation * Math.PI) / 180;
   const c = Math.abs(Math.cos(r));
   const sn = Math.abs(Math.sin(r));
   const bw = s.stageW * c + s.stageH * sn;
   const bh = s.stageW * sn + s.stageH * c;
   const scale = bw > 0 && bh > 0 ? Math.min(s.boxW / bw, s.boxH / bh) : 1;
-  return { scale, tx: 0, ty: 0, rotation };
+  return mirror ? { scale, tx: 0, ty: 0, rotation, mirror: true } : { scale, tx: 0, ty: 0, rotation };
+};
+
+/**
+ * Updates `v` when the stage rotation or horizontal flip changes.
+ * At the home view, fits the whole turned stage into the box; while zoomed or panned, rotates/flips about the box centre.
+ */
+export const transformView = (
+  v: ViewState,
+  s: { stageW: number; stageH: number; boxW: number; boxH: number },
+  rotation = 0,
+  mirror = false,
+): ViewState => {
+  const beforeRot = v.rotation ?? 0;
+  const beforeMirror = !!v.mirror;
+  if (beforeRot === rotation && beforeMirror === mirror) return v;
+  const home = homeView(s, beforeRot, beforeMirror);
+  const atHome = v.tx === 0 && v.ty === 0 && Math.abs(v.scale - home.scale) < 1e-9;
+  if (atHome) return homeView(s, rotation, mirror);
+  let tx = v.tx;
+  let ty = v.ty;
+  if (beforeMirror !== mirror) {
+    const [rx, ry] = rotatePoint(tx, ty, -beforeRot);
+    [tx, ty] = rotatePoint(-rx, ry, beforeRot);
+  }
+  if (rotation !== beforeRot) {
+    [tx, ty] = rotatePoint(tx, ty, rotation - beforeRot);
+  }
+  return {
+    scale: v.scale,
+    tx,
+    ty,
+    ...(rotation ? { rotation } : {}),
+    ...(mirror ? { mirror: true } : {}),
+  };
 };
 
 /**
@@ -107,26 +147,36 @@ export function glideTime(from: ViewState, to: ViewState, box: { w: number; h: n
 const reducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-/** The same region view for a stage turned by `rotation` (the region still lands in the middle of the box). */
-const turnRegionView = (v: ViewState, rotation: number | undefined): ViewState => {
-  if (!rotation) return v;
-  const [tx, ty] = rotatePoint(v.tx, v.ty, rotation);
-  return { ...v, tx, ty, rotation };
+/** The same region view for a stage turned by `rotation` and/or horizontally flipped (`mirror`). */
+const turnRegionView = (v: ViewState, rotation: number | undefined, mirror?: boolean): ViewState => {
+  if (!rotation && !mirror) return v;
+  const tx0 = mirror ? -v.tx : v.tx;
+  const [tx, ty] = rotatePoint(tx0, v.ty, rotation ?? 0);
+  return {
+    ...v,
+    tx,
+    ty,
+    ...(rotation ? { rotation } : {}),
+    ...(mirror ? { mirror: true } : {}),
+  };
 };
 
 /** The CSS that places a stage in its box (the same for a second stage drawn over the first). */
-export const stageStyleOf = (s: StageInfo): CSSProperties => ({
-  position: 'absolute',
-  left: (s.boxW - s.stageW) / 2,
-  top: (s.boxH - s.stageH) / 2,
-  width: s.stageW,
-  height: s.stageH,
-  transform: s.rotation
-    ? `translate(${s.tx}px, ${s.ty}px) rotate(${s.rotation}deg) scale(${s.scale})`
-    : `translate(${s.tx}px, ${s.ty}px) scale(${s.scale})`,
-  transformOrigin: 'center center',
-  ['--image-scale' as string]: s.scale,
-});
+export const stageStyleOf = (s: StageInfo): CSSProperties => {
+  const scaleTransform = s.mirror ? `scale(${-s.scale}, ${s.scale})` : `scale(${s.scale})`;
+  return {
+    position: 'absolute',
+    left: (s.boxW - s.stageW) / 2,
+    top: (s.boxH - s.stageH) / 2,
+    width: s.stageW,
+    height: s.stageH,
+    transform: s.rotation
+      ? `translate(${s.tx}px, ${s.ty}px) rotate(${s.rotation}deg) ${scaleTransform}`
+      : `translate(${s.tx}px, ${s.ty}px) ${scaleTransform}`,
+    transformOrigin: 'center center',
+    ['--image-scale' as string]: s.scale,
+  };
+};
 
 /**
  * The same stage magnified `zoom` times around a point of the box (CSS pixels from its top left),
@@ -159,6 +209,12 @@ interface Props {
   onViewChange?: (view: ViewState) => void;
   /** Drawn over the stage, in box coordinates (e.g. a second stage cut by a clip-path). */
   over?: (stage: StageInfo) => ReactNode;
+  /** User viewing rotation in clockwise degrees (applied when `view` is uncontrolled). */
+  rotation?: number;
+  /** User viewing horizontal flip (applied when `view` is uncontrolled). */
+  mirror?: boolean;
+  /** CSS filter applied only to the rendered image content (not to overlays or annotation boxes). */
+  imageFilter?: string;
 }
 
 // 画像と同じ大きさの透明な層に、重ね表示（OVERLAYS）を載せる。
@@ -208,6 +264,9 @@ export default function ImageView({
   view: controlledView,
   onViewChange,
   over,
+  rotation,
+  mirror,
+  imageFilter,
 }: Props) {
   const t = useTranslations('Viewer');
   const box = useRef<HTMLDivElement>(null);
@@ -249,6 +308,13 @@ export default function ImageView({
     maxRef.current = maxScale;
   }, [maxScale]);
 
+  // Apply user rotation and horizontal flip when the view is uncontrolled.
+  const hasUserTransformProp = rotation !== undefined || mirror !== undefined;
+  useEffect(() => {
+    if (controlledView || !hasUserTransformProp || stageW <= 0 || size.w <= 0 || size.h <= 0) return;
+    setView((v) => transformView(v, { stageW, stageH, boxW: size.w, boxH: size.h }, rotation ?? 0, !!mirror));
+  }, [controlledView, hasUserTransformProp, rotation, mirror, stageW, stageH, size.w, size.h, setView]);
+
   // A move of the table of contents or a story step to a region of this Canvas: zoom there (once per move),
   // with a short glide (none when opened from a link: `instant`). Without `container` the view does not follow (compare views, previews).
   const focus = useAtomValue(focusAtom);
@@ -266,6 +332,7 @@ export default function ImageView({
     const to = turnRegionView(
       viewForRegion(focusXywh, { w: cw, h: ch }, { w: stageW, h: stageH }, size, { min: MIN, max: maxRef.current }),
       from.rotation,
+      from.mirror,
     );
     window.clearTimeout(glideTimer.current);
     if (focusInstant || reducedMotion()) {
@@ -319,6 +386,7 @@ export default function ImageView({
     boxW: size.w,
     boxH: size.h,
     rotation: view.rotation,
+    ...(view.mirror ? { mirror: true } : {}),
     ...(gliding ? { from: gliding.from } : {}),
   };
   const stageStyle = gliding
@@ -346,8 +414,8 @@ export default function ImageView({
       onPointerCancel={() => {
         drag.current = null;
       }}
-      // back to the whole Canvas; a turned stage stays turned
-      onDoubleClick={() => setView((v) => homeView({ stageW, stageH, boxW: size.w, boxH: size.h }, v.rotation))}
+      // back to the whole Canvas; a turned or flipped stage stays turned / flipped
+      onDoubleClick={() => setView((v) => homeView({ stageW, stageH, boxW: size.w, boxH: size.h }, v.rotation, v.mirror))}
     >
       {src !== undefined && !nat && !canvasWidth && (
         // only to learn the natural size (the Canvas has none)
@@ -362,20 +430,41 @@ export default function ImageView({
       )}
       {stageW > 0 && cw && ch && (
         <div style={stageStyle} data-iiif-stage>
-          {src !== undefined && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={src}
-              alt={alt}
-              draggable={false}
-              onError={() => {
-                setFailed(src);
-                onFailed?.();
-              }}
-              className="absolute inset-0 w-full h-full"
-            />
+          {imageFilter ? (
+            <div className="absolute inset-0" style={{ filter: imageFilter }} data-iiif-image-filter="">
+              {src !== undefined && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={src}
+                  alt={alt}
+                  draggable={false}
+                  onError={() => {
+                    setFailed(src);
+                    onFailed?.();
+                  }}
+                  className="absolute inset-0 w-full h-full"
+                />
+              )}
+              {children?.(stage)}
+            </div>
+          ) : (
+            <>
+              {src !== undefined && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={src}
+                  alt={alt}
+                  draggable={false}
+                  onError={() => {
+                    setFailed(src);
+                    onFailed?.();
+                  }}
+                  className="absolute inset-0 w-full h-full"
+                />
+              )}
+              {children?.(stage)}
+            </>
           )}
-          {children?.(stage)}
           {extra}
           {container && <OverlayLayer container={container} canvasWidth={cw} canvasHeight={ch} stage={stage} />}
         </div>

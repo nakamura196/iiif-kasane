@@ -10,6 +10,7 @@ describe('PANELS', () => {
       'pages',
       'structure',
       'layers',
+      'imageTools',
       'map',
       'modelParts',
       'rights',

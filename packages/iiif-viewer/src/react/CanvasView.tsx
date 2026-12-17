@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import ContainerList from './ContainerList';
 import { DISPLAYS } from './displays/registry';
 import { useTranslations } from './env';
+import FullscreenButton from './layout/FullscreenButton';
 import { LoadingOverlay } from './layout/Loading';
 import { useViewer } from './ViewerProvider';
 import type { ViewerActionsState } from './Viewer';
@@ -58,7 +59,10 @@ export function CanvasView({ pager, renderActions, className = '' }: CanvasViewP
   return (
     <div className={`min-h-0 min-w-0 flex flex-col bg-gray-100 dark:bg-gray-900 ${className}`.trim()}>
       <ContainerList containers={containers} selected={selectedIndex} onSelect={select} pager={pager} />
-      {display && container ? view : <div className="relative flex-1 min-h-0 min-w-0">{view}</div>}
+      <div className="relative flex-1 min-h-0 min-w-0 flex flex-col">
+        {display && container ? view : <div className="relative flex-1 min-h-0 min-w-0">{view}</div>}
+        <FullscreenButton className="absolute top-2 right-2 z-20" />
+      </div>
     </div>
   );
 }
