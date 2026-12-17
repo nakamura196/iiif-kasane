@@ -1,0 +1,23 @@
+{
+  "BrowsingTools": {
+    "openGallery": "Gallery view (G)",
+    "closeGallery": "Close gallery (G)",
+    "galleryTitle": "Gallery",
+    "galleryCount": "{count} pages",
+    "galleryAria": "Page gallery",
+    "showThumbnailStrip": "Show thumbnail strip (T)",
+    "hideThumbnailStrip": "Hide thumbnail strip (T)",
+    "thumbnailStripAria": "Thumbnail strip",
+    "shortcutsButton": "Keyboard shortcuts (?)",
+    "shortcutsTitle": "Keyboard shortcuts",
+    "shortcutsClose": "Close",
+    "shortcutPrevNextPage": "Previous / next page (follows reading direction)",
+    "shortcutRotateRight": "Rotate 90° clockwise (2D image)",
+    "shortcutRotateLeft": "Rotate 90° counter-clockwise (2D image)",
+    "shortcutToggleFullscreen": "Toggle fullscreen",
+    "shortcutToggleGallery": "Toggle gallery view",
+    "shortcutToggleThumbnailStrip": "Toggle bottom thumbnail strip",
+    "shortcutToggleShortcutsHelp": "Open / close this shortcut list",
+    "shortcutCloseDialog": "Close dialog or gallery"
+  }
+}

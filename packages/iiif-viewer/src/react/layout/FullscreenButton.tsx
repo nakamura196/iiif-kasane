@@ -4,12 +4,27 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { useTranslations } from '../env';
 
 const subscribeNoop = () => () => {};
-const getFullscreenSupported = () =>
+export const isFullscreenSupported = () =>
   typeof document !== 'undefined' &&
   Boolean(document.fullscreenEnabled) &&
   typeof Element !== 'undefined' &&
   typeof Element.prototype.requestFullscreen === 'function';
 const getServerSupported = () => false;
+
+/**
+ * Toggles browser Fullscreen API on the enclosing `.iiif-viewer` container of `anchor`
+ * (falling back to `anchor` itself or `document.documentElement`).
+ */
+export function toggleElementFullscreen(anchor: Element | null): void {
+  if (!isFullscreenSupported() || !anchor) return;
+  const target = anchor.closest('.iiif-viewer') ?? anchor.parentElement ?? document.documentElement;
+  const fsEl = document.fullscreenElement;
+  if (fsEl && (fsEl === target || fsEl.contains(target))) {
+    void document.exitFullscreen?.().catch(() => {});
+  } else if (typeof target.requestFullscreen === 'function') {
+    void target.requestFullscreen().catch(() => {});
+  }
+}
 
 function FullscreenIcon({ active }: { active: boolean }) {
   return (
@@ -49,7 +64,7 @@ function FullscreenIcon({ active }: { active: boolean }) {
 export default function FullscreenButton({ className = '' }: { className?: string }) {
   const t = useTranslations('ImageTools');
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const supported = useSyncExternalStore(subscribeNoop, getFullscreenSupported, getServerSupported);
+  const supported = useSyncExternalStore(subscribeNoop, isFullscreenSupported, getServerSupported);
   const [active, setActive] = useState(false);
 
   const resolveTarget = useCallback((): Element | null => {
@@ -71,16 +86,8 @@ export default function FullscreenButton({ className = '' }: { className?: strin
   }, [supported, resolveTarget]);
 
   const toggle = useCallback(() => {
-    if (!supported) return;
-    const target = resolveTarget();
-    if (!target) return;
-    const fsEl = document.fullscreenElement;
-    if (fsEl && (fsEl === target || fsEl.contains(target))) {
-      void document.exitFullscreen?.().catch(() => {});
-    } else if (typeof target.requestFullscreen === 'function') {
-      void target.requestFullscreen().catch(() => {});
-    }
-  }, [supported, resolveTarget]);
+    toggleElementFullscreen(buttonRef.current);
+  }, []);
 
   if (!supported) return null;
 

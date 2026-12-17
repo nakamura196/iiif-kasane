@@ -1,0 +1,23 @@
+{
+  "BrowsingTools": {
+    "openGallery": "ギャラリー表示 (G)",
+    "closeGallery": "ギャラリーを閉じる (G)",
+    "galleryTitle": "ギャラリー",
+    "galleryCount": "{count} ページ",
+    "galleryAria": "ページ一覧ギャラリー",
+    "showThumbnailStrip": "下部サムネイル帯を表示 (T)",
+    "hideThumbnailStrip": "下部サムネイル帯を隠す (T)",
+    "thumbnailStripAria": "サムネイル帯",
+    "shortcutsButton": "キーボードショートカット (?)",
+    "shortcutsTitle": "キーボードショートカット",
+    "shortcutsClose": "閉じる",
+    "shortcutPrevNextPage": "前 / 次のページ（開き方向に従う）",
+    "shortcutRotateRight": "右に 90° 回転（2D 画像）",
+    "shortcutRotateLeft": "左に 90° 回転（2D 画像）",
+    "shortcutToggleFullscreen": "全画面表示の切替",
+    "shortcutToggleGallery": "ギャラリー表示の切替",
+    "shortcutToggleThumbnailStrip": "下部サムネイル帯の ON / OFF",
+    "shortcutToggleShortcutsHelp": "このショートカット一覧の開閉",
+    "shortcutCloseDialog": "ダイアログ・ギャラリーを閉じる"
+  }
+}

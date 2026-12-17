@@ -80,6 +80,15 @@ export const imageTransformAtom = atom<ImageTransform>({ ...DEFAULT_IMAGE_TRANSF
 /** Manual overrides for multi-page layout mode (single / paged / continuous) and reading direction (LTR / RTL). */
 export const viewingOverrideAtom = atom<ViewingOverride>({ ...DEFAULT_VIEWING_OVERRIDE });
 
+/** Whether the main canvas area is showing the full-area thumbnail gallery grid. */
+export const galleryOpenAtom = atom(false);
+
+/** Whether the bottom horizontal thumbnail strip is visible (off by default). */
+export const thumbnailStripOpenAtom = atom(false);
+
+/** Whether the keyboard shortcuts reference dialog is open. */
+export const shortcutsHelpOpenAtom = atom(false);
+
 /** Leave the sequence, focus, compare and reading-tool state of the manifest shown. */
 export function resetViewState(store: ReturnType<typeof createStore>): void {
   store.set(sequenceIdAtom, null);
@@ -89,6 +98,8 @@ export function resetViewState(store: ReturnType<typeof createStore>): void {
   store.set(imageAdjustmentsAtom, { ...DEFAULT_IMAGE_ADJUSTMENTS });
   store.set(imageTransformAtom, { ...DEFAULT_IMAGE_TRANSFORM });
   store.set(viewingOverrideAtom, { ...DEFAULT_VIEWING_OVERRIDE });
+  store.set(galleryOpenAtom, false);
+  store.set(shortcutsHelpOpenAtom, false);
 }
 
 /**

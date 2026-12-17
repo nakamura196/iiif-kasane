@@ -1659,6 +1659,30 @@ export [type] interface SequenceInfo {
     label: unknown;
     canvasIds: string[];
 }
+export [type] interface ShortcutContext {
+    hasMultiplePages: boolean;
+    direction: ViewingDirection;
+    is2dImage: boolean;
+    helpOpen: boolean;
+    galleryOpen: boolean;
+}
+export [type] interface ShortcutKeyInput {
+    key: string;
+    shiftKey?: boolean;
+    ctrlKey?: boolean;
+    metaKey?: boolean;
+    altKey?: boolean;
+}
+export [type] interface ShortcutLegendItem {
+    id: 'prevNextPage' | 'rotateRight' | 'rotateLeft' | 'toggleFullscreen' | 'toggleGallery' | 'toggleThumbnailStrip' | 'toggleShortcutsHelp' | 'closeDialog';
+    keys: readonly string[];
+    scope: 'all' | 'multiPage' | 'image2d';
+}
+export [type] interface ShortcutTargetInfo {
+    tagName?: string | null;
+    isContentEditable?: boolean;
+    role?: string | null;
+}
 export [type] type SourceUnit = 'mm' | 'cm' | 'in';
 export [type] interface SpatialScale {
     value: number;
@@ -1823,6 +1847,7 @@ export [type] interface TranscriptFile {
 export [type] interface TranscriptSource extends TranscriptFile {
     text: string;
 }
+export [value] VIEWER_SHORTCUT_LEGEND: readonly ShortcutLegendItem[]
 export [type] type Vec3 = [
     number,
     number,
@@ -1832,6 +1857,7 @@ export [type] interface ViewResult {
     position: Vec3;
     target: Vec3;
 }
+export [type] type ViewerShortcutAction = 'prevPage' | 'nextPage' | 'rotateRight' | 'rotateLeft' | 'toggleFullscreen' | 'toggleGallery' | 'toggleThumbnailStrip' | 'toggleShortcutsHelp' | 'closeShortcutsHelp';
 export [type] type ViewingDirection = 'left-to-right' | 'right-to-left' | 'top-to-bottom' | 'bottom-to-top';
 export [type] type ViewingDirectionOverride = Extract<ViewingDirection, 'left-to-right' | 'right-to-left'>;
 export [type] interface ViewingInfo {
@@ -2058,6 +2084,7 @@ export [value] isCuration: (json: unknown) => boolean
 export [value] isDefaultImageAdjustments: (adj: ImageAdjustments) => boolean
 export [value] isDefaultImageTransform: (transform: ImageTransform) => boolean
 export [value] isDefaultViewingOverride: (override: ViewingOverride) => boolean
+export [value] isEditableShortcutTarget: (target: ShortcutTargetInfo | null | undefined) => boolean
 export [value] isExcludedBasisMaterial: (material?: MaterialLike | null | undefined) => boolean
 export [value] isFilterActive: (f: AnnotationFilter) => boolean
 export [value] isGeoreferencing: (anno: Json) => boolean
@@ -2226,11 +2253,13 @@ export [value] resizeLinearCv: (px: Uint8ClampedArray<ArrayBufferLike>, w: numbe
 export [value] resizeRgba: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, outW: number, outH: number) => Uint8ClampedArray<ArrayBufferLike>
 export [value] resolveCompareItems: (targets: (CanvasTarget & { manifestUrl?: string | undefined; })[], sources: CompareSource[]) => CompareItem[]
 export [value] resolveCuration: (curation: unknown, fetchJson: (url: string) => Promise<unknown>, options?: { pos?: number | undefined; concurrency?: number | undefined; }) => Promise<Json | null>
+export [value] resolveHorizontalPageStep: (key: "ArrowLeft" | "ArrowRight", direction: ViewingDirection) => -1 | 1
 export [value] resolveNodeAttribute: <M extends MaterialLike>(node: SceneNodeLike<M>, attributeKey: string) => null | string
 export [value] resolveNodeBasis: <M extends MaterialLike>(node: SceneNodeLike<M>) => null | string
 export [value] resolvePartNodes: <M extends MaterialLike>(root: SceneNodeLike<M>) => SceneNodeLike<M>[]
 export [value] resolveRegion: (spec: string | undefined, width: number, height: number) => ImageRegion
 export [value] resolveStyle: (rules: StyleRules | undefined, classes: string[] | undefined) => StyleDeclarations
+export [value] resolveViewerShortcut: (input: ShortcutKeyInput, context: ShortcutContext) => ViewerShortcutAction | null
 export [value] resolveViewing: (base: ViewingInfo, override: ViewingOverride) => ViewingInfo
 export [value] rewriteOldGeoHost: (url: string) => string
 export [value] rgbTensor: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, mean: number[], std: number[]) => Float32Array<ArrayBufferLike>
