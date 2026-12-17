@@ -57,9 +57,32 @@
               "type": "Annotation",
               "motivation": ["painting"],
               "body": {
-                "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/uthina_laberii.glb",
-                "type": "Model",
-                "format": "model/gltf-binary"
+                "type": "Choice",
+                "behavior": ["progressive"],
+                "label": {
+                  "ja": ["モデル詳細度"],
+                  "en": ["Model detail"]
+                },
+                "items": [
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/uthina_laberii.glb",
+                    "type": "Model",
+                    "format": "model/gltf-binary",
+                    "label": {
+                      "ja": ["軽量版（1.8 MB）"],
+                      "en": ["Light (1.8 MB)"]
+                    }
+                  },
+                  {
+                    "id": "https://junjun7613.github.io/3D_atlas_roman_africa/data/sites/uthina_laberii_full.glb",
+                    "type": "Model",
+                    "format": "model/gltf-binary",
+                    "label": {
+                      "ja": ["詳細版・壁画モザイク入り（32.7 MB）"],
+                      "en": ["Detailed with frescoes & mosaics (32.7 MB)"]
+                    }
+                  }
+                ]
               },
               "target": {
                 "type": "SpecificResource",
