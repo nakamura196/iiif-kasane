@@ -77,6 +77,8 @@ export default function MediaPainting({
   // captions in the reader's languages first (the chosen content language, then the UI language); the first one is the default
   tracks.sort((a, b) => languageRank(a.language, locale) - languageRank(b.language, locale));
 
+  const overlay = option.kind === 'Video' && container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null;
+
   const youTubeId = option.kind === 'Video' ? youTubeIdOf(option.url) : null;
   if (youTubeId) {
     return (
@@ -88,7 +90,7 @@ export default function MediaPainting({
         tracks={tracks}
         mediaRef={mediaRef}
         onTimeUpdate={setCurrentTime}
-        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null}
+        overlay={overlay}
       />
     );
   }
@@ -105,7 +107,7 @@ export default function MediaPainting({
         tracks={tracks}
         mediaRef={mediaRef}
         onTimeUpdate={setCurrentTime}
-        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null}
+        overlay={overlay}
       />
     );
   }
@@ -120,7 +122,7 @@ export default function MediaPainting({
       tracks={tracks}
       mediaRef={mediaRef}
       onTimeUpdate={setCurrentTime}
-      overlay={option.kind === 'Video' && container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null}
+      overlay={overlay}
     />
   );
 }
