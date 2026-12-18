@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   probeServiceOf,
   substituteLayer,
@@ -24,6 +24,7 @@ import {
 } from '../../core';
 import { useAuth } from '../auth/authStore';
 import { useContentLocale, useTranslations } from '../env';
+import { Spinner } from '../layout/Loading';
 import { rotatePoint, type StageInfo } from './ImageView';
 
 // Deep zoom with the Image API. From info.json it decides which size of image to take and which part of it,
@@ -86,6 +87,116 @@ const MAX_FINER_TILES = 256;
 
 const pct = (v: number) => `${v * 100}%`;
 
+/** The box seen from the stage: its centre turned (and flipped) back, and the bounds of the turned box (from the stage's centre). */
+const seenBox = (stage: StageInfo, v: { scale: number; tx: number; ty: number }) => {
+  const [rx, ry] = rotatePoint(-v.tx / v.scale, -v.ty / v.scale, -(stage.rotation ?? 0));
+  const cx = stage.mirror ? -rx : rx;
+  const cy = ry;
+  const r = ((stage.rotation ?? 0) * Math.PI) / 180;
+  const c = Math.abs(Math.cos(r));
+  const sn = Math.abs(Math.sin(r));
+  const hw = (stage.boxW * c + stage.boxH * sn) / 2 / v.scale;
+  const hh = (stage.boxW * sn + stage.boxH * c) / 2 / v.scale;
+  return { x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh };
+};
+
+/**
+ * What an image still waits for. `hidden`: nothing of it is drawn, so the place is blank. `partly`: an image
+ * without an Image API service, which the browser draws part by part as it comes. `null`: it has come or failed.
+ */
+export type LayerWait = 'hidden' | 'partly' | null;
+
+/**
+ * The ring that stands for an image not drawn yet, centred at `left`, `top` of its positioned parent.
+ * `room`: how much of the image is in view (its shorter side, in pixels of the screen).
+ * `opacity`: that of the image; one faded out completely has no ring.
+ */
+export function LoadingRing({
+  left,
+  top,
+  room,
+  opacity = 1,
+  onStage = false,
+}: {
+  left: number | string;
+  top: number | string;
+  room: number;
+  opacity?: number;
+  /** Drawn inside a stage: keeps its size while the stage is zoomed. */
+  onStage?: boolean;
+}) {
+  const t = useTranslations('Viewer');
+  if (opacity <= 0) return null;
+  return (
+    <div
+      data-image-loading=""
+      className="absolute flex pointer-events-none"
+      style={{
+        left,
+        top,
+        transform: `translate(-50%, -50%)${onStage ? ' scale(calc(1 / var(--image-scale, 1)))' : ''}`,
+        ...(opacity < 1 ? { opacity } : {}),
+      }}
+    >
+      <Spinner small={room < 120} />
+      <span className="sr-only">{t('imageLoading')}</span>
+    </div>
+  );
+}
+
+/** The layers (by a key of the caller's) that are blank for now, for a parent that draws their rings itself. */
+export function useBlankLayers(): [ReadonlySet<string>, (key: string, wait: LayerWait) => void] {
+  const [blank, setBlank] = useState<ReadonlySet<string>>(() => new Set());
+  const tell = useCallback((key: string, wait: LayerWait) => {
+    setBlank((s) => {
+      if (s.has(key) === (wait === 'hidden')) return s;
+      const next = new Set(s);
+      if (wait === 'hidden') next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  }, []);
+  return [blank, tell];
+}
+
+/**
+ * A ring in the middle of the part of `area` (in Canvas units) that is in view, while nothing of the image is
+ * drawn yet. Only a ring: the stage may be turned or flipped, and words would turn with it.
+ */
+function LoadingMark({
+  area,
+  canvasWidth,
+  canvasHeight,
+  stage,
+  opacity,
+}: {
+  area: ImageRegion;
+  canvasWidth: number;
+  canvasHeight: number;
+  stage: StageInfo;
+  opacity: number;
+}) {
+  if (!(stage.stageW > 0 && stage.stageH > 0 && stage.boxW > 0 && stage.boxH > 0)) return null;
+  const perPixel = canvasWidth / stage.stageW;
+  const { x0, x1, y0, y1 } = seenBox(stage, stage);
+  const seen = intersect(area, {
+    x: (x0 + stage.stageW / 2) * perPixel,
+    y: (y0 + stage.stageH / 2) * perPixel,
+    w: (x1 - x0) * perPixel,
+    h: (y1 - y0) * perPixel,
+  });
+  if (!seen) return null;
+  return (
+    <LoadingRing
+      left={pct((seen.x + seen.w / 2) / canvasWidth)}
+      top={pct((seen.y + seen.h / 2) / canvasHeight)}
+      room={(Math.min(seen.w, seen.h) / perPixel) * stage.scale}
+      opacity={opacity}
+      onStage
+    />
+  );
+}
+
 /**
  * One painted image, placed on the Canvas (its target, or the whole Canvas), turned by its rotation.
  * With an Image API service the sharpest tiles for the view are drawn over a small base image.
@@ -99,7 +210,7 @@ export default function ImageLayerView({
   onFailed,
   onLoaded,
   onTilesPending,
-  showLoading = true,
+  onWait,
 }: {
   layer: ImageLayer;
   canvasWidth: number;
@@ -112,10 +223,12 @@ export default function ImageLayerView({
   onLoaded?: () => void;
   /** How many tiles for the current view have not come yet (0 once all are in). */
   onTilesPending?: (count: number) => void;
-  /** Show the words while the image information is read (false when the parent shows its own sign). */
-  showLoading?: boolean;
+  /**
+   * Told what the image still waits for (and `null` when the layer goes away). The parent then shows the sign;
+   * without it, the layer draws its own ring in the middle of what is in view.
+   */
+  onWait?: (wait: LayerWait) => void;
 }) {
-  const t = useTranslations('Viewer');
   const locale = useContentLocale();
   // the probe the manifest declares; an info.json may declare one too (read once its first fetch is back)
   const [infoProbe, setInfoProbe] = useState<AuthProbeRef | undefined>();
@@ -141,30 +254,44 @@ export default function ImageLayerView({
   const [narrowed, setNarrowed] = useState<{ of: string; step: number } | null>(null);
   // The tiles wait until the base image has come (or failed). Servers on HTTP/1.1 take 6 requests at a
   // time, so a hundred tiles asked together hold the base image back and the picture shows late.
-  const [baseSettled, setBaseSettled] = useState(false);
-  // The base image that failed last. A failed <img> shows the browser's broken-image icon until the
-  // tiles cover it, so it is hidden. (Only on failure: a slow base image is still drawn as it comes.)
-  const [brokenBase, setBrokenBase] = useState<string | null>(null);
-  // base tiles of a level 0 service (see `level0BaseTiles`) that failed, by key
-  const [failedBaseTiles, setFailedBaseTiles] = useState<ReadonlySet<string>>(() => new Set());
-  // the same, at once (several tiles can fail before the next render)
+  // Kept with the login epoch and the image it happened to: after a login, or when the probe puts another
+  // image in its place, the base image is asked for again.
+  const [settledBase, setSettledBase] = useState<{ epoch: number; of: string } | null>(null);
+  const baseSettled = settledBase !== null;
+  // A failed <img> shows the browser's broken-image icon, and hiding it on `error` is too late: the browser
+  // can paint a frame between the failure and the event, or between the event and the next render. So the
+  // base image stays hidden until it has loaded. (A slow one is therefore not drawn part by part.)
+  // Not tied to the URL: when the base image is asked for at another width, the browser keeps drawing the
+  // one it has until the new one comes, so it stays shown.
+  const [baseShown, setBaseShown] = useState(false);
+  // the plain image (no service) has been drawn
+  const [plainShown, setPlainShown] = useState(false);
+  // base tiles of a level 0 service (see `level0BaseTiles`) that failed, by key: known at once (several tiles
+  // can fail before the next render)
   const failedBaseRef = useRef(new Set<string>());
-  // tiles that have come (or failed), by key
-  const [settledTiles, setSettledTiles] = useState<ReadonlySet<string>>(() => new Set());
-  const settleTile = (key: string) => setSettledTiles((s) => (s.has(key) ? s : new Set(s).add(key)));
+  // tiles that have come (true) or failed (false), by key
+  const [settledTiles, setSettledTiles] = useState<ReadonlyMap<string, boolean>>(() => new Map());
+  const settleTile = (key: string, came: boolean) =>
+    setSettledTiles((s) => (s.get(key) === came ? s : new Map(s).set(key, came)));
   const hidden = !!auth && !allowed && !location;
+  // The login prompt (or its refusal) is shown instead of a sign. While the probe is still asked, nothing else
+  // is on screen, so the sign stays.
+  const loginShown = hidden && auth?.state.phase !== 'probing';
 
-  if (state.status === 'loading') {
-    if (!showLoading) return null;
-    return (
-      <div className="absolute inset-0 grid place-items-center text-sm text-[var(--ds-fg)]">{t('imageLoading')}</div>
-    );
-  }
+  const target: ImageRegion = layer.target ?? { x: 0, y: 0, w: canvasWidth, h: canvasHeight };
+  const signOf = (w: LayerWait) => {
+    const wait = loginShown ? null : w;
+    if (onWait) return <Tell value={wait} rest={null} onChange={onWait} />;
+    return wait === 'hidden' ? (
+      <LoadingMark area={target} canvasWidth={canvasWidth} canvasHeight={canvasHeight} stage={stage} opacity={opacity} />
+    ) : null;
+  };
+
+  if (state.status === 'loading') return signOf('hidden');
 
   const info = state.status === 'ready' ? state.info : null;
   const srcW = info?.width ?? layer.width;
   const srcH = info?.height ?? layer.height;
-  const target: ImageRegion = layer.target ?? { x: 0, y: 0, w: canvasWidth, h: canvasHeight };
 
   // the shown part of the source image, and where it sits on the Canvas
   const quarter = layer.rotation % 180 !== 0;
@@ -194,22 +321,29 @@ export default function ImageLayerView({
   // no usable service: the image as the manifest gives it
   if (!info || !layer.service) {
     const own = bust(layer.url, epoch);
-    if (failedUrl === own) return null;
+    if (failedUrl === own) return signOf(null);
     return (
+      <>
       <div style={frame} data-auth-blurred={hidden || undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={bust(layer.url, epoch)}
+          src={own}
           alt=""
           draggable={false}
           className="absolute inset-0 w-full h-full"
-          onLoad={onLoaded}
+          onLoad={() => {
+            setPlainShown(true);
+            onLoaded?.();
+          }}
           onError={() => {
             setFailedUrl(own);
+            setPlainShown(false);
             onFailed?.();
           }}
         />
       </div>
+      {signOf(plainShown ? null : 'partly')}
+      </>
     );
   }
 
@@ -242,33 +376,23 @@ export default function ImageLayerView({
   // tiles for what is visible now
   let tiles: ReturnType<typeof tilesForView> = [];
   const declared = tileSchemeOf(info);
-  const baseTileKeys = baseTiles?.map((tile) => `${tile.key}:${epoch}`) ?? [];
+  // with the service: a substitute and the image it stands for have tiles at the same places
+  const keyOf = (tile: { key: string }) => `${tile.key}:${epoch}:${service.id}`;
+  const baseTileKeys = baseTiles?.map(keyOf) ?? [];
   // The store lacks its coarsest tiles (all of them failed): take the view from the finer factors instead.
   // Otherwise a small view, for which the coarsest factor is sharp enough, would ask for nothing more and
   // stay empty. With a single factor there is nothing finer, and the error stays.
-  const coarsestMissing = baseTileKeys.length > 0 && baseTileKeys.every((k) => failedBaseTiles.has(k));
+  const coarsestMissing = baseTileKeys.length > 0 && baseTileKeys.every((k) => settledTiles.get(k) === false);
   const finer = coarsestMissing && declared ? declared.scaleFactors.filter((f) => f < Math.max(...declared.scaleFactors)) : [];
   const baseReady = baseTiles ? baseTileKeys.every((k) => settledTiles.has(k)) : baseSettled;
   if (declared && baseReady && stage.boxW > 0 && stage.stageW > 0) {
     const toCanvas = canvasWidth / stage.stageW;
-    // the box seen from the stage: its centre turned (and flipped) back, and the bounds of the turned box
-    const seen = (v: { scale: number; tx: number; ty: number }) => {
-      const [rx, ry] = rotatePoint(-v.tx / v.scale, -v.ty / v.scale, -(stage.rotation ?? 0));
-      const cx = stage.mirror ? -rx : rx;
-      const cy = ry;
-      const r = ((stage.rotation ?? 0) * Math.PI) / 180;
-      const c = Math.abs(Math.cos(r));
-      const sn = Math.abs(Math.sin(r));
-      const hw = (stage.boxW * c + stage.boxH * sn) / 2 / v.scale;
-      const hh = (stage.boxW * sn + stage.boxH * c) / 2 / v.scale;
-      return { x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh };
-    };
-    let { x0, x1, y0, y1 } = seen(stage);
+    let { x0, x1, y0, y1 } = seenBox(stage, stage);
     // While gliding sideways at about the same zoom (a slide along a scroll), also load what the glide
     // passes over, so that the picture does not turn blurry on the way. Not for long jumps (too many tiles).
     const from = stage.from;
     if (from && Math.abs(Math.log2(from.scale / stage.scale)) < 1) {
-      const a = seen(from);
+      const a = seenBox(stage, from);
       const w = Math.max(x1, a.x1) - Math.min(x0, a.x0);
       const h = Math.max(y1, a.y1) - Math.min(y0, a.y0);
       if (w * h <= (x1 - x0) * (y1 - y0) * 4) {
@@ -305,8 +429,13 @@ export default function ImageLayerView({
     }
   }
 
-  const pending = tiles.filter((tile) => !settledTiles.has(`${tile.key}:${epoch}`)).length;
+  const pending = tiles.filter((tile) => !settledTiles.has(keyOf(tile))).length;
   const baseSrc = bust(base, epoch);
+  // Nothing of the image is drawn yet, and something can still come: the base image (or one of the base tiles),
+  // or the tiles of the view, which are asked for after it, also when it failed.
+  const drawn = (baseTiles ? baseTileKeys.some((k) => settledTiles.get(k)) : baseShown) || tiles.some((tile) => settledTiles.get(keyOf(tile)));
+  const baseComing = baseTiles ? !baseReady : settledBase?.epoch !== epoch || settledBase.of !== firstBase;
+  const waiting = !drawn && (baseComing || pending > 0);
   const placeOf = (tile: { x: number; y: number; w: number; h: number }) => ({
     left: pct((tile.x - region.x) / region.w),
     top: pct((tile.y - region.y) / region.h),
@@ -315,6 +444,7 @@ export default function ImageLayerView({
   });
 
   return (
+    <>
     <div style={frame} data-auth-blurred={hidden || undefined}>
       {baseTiles ? (
         baseTiles.map((tile, i) => {
@@ -329,17 +459,17 @@ export default function ImageLayerView({
               fetchPriority="high"
               className="absolute"
               data-base-tile=""
-              style={{ ...placeOf(tile), ...(failedBaseTiles.has(key) ? { visibility: 'hidden' as const } : {}) }}
+              // hidden until it has loaded, as the base image (see `baseShown`)
+              style={{ ...placeOf(tile), ...(settledTiles.get(key) ? {} : { visibility: 'hidden' as const }) }}
               onLoad={() => {
-                settleTile(key);
+                settleTile(key, true);
                 onLoaded?.();
               }}
               onError={() => {
-                settleTile(key);
+                settleTile(key, false);
                 const failed = failedBaseRef.current;
                 if (failed.has(key)) return;
                 failed.add(key);
-                setFailedBaseTiles(new Set(failed));
                 // the last of the base tiles failed: the image cannot be read (told once, as for the base image)
                 if (baseTileKeys.every((k) => failed.has(k))) onFailed?.();
               }}
@@ -354,13 +484,14 @@ export default function ImageLayerView({
         draggable={false}
         fetchPriority="high"
         className="absolute inset-0 w-full h-full"
-        style={brokenBase === baseSrc ? { visibility: 'hidden' } : undefined}
+        style={baseShown ? undefined : { visibility: 'hidden' }}
         onLoad={() => {
-          setBaseSettled(true);
+          setBaseShown(true);
+          setSettledBase({ epoch, of: firstBase });
           onLoaded?.();
         }}
         onError={() => {
-          setBrokenBase(baseSrc);
+          setBaseShown(false);
           if (fullBase !== null && !retrying) {
             setRetriedBase(fullBase);
             return;
@@ -369,7 +500,7 @@ export default function ImageLayerView({
             setNarrowed({ of: firstBase, step: step + 1 });
             return;
           }
-          setBaseSettled(true);
+          setSettledBase({ epoch, of: firstBase });
           if (failedUrl !== base) onFailed?.();
         }}
       />
@@ -377,7 +508,7 @@ export default function ImageLayerView({
       {tiles.map((tile) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          key={`${tile.key}:${epoch}`}
+          key={keyOf(tile)}
           src={bust(tile.url, epoch)}
           alt=""
           draggable={false}
@@ -385,26 +516,33 @@ export default function ImageLayerView({
           style={placeOf(tile)}
           // a tile drawn means the image is there, even if the small base image failed
           onLoad={() => {
-            settleTile(`${tile.key}:${epoch}`);
+            settleTile(keyOf(tile), true);
             onLoaded?.();
           }}
           onError={(e) => {
             e.currentTarget.style.display = 'none';
-            settleTile(`${tile.key}:${epoch}`);
+            settleTile(keyOf(tile), false);
           }}
         />
       ))}
-      {onTilesPending && <TellCount count={pending} onChange={onTilesPending} />}
+      {onTilesPending && <Tell value={pending} rest={0} onChange={onTilesPending} />}
     </div>
+    {signOf(waiting ? 'hidden' : null)}
+    </>
   );
 }
 
-/** Tells the parent a count after each change, and 0 when it goes away. */
-function TellCount({ count, onChange }: { count: number; onChange: (count: number) => void }) {
+/** Tells the parent a value after each change, and `rest` when it goes away. */
+function Tell<T>({ value, rest, onChange }: { value: T; rest: T; onChange: (value: T) => void }) {
+  // the callback of the last render: a new one is no change to tell
+  const tell = useRef(onChange);
   useEffect(() => {
-    onChange(count);
-  }, [count, onChange]);
-  useEffect(() => () => onChange(0), [onChange]);
+    tell.current = onChange;
+  });
+  useEffect(() => {
+    tell.current(value);
+  }, [value]);
+  useEffect(() => () => tell.current(rest), [rest]);
   return null;
 }
 
@@ -415,12 +553,15 @@ export function ImageLayers({
   canvasHeight,
   stage,
   onBaseFailed,
+  onWait,
 }: {
   layers: ImageLayer[];
   canvasWidth: number;
   canvasHeight: number;
   stage: StageInfo;
   onBaseFailed?: () => void;
+  /** What each image (by its index) still waits for: the parent then shows the signs (see `ImageLayerView`). */
+  onWait?: (index: number, wait: LayerWait) => void;
 }) {
   return layers.map((l, i) => (
     <ImageLayerView
@@ -430,6 +571,7 @@ export function ImageLayers({
       canvasHeight={canvasHeight}
       stage={stage}
       onFailed={i === 0 ? onBaseFailed : undefined}
+      onWait={onWait ? (wait) => onWait(i, wait) : undefined}
     />
   ));
 }

@@ -6,15 +6,18 @@ import {
   canvasImagesOf,
   compareDetailWidthOf,
   fitSide,
+  intersect,
   rawCanvasOf,
   type AlignTransform,
   type CanvasImages,
   type CompareSide,
   type ImageLayer,
+  type ImageRegion,
 } from '../../core';
 import {
   CompareChip,
   CompareHint,
+  LENS_RADIUS,
   LensRing,
   SwipeHandle,
   compareClipOf,
@@ -24,7 +27,7 @@ import {
   type SwipeDirection,
 } from '../compare/CompareParts';
 import { useContentLocale } from '../env';
-import { ImageLayers } from './ImageTiles';
+import { ImageLayers, LoadingRing, useBlankLayers } from './ImageTiles';
 import ImageView, { INITIAL_VIEW, OverlayLayer, stageStyleOf, zoomStageAt, type StageInfo, type ViewState } from './ImageView';
 import { useRawManifest } from './rawManifest';
 import WarpedLayer, { warpableLayer } from './WarpedLayer';
@@ -57,6 +60,26 @@ const boundsOf = (layers: ImageLayer[], w: number, h: number) => {
 };
 
 const pct = (v: number) => `${v * 100}%`;
+
+/** Where the ring of an image goes, in pixels of the box (see `LoadingRing`). */
+interface RingPlace {
+  key: string;
+  left: number;
+  top: number;
+  room: number;
+}
+
+/** The width of the large ring, in pixels: rings nearer than this touch. */
+const RING_SIZE = 40;
+
+/** The bounds of `r` moved by the matrix. */
+const movedBounds = (r: ImageRegion, [a, b, c, d, e, f]: AlignTransform['matrix']): ImageRegion => {
+  const xs = [r.x, r.x + r.w].flatMap((x) => [r.y, r.y + r.h].map((y) => a * x + c * y + e));
+  const ys = [r.x, r.x + r.w].flatMap((x) => [r.y, r.y + r.h].map((y) => b * x + d * y + f));
+  const x = Math.min(...xs);
+  const y = Math.min(...ys);
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+};
 
 /** The images of one Canvas, read from the manifest as served (undefined while loading). */
 export function useCanvasImages(iiifContent: string | null, canvasId: string | undefined): CanvasImages | undefined {
@@ -116,6 +139,7 @@ export default function ImageCompareView({
   const [view, setView] = useState<ViewState>(INITIAL_VIEW);
   const [split, setSplit] = useState(50); // swipe line, % from the left
   const [lens, setLens] = useState<LensPoint | null>(null);
+  const [blank, tellWait] = useBlankLayers();
 
   const { width, height } = sides[0];
   // aligned: B in its own units, moved by the transform; otherwise fitted into A's frame
@@ -129,7 +153,15 @@ export default function ImageCompareView({
   const warpLayer = alignB?.warp ? warpableLayer(b.layers) : undefined;
 
   const draw = (side: 0 | 1, stage: StageInfo) => {
-    const plain = <ImageLayers layers={layers[side]} canvasWidth={width} canvasHeight={height} stage={stage} />;
+    const plain = (
+      <ImageLayers
+        layers={layers[side]}
+        canvasWidth={width}
+        canvasHeight={height}
+        stage={stage}
+        onWait={(i, wait) => tellWait(`${side}:${i}`, wait)}
+      />
+    );
     // the ink in a colour: grey picture, then the colour put on with `screen` (white stays white)
     const tinted = (node: ReactNode, box: { x: number; y: number; w: number; h: number }) =>
       tint ? (
@@ -185,6 +217,33 @@ export default function ImageCompareView({
     }
     return moved(tinted(plain, boundsOf(layers[side], width, height)));
   };
+  // The rings of the images of a side not drawn yet. Drawn in the box, over both sides: inside its layer, a ring
+  // would be cut by the swipe line or the lens, faded or blended with the side, and moved and bent with B.
+  // `parts`: where the side is seen in the box; the ring goes to the one that shows the most of the image.
+  const ringsOf = (side: 0 | 1, s: StageInfo, parts: ImageRegion[]): RingPlace[] =>
+    layers[side].flatMap((l, i) => {
+      if (!blank.has(`${side}:${i}`)) return [];
+      const own = side === 1 && alignB ? b : { width, height };
+      const area = l.target ?? { x: 0, y: 0, w: own.width, h: own.height };
+      const r = side === 1 && alignB ? movedBounds(area, alignB.matrix) : area;
+      // frame units to the pixels of the box (the stage of a comparison is never turned)
+      const k = (s.stageW / width) * s.scale;
+      const inBox = {
+        x: s.boxW / 2 + s.tx - (s.stageW / 2) * s.scale + r.x * k,
+        y: s.boxH / 2 + s.ty - (s.stageH / 2) * s.scale + r.y * k,
+        w: r.w * k,
+        h: r.h * k,
+      };
+      const seen = parts
+        .map((p) => intersect(inBox, p))
+        .filter((p): p is ImageRegion => !!p)
+        .sort((p, q) => q.w * q.h - p.w * p.h)[0];
+      if (!seen) return [];
+      return [{ key: `${side}:${i}`, left: seen.x + seen.w / 2, top: seen.y + seen.h / 2, room: Math.min(seen.w, seen.h) }];
+    });
+  const drawRings = (places: RingPlace[], ringOpacity = 1) =>
+    places.map(({ key, ...place }) => <LoadingRing key={key} {...place} opacity={ringOpacity} />);
+  const boxOf = (s: StageInfo): ImageRegion => ({ x: 0, y: 0, w: s.boxW, h: s.boxH });
   const chipB = tint ? <TintDot color={TINT_COLORS[1]} /> : null;
 
   if (mode === 'side') {
@@ -200,6 +259,7 @@ export default function ImageCompareView({
               onViewChange={setView}
               extra={side === 0 || !alignB ? extra : undefined}
               container={container}
+              over={(stage) => drawRings(ringsOf(side, stage, [boxOf(stage)]))}
             >
               {(stage) => draw(side, stage)}
             </ImageView>
@@ -218,9 +278,40 @@ export default function ImageCompareView({
     const s = mode === 'spyglass' && zoom !== 1 ? zoomStageAt(stage, zoom, at.x, at.y) : stage;
     const overlayStyle: CSSProperties =
       blend === 'difference' ? { mixBlendMode: 'difference' } : blend === 'tint' ? { mixBlendMode: 'multiply' } : { opacity };
+    const whole = boxOf(stage);
+    const { w, h } = whole;
+    // where each side is seen
+    let seenA = [whole];
+    let seenB = [whole];
+    if (mode === 'swipe') {
+      const x = (w * split) / 100;
+      const y = (h * split) / 100;
+      const vertical = swipeDirection === 'vertical';
+      seenA = [vertical ? { ...whole, h: y } : { ...whole, w: x }];
+      seenB = [vertical ? { ...whole, y, h: h - y } : { ...whole, x, w: w - x }];
+    } else if (mode === 'spyglass') {
+      // beside the lens for A; the square that fits in the lens for B
+      const [left, right, top, bottom] = [at.x - LENS_RADIUS, at.x + LENS_RADIUS, at.y - LENS_RADIUS, at.y + LENS_RADIUS];
+      seenA = [
+        { ...whole, w: Math.max(0, left) },
+        { ...whole, x: right, w: Math.max(0, w - right) },
+        { ...whole, h: Math.max(0, top) },
+        { ...whole, y: bottom, h: Math.max(0, h - bottom) },
+      ];
+      const half = LENS_RADIUS * Math.SQRT1_2;
+      const inLens = intersect(whole, { x: at.x - half, y: at.y - half, w: half * 2, h: half * 2 });
+      seenB = inLens ? [inLens] : [];
+    }
+    const ringsA = ringsOf(0, stage, seenA);
+    // Laid over each other, two rings at the same place would be one over the other: A's is enough (B's may be
+    // faded). An aligned B can be elsewhere, and then each has its own.
+    const ringsB = ringsOf(1, s, seenB).filter(
+      (r) => mode !== 'overlay' || !ringsA.some((a) => Math.hypot(a.left - r.left, a.top - r.top) < RING_SIZE),
+    );
     return (
-      // swipe and spyglass hide A inside the cut, also where B paints nothing; overlay only fades B in
-      // (or blends it with A: the difference, or the two inks multiplied)
+      <>
+      {/* swipe and spyglass hide A inside the cut, also where B paints nothing; overlay only fades B in
+          (or blends it with A: the difference, or the two inks multiplied) */}
       <div
         className={`absolute inset-0 pointer-events-none ${mode === 'overlay' ? '' : 'bg-gray-100 dark:bg-gray-900'}`}
         style={mode === 'overlay' ? overlayStyle : { clipPath: compareClipOf(mode, split, at, swipeDirection) }}
@@ -233,6 +324,9 @@ export default function ImageCompareView({
           {!alignB && container && <OverlayLayer container={container} canvasWidth={width} canvasHeight={height} stage={s} />}
         </div>
       </div>
+      {drawRings(ringsA)}
+      {drawRings(ringsB, mode === 'overlay' && blend === 'normal' ? opacity : 1)}
+      </>
     );
   };
 

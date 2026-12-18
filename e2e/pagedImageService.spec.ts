@@ -205,3 +205,29 @@ test('opening a region (#xywh=) on a level 0 static tile store page aligns the h
   expect(Math.abs(note.x - box.x)).toBeLessThan(3);
   expect(Math.abs(note.y - box.y)).toBeLessThan(3);
 });
+
+for (const behavior of ['paged', 'continuous'] as const) {
+  for (const outcome of ['loads', 'fails'] as const) {
+    test(`a page (behavior: ${behavior}) shows a ring until its image ${outcome}`, async ({ page }) => {
+      await serve(page, behavior);
+      let release = () => {};
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route(`${BASE}/**/default.jpg`, async (route) => {
+        await held;
+        if (outcome === 'loads') return route.fallback();
+        return route.fulfill({ status: 404, body: '', headers: cors });
+      });
+      await page.setViewportSize({ width: 1400, height: 900 });
+      await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/${behavior}/manifest.json`)}&canvas=2`);
+
+      const second = page.locator(`[data-canvas-id="${BASE}/canvas/2"]`).filter({ has: page.locator('img') });
+      const ring = second.locator('[data-image-loading]');
+      await expect(ring).toHaveCount(1);
+      await expect(ring).toBeVisible();
+
+      release();
+      await expect(page.locator('[data-image-loading]')).toHaveCount(0);
+      if (outcome === 'loads') expect(await loadedTiles(page, `${BASE}/page2`)).toBeGreaterThan(0);
+    });
+  }
+}

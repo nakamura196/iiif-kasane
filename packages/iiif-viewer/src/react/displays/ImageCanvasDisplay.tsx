@@ -46,7 +46,7 @@ import ImageCompareView from './ImageCompareView';
 import AuthPrompt from '../auth/AuthPrompt';
 import { useAuthPanels } from '../auth/authStore';
 import { AnnotationBoxes, MediaCover } from './ImageExtras';
-import ImageLayerView from './ImageTiles';
+import ImageLayerView, { type LayerWait } from './ImageTiles';
 import VideoLayerView from './VideoLayerView';
 import { LoadingChip, LoadingOverlay } from '../layout/Loading';
 import ImageView from './ImageView';
@@ -94,11 +94,12 @@ function ImageBody({
   const locale = useContentLocale();
   const { container } = props;
   const [failedBase, setFailedBase] = useState(false);
-  // the bottom image whose picture has come (until then the ring is shown), and its tiles still coming
-  const [shownBase, setShownBase] = useState<string | null>(null);
+  // what the bottom image still waits for (told by its layer; the ring is shown until then), and its tiles still coming
+  const [baseWait, setBaseWait] = useState<LayerWait>('hidden');
   const [pendingTiles, setPendingTiles] = useState(0);
   // while access is being checked or the login is offered, no image is expected, so no "could not load"
-  const authPending = useAuthPanels().some(({ state }) => state.phase !== 'ok');
+  const authPanels = useAuthPanels();
+  const authPending = authPanels.some(({ state }) => state.phase !== 'ok');
   const settings = useAtomValue(layerSettingsAtom);
   const setSettings = useSetAtom(layerSettingsAtom);
   const order = useAtomValue(layerOrderAtom)[container.id];
@@ -176,9 +177,6 @@ function ImageBody({
   // the base is the first image (a video may come first in the manifest)
   const base = items.find((it) => !isVideoLayer(it.layer))?.id;
   const baseLayer = drawn.find((it) => it.id === base)?.layer;
-  const baseShown = !!baseLayer && shownBase === baseLayer.url;
-  // only for an image that is drawn, has a size and is not waiting for a login
-  const waitingBase = !!baseLayer && !!width && !!height && !baseShown && !failedBase && !authPending;
   const compared = imageChoiceOf(images);
 
   // in-place comparison (chosen in the Choice bar): A is the shown candidate, B another one (by default the next)
@@ -206,6 +204,9 @@ function ImageBody({
   };
 
   const primaryImage = drawn.find((it) => !isVideoLayer(it.layer));
+  // only for an image that is drawn here (the comparison shows its own rings) and has a size. The layer waits for
+  // nothing while the login stands for its image
+  const waitingBase = !!baseLayer && !sides && !!width && !!height && baseWait !== null;
   const showPanorama = panoramaActive && Boolean(primaryImage) && !(sides && cmp.mode !== 'single');
 
   return (
@@ -284,16 +285,10 @@ function ImageBody({
                   opacity={layerOpacity(it, settings)}
                   onFailed={it.id === base ? () => setFailedBase(true) : undefined}
                   // a failure before login is cleared when the image loads after login
-                  onLoaded={
-                    it.id === base
-                      ? () => {
-                          setFailedBase(false);
-                          setShownBase(it.layer.url);
-                        }
-                      : undefined
-                  }
+                  onLoaded={it.id === base ? () => setFailedBase(false) : undefined}
                   onTilesPending={it.id === base ? setPendingTiles : undefined}
-                  showLoading={false}
+                  // the overlay below stands for the base image only
+                  onWait={it.id === base ? setBaseWait : undefined}
                 />
               ))
             }
@@ -317,9 +312,10 @@ function ImageBody({
           })()
         )}
         <AuthPrompt />
-        {!showPanorama && failedBase && items.length === 1 && !authPending && <FailedHint />}
+        {!showPanorama && failedBase && !waitingBase && items.length === 1 && !authPending && <FailedHint />}
         {!showPanorama && waitingBase && <LoadingOverlay label={t('imageLoading')} />}
-        {!showPanorama && !waitingBase && baseShown && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
+        {/* behind a login the tiles can still be asked for after the base image failed: there is nothing to sharpen */}
+        {!showPanorama && !waitingBase && !failedBase && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
       </div>
     </>
   );
