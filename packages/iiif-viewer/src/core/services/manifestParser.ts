@@ -29,6 +29,7 @@ import {
   type AnnotationBodyItem,
 } from '../features/annotationBody';
 import { readAnnotationResources } from '../features/annotationResources';
+import { coordsOf } from './geoPositions';
 import { labelIn, paintedModelsOf } from './paintedModels';
 
 export interface GeoFeatureName {
@@ -227,8 +228,18 @@ const areNumbers = (v: unknown, count: number): boolean =>
 
 // A feature pairs a point on the map with a point on the picture or the model. GeoJSON allows null for
 // both `geometry` and `properties`; a feature without the pair cannot be drawn or listed, so it is skipped.
-const isPlacedFeature = (f: GeoFeature | null | undefined): f is GeoFeature =>
-  areNumbers(f?.geometry?.coordinates, 2) && areNumbers(f?.properties?.resourceCoords, 2);
+// The map draws points only: a line or an area is placed at the centre of its extent, as in the About panel.
+const placedFeature = (f: GeoFeature | null | undefined): GeoFeature | null => {
+  if (!f?.geometry || !areNumbers(f.properties?.resourceCoords, 2)) return null;
+  if (areNumbers(f.geometry.coordinates, 2)) return f;
+  const points = coordsOf(f.geometry as unknown as Record<string, unknown>);
+  if (points.length === 0) return null;
+  const middle = (i: 0 | 1): number => {
+    const [min, max] = points.reduce(([lo, hi], p) => [Math.min(lo, p[i]), Math.max(hi, p[i])], [Infinity, -Infinity]);
+    return (min + max) / 2;
+  };
+  return { ...f, geometry: { type: 'Point', coordinates: [middle(0), middle(1)] } };
+};
 
 const extractGeoFeatures = (annos: AnnotationV4[], locale: string): GeoFeature[] => {
   const out: GeoFeature[] = [];
@@ -236,7 +247,7 @@ const extractGeoFeatures = (annos: AnnotationV4[], locale: string): GeoFeature[]
     if (!motivationsOf(anno).includes('georeferencing')) continue;
     const body = anno.body as { type?: string; features?: GeoFeature[] } | undefined;
     if (body?.type === 'FeatureCollection' && Array.isArray(body.features)) {
-      out.push(...body.features.filter(isPlacedFeature).map((f) => withTitleIn(f, locale)));
+      out.push(...body.features.map(placedFeature).filter((f) => f !== null).map((f) => withTitleIn(f, locale)));
     }
   }
   return out;
@@ -276,8 +287,9 @@ const buildAnnotation = (
   const selectors = targetSelectors(anno);
   if (selectors.length === 0) return null;
 
-  // A point whose coordinates are not numbers is no place to show the note at
-  const point = selectors.filter(isPointSelector).find((s) => pointOf(s));
+  // A point whose coordinates are not numbers, or that has none (a point in time: `instant`), is no place
+  // to show the note at
+  const point = selectors.filter(isPointSelector).find((s) => (s.x ?? s.y ?? s.z) != null && pointOf(s));
   const at = pointOf(point);
   const polygon = selectors.find(isWktSelector);
 

@@ -51,6 +51,22 @@ it('keeps a place whose elevation is null', () => {
   expect(parseManifestV4(georefManifest([p]), null, 'en').geoFeatures).toEqual([p]);
 });
 
+// The map draws points only, so a line or an area is placed at the centre of its extent.
+it.each([
+  ['LineString', { type: 'LineString', coordinates: [[139, 35], [140, 36]] }],
+  ['Polygon', { type: 'Polygon', coordinates: [[[139, 35], [140, 35], [140, 36], [139, 35]]] }],
+  ['GeometryCollection', { type: 'GeometryCollection', geometries: [{ type: 'Point', coordinates: [139, 35] }, { type: 'Point', coordinates: [140, 36] }] }],
+])('keeps a place whose geometry is a %s', (_name, geometry) => {
+  const { geoFeatures, geoCanvasId } = parseManifestV4(georefManifest([{ ...place, geometry }]), null, 'en');
+  expect(geoCanvasId).toBe(C);
+  expect(geoFeatures).toEqual([{ ...place, geometry: { type: 'Point', coordinates: [139.5, 35.5] } }]);
+});
+
+it('skips a line without any usable position', () => {
+  const broken = { ...place, geometry: { type: 'LineString', coordinates: [[null, 35], []] } };
+  expect(parseManifestV4(georefManifest([broken, place]), null, 'en').geoFeatures).toEqual([place]);
+});
+
 const sceneManifest = (selectors: unknown[]) =>
   ({
     id: 'https://example.org/manifest',
@@ -86,6 +102,17 @@ describe('3D notes with broken coordinates', () => {
     const { annotations } = parseManifestV4(sceneManifest([{ type: 'PointSelector', x: 1, y: 2 }]), null, 'en');
     expect(annotations[0].position).toEqual({ x: 1, y: 2, z: 0 });
     expect(annotations[0].data?.target?.selector?.value).toEqual([1, 2, 0]);
+  });
+
+  it('does not take a point in time (only `instant`) for a place at the origin', () => {
+    const instant = { type: 'PointSelector', instant: 5 };
+    const manifest = sceneManifest([instant, { type: 'PointSelector', x: 1, y: 2, z: 3 }]);
+    expect(parseManifestV4(manifest, null, 'en').annotations.map((a) => a.position)).toEqual([{ x: 1, y: 2, z: 3 }]);
+
+    const both = sceneManifest([null]);
+    const note = (both.items[0] as unknown as { annotations: { items: { target: { selector: unknown[] } }[] }[] }).annotations[0].items[0];
+    note.target.selector = [instant, { type: 'PointSelector', x: 1, y: 2, z: 3 }];
+    expect(parseManifestV4(both, null, 'en').annotations.map((a) => a.position)).toEqual([{ x: 1, y: 2, z: 3 }]);
   });
 
   it('ignores a normal that is not numeric', () => {
