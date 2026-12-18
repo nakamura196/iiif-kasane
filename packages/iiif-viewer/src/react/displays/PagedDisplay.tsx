@@ -207,7 +207,6 @@ function StagedPage({
                 canvasHeight={ch}
                 stage={stage}
                 opacity={it.opacity}
-                showLoading={false}
               />
             ))}
         </div>
@@ -237,7 +236,7 @@ function StagedPage({
             cw > 0 &&
             ch > 0 &&
             near &&
-            paint.layers.map((it, idx) => (
+            paint.layers.map((it) => (
               <ImageLayerView
                 key={it.key}
                 layer={it.layer}
@@ -245,7 +244,6 @@ function StagedPage({
                 canvasHeight={ch}
                 stage={stage}
                 opacity={it.opacity}
-                showLoading={idx === 0}
               />
             ))}
         </div>

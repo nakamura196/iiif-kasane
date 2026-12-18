@@ -174,12 +174,54 @@ for (const profile of ['level0', 'level1'] as const) {
     const images = page.locator(`img[src^="${service}/"]`);
     await expect(images).toHaveCount(profile === 'level0' ? 4 : 1);
     for (const img of await images.all()) await expect(img).toHaveCSS('visibility', 'hidden');
+    // the display draws its own sign for the first image: no second one
+    await expect(page.getByRole('status').filter({ hasText: 'Loading image' })).toBeVisible();
+    await expect(page.locator('[data-image-loading]')).toHaveCount(0);
 
     release();
     if (profile === 'level0') for (const img of await page.locator('img[data-base-tile]').all()) await expect(img).toHaveCSS('visibility', 'visible');
     else await expect.poll(() => loadedTiles(page, service)).toBeGreaterThan(0);
   });
 }
+
+test('the second image of a Choice shows a ring in view until it has loaded, also when zoomed in', async ({ page }) => {
+  const manifest = manifestFor(`${BASE}/choice/a`, 'level1', { w: W, h: H });
+  const annotation = manifest.items[0].items[0].items[0];
+  const option = (name: string) => {
+    const service = `${BASE}/choice/${name}`;
+    return { ...annotation.body, id: `${service}/full/full/0/default.jpg`, label: { en: [name] }, service: [{ '@id': service, '@type': 'ImageService2', profile: 'level1' }] };
+  };
+  const choice = { ...manifest, items: [{ ...manifest.items[0], items: [{ ...manifest.items[0].items[0], items: [{ ...annotation, body: { type: 'Choice', items: [option('a'), option('b')] } }] }] }] };
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(`${BASE}/**`, async (route) => {
+    const url = route.request().url();
+    if (url.endsWith('/manifest.json')) return route.fulfill({ json: choice, headers: cors });
+    if (url.endsWith('/info.json')) return route.fulfill({ json: infoFor(url.slice(0, -'/info.json'.length), 'level1', [1, 2, 4], { w: W, h: H }), headers: cors });
+    if (url.startsWith(`${BASE}/choice/b/`)) await held;
+    return route.fulfill({ body: PNG, contentType: 'image/png', headers: cors });
+  });
+  await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/level1/manifest.json`)}`);
+  await expect.poll(() => loadedTiles(page, `${BASE}/choice/a`)).toBeGreaterThan(0);
+  const ring = page.locator('[data-image-loading]');
+  await expect(ring).toHaveCount(0);
+
+  // zoom in near a corner, so that the middle of the Canvas is out of view
+  const before = (await page.locator(`img[src^="${BASE}/choice/a/"]`).first().boundingBox())!;
+  await page.mouse.move(before.x + 20, before.y + 20);
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, -300);
+  await expect.poll(async () => (await page.locator(`img[src^="${BASE}/choice/a/"]`).first().boundingBox())!.width).toBeGreaterThan(before.width * 3);
+
+  await page.getByRole('combobox', { name: 'Choice' }).selectOption({ label: 'b' });
+  await expect(ring).toHaveCount(1);
+  await expect(ring).toBeInViewport({ ratio: 1 });
+  const size = (await ring.boundingBox())!;
+  expect(size.width).toBeLessThan(60);
+
+  release();
+  await expect.poll(() => loadedTiles(page, `${BASE}/choice/b`)).toBeGreaterThan(0);
+  await expect(ring).toHaveCount(0);
+});
 
 test('when the coarsest tiles of a store are missing, the finer ones still draw and no error stays', async ({ page }) => {
   await watchBroken(page);

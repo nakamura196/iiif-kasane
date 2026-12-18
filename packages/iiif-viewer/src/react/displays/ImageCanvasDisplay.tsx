@@ -293,7 +293,8 @@ function ImageBody({
                       : undefined
                   }
                   onTilesPending={it.id === base ? setPendingTiles : undefined}
-                  showLoading={false}
+                  // the overlay below stands for the base image only
+                  showLoading={it.id !== base}
                 />
               ))
             }
