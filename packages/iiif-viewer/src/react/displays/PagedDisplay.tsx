@@ -6,6 +6,7 @@ import {
   buildImageFilter,
   buildImageTransformCss,
   canvasImagesOf,
+  intersect,
   isLayerVisible,
   labelIn,
   layerItemsOf,
@@ -15,6 +16,7 @@ import {
   rawCanvasOf,
   type ContainerInfo,
   type ImageLayer,
+  type ImageRegion,
   type LayerSetting,
 } from '../../core';
 import { canvasLayersAtom, layerOrderAtom, layerSettingsAtom } from '../atoms';
@@ -22,7 +24,7 @@ import AuthPrompt from '../auth/AuthPrompt';
 import { useContentLocale, useTranslations } from '../env';
 import { flatDisplay } from './FlatDisplay';
 import { imageCanvasDisplay } from './ImageCanvasDisplay';
-import ImageLayerView, { useImageInfo } from './ImageTiles';
+import ImageLayerView, { LoadingRing, useBlankLayers, useImageInfo } from './ImageTiles';
 import { OverlayLayer } from './ImageView';
 import { storyOpenAtom } from '../overlays/storyState';
 import {
@@ -105,6 +107,58 @@ export function pagePaintOf(
   return { layers: [], staged: false, width: container.width, height: container.height, plainUrl: img.url };
 }
 
+/**
+ * The rings of a page in a strip, for its images that are not drawn yet (`areas`, in Canvas units). A page can be
+ * larger than the strip shows, so each ring goes to the middle of the part that is scrolled into view.
+ */
+function StripRings({
+  page,
+  areas,
+  canvasWidth,
+  canvasHeight,
+}: {
+  page: React.RefObject<HTMLDivElement | null>;
+  areas: ImageRegion[];
+  canvasWidth: number;
+  canvasHeight: number;
+}) {
+  // the part of the page in view, in CSS pixels from its top left
+  const [seen, setSeen] = useState<ImageRegion | null>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = page.current;
+    const strip = el?.closest<HTMLElement>('[data-iiif-strip]');
+    if (!el || !strip) return;
+    const measure = () => {
+      const p = el.getBoundingClientRect();
+      const s = strip.getBoundingClientRect();
+      setSize((v) => (v.w === p.width && v.h === p.height ? v : { w: p.width, h: p.height }));
+      setSeen(
+        intersect(
+          { x: 0, y: 0, w: p.width, h: p.height },
+          { x: s.left - p.left, y: s.top - p.top, w: strip.clientWidth, h: strip.clientHeight },
+        ),
+      );
+    };
+    measure();
+    strip.addEventListener('scroll', measure, { passive: true });
+    const ro = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
+    ro?.observe(strip);
+    ro?.observe(el);
+    return () => {
+      strip.removeEventListener('scroll', measure);
+      ro?.disconnect();
+    };
+  }, [page]);
+  if (!seen) return null;
+  const kx = size.w / canvasWidth;
+  const ky = size.h / canvasHeight;
+  return areas.map((a, i) => {
+    const r = intersect({ x: a.x * kx, y: a.y * ky, w: a.w * kx, h: a.h * ky }, seen);
+    return r && <LoadingRing key={i} left={r.x + r.w / 2} top={r.y + r.h / 2} room={Math.min(r.w, r.h)} />;
+  });
+}
+
 // A page rendered through ImageLayerView (Image API info.json + tiles, Choice, layers, rotation, auth).
 function StagedPage({
   container,
@@ -139,6 +193,7 @@ function StagedPage({
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [entered, setEntered] = useState(false);
+  const [blank, tellWait] = useBlankLayers();
   const near = !lazy || Boolean(active) || entered || typeof IntersectionObserver === 'undefined';
 
   useEffect(() => {
@@ -181,6 +236,9 @@ function StagedPage({
   if (inStrip) {
     const stageW = size.w;
     const stageH = size.h;
+    const whole = { x: 0, y: 0, w: cw, h: ch };
+    // a page turned by the reader: its images are elsewhere, so the ring stands for the page
+    const waiting = paint.layers.filter((it) => blank.has(it.key)).map((it) => (imageTransform ? whole : (it.layer.target ?? whole)));
     const stage = { scale: 1, tx: 0, ty: 0, stageW, stageH, boxW: stageW, boxH: stageH };
     return (
       <div
@@ -207,9 +265,13 @@ function StagedPage({
                 canvasHeight={ch}
                 stage={stage}
                 opacity={it.opacity}
+                onWait={(wait) => tellWait(it.key, wait)}
               />
             ))}
         </div>
+        {waiting.length > 0 && (
+          <StripRings page={box} areas={imageTransform ? waiting.slice(0, 1) : waiting} canvasWidth={cw} canvasHeight={ch} />
+        )}
       </div>
     );
   }
