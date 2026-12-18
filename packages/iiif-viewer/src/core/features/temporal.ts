@@ -1,11 +1,11 @@
-// temporal: 時間のある資料（動画・音声・時刻つきの注釈）の読み取り。React に依存しない。
+// temporal: reads resources that have a duration (video, audio, timed annotations). Does not depend on React.
 //
-// - 時間の指定: `#t=11,42` / `t=npt:10,20` / FragmentSelector を秒の範囲にする
-// - Canvas の上の時間配置: 1 つの Canvas に並ぶ画像・動画・音声・テキストを、いつ・どこに出すかにする
-// - 時刻つきのテキスト: 注釈（target が `#t=...` の TextualBody）を文字起こしの一覧にする
-// - 字幕・文字起こしのファイル: Choice に入った複数言語の字幕、rendering の文字起こし
+// - Time ranges: turns `#t=11,42` / `t=npt:10,20` / FragmentSelector into a range in seconds
+// - Placement on a Canvas: when and where the images, videos, audio and text of one Canvas are shown
+// - Timed text: turns annotations (a TextualBody whose target is `#t=...`) into a transcript list
+// - Caption and transcript files: captions in several languages inside a Choice, transcripts in rendering
 //
-// containers.ts（共有の読み取り）が拾わないものだけを、manifest の素のデータから読む。
+// Reads from the raw manifest only what containers.ts (the shared reader) does not pick up.
 
 type Json = Record<string, unknown>;
 
@@ -18,7 +18,7 @@ const num = (v: unknown): number | undefined => {
   return v != null && v !== '' && Number.isFinite(n) ? n : undefined;
 };
 
-// ---------------------------------------------------------------- 時間・領域の指定
+// ---------------------------------------------------------------- time ranges and regions
 
 export interface TimeRange {
   /** seconds */
@@ -96,7 +96,8 @@ const targetStrings = (target: unknown): string[] => {
   const out: string[] = [];
   const id = str(t.id);
   if (id) out.push(id);
-  const source = t.source;
+  // Presentation 4.0 writes `source` as a list; only its first entry is read, as for the region of an annotation
+  const source = asList(t.source)[0];
   if (typeof source === 'string') out.push(source);
   else {
     const sid = str(obj(source)?.id);
@@ -135,7 +136,7 @@ export const targetRegionOf = (target: unknown): Region | null => {
   return null;
 };
 
-// ---------------------------------------------------------------- コンテナ（Canvas / Timeline）
+// ---------------------------------------------------------------- containers (Canvas / Timeline)
 
 /** The raw container (Canvas / Timeline) of a manifest with this id. */
 export const rawContainerOf = (manifest: unknown, id: string): Json | undefined =>
@@ -148,7 +149,7 @@ const annotationsIn = (pages: unknown): Json[] =>
 
 const motivationsOf = (anno: Json): unknown[] => asList(anno.motivation);
 
-// ---------------------------------------------------------------- 時間軸の上の配置
+// ---------------------------------------------------------------- placement on the time axis
 
 export type TimelineKind = 'Image' | 'Video' | 'Audio' | 'Text';
 
@@ -474,7 +475,7 @@ export const plainText = (value: string, isHtml = false): string => {
 const hasTaggingPurpose = (purpose: unknown): boolean =>
   Array.isArray(purpose) ? purpose.includes('tagging') : purpose === 'tagging';
 
-// ---------------------------------------------------------------- 時刻つきの注釈（文字起こし）
+// ---------------------------------------------------------------- timed annotations (transcript)
 
 export interface TimedText {
   id: string;
@@ -543,7 +544,7 @@ export const timedTextsOf = (container: unknown): TimedText[] => {
   }));
 };
 
-// ---------------------------------------------------------------- 注釈で書かれた字幕（0079）
+// ---------------------------------------------------------------- captions written as annotations (0079)
 
 /** `<track kind>`: "subtitles" only when the Annotation says so and not closedCaptions too. */
 export type CaptionKind = 'captions' | 'subtitles';
@@ -597,7 +598,7 @@ export const toWebVtt = (cues: TimedText[]): string =>
     }),
   ].join('\n\n') + '\n';
 
-// ---------------------------------------------------------------- 字幕・文字起こしのファイル
+// ---------------------------------------------------------------- caption and transcript files
 
 export interface CaptionFile {
   url: string;
