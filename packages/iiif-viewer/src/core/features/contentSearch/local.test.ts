@@ -93,6 +93,19 @@ describe('searchLocalAnnotations', () => {
   it('returns nothing for an empty query', () => {
     expect(searchLocalAnnotations([{ canvasId: C1, annotations }], '  ')).toEqual([]);
   });
+
+  it('preserves temporal targets (#t=start,end) so clicks seek audio/video canvases', () => {
+    const timed = readCanvasAnnotations(C1, [
+      page([
+        anno('t1', '火災炎上中の神田方面を望む', `${C1}#t=225,251`),
+        anno('t2', '神田明神高台', `${C1}#t=498`),
+      ]),
+    ]);
+    const ms = searchLocalAnnotations([{ canvasId: C1, annotations: timed }], '神田');
+    expect(ms).toHaveLength(2);
+    expect(ms[0].time).toEqual([225, 251]);
+    expect(ms[1].time).toEqual([498, 498]);
+  });
 });
 
 describe('collectManifestAnnotations', () => {

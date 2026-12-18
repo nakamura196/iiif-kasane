@@ -170,6 +170,29 @@ describe('timedTextsOf（0103）', () => {
     const t = timedTextsOf(c);
     expect(t.map((x) => [x.text, x.start, x.end])).toEqual([['A', 10, 20], ['B', 20, 100]]);
   });
+  it('excludes tagging bodies from timed transcript text', () => {
+    const c = {
+      annotations: [
+        {
+          items: [
+            {
+              id: 'tagged',
+              motivation: 'commenting',
+              body: [
+                { type: 'TextualBody', value: '<p>神田方面の火災</p>', format: 'text/html', purpose: 'commenting' },
+                { type: 'TextualBody', value: '千代田', purpose: 'tagging' },
+                { type: 'TextualBody', value: '火災', purpose: 'tagging' },
+              ],
+              target: 'c#t=225,251',
+            },
+          ],
+        },
+      ],
+    };
+    const t = timedTextsOf(c);
+    expect(t).toHaveLength(1);
+    expect(t[0].text).toBe('神田方面の火災');
+  });
 });
 
 describe('captionFilesOf（0074）と renderingTranscriptOf（0017）', () => {
