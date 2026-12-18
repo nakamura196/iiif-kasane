@@ -142,9 +142,12 @@ export default function ImageLayerView({
   // The tiles wait until the base image has come (or failed). Servers on HTTP/1.1 take 6 requests at a
   // time, so a hundred tiles asked together hold the base image back and the picture shows late.
   const [baseSettled, setBaseSettled] = useState(false);
-  // The base image that failed last. A failed <img> shows the browser's broken-image icon until the
-  // tiles cover it, so it is hidden. (Only on failure: a slow base image is still drawn as it comes.)
-  const [brokenBase, setBrokenBase] = useState<string | null>(null);
+  // A failed <img> shows the browser's broken-image icon, and hiding it on `error` is too late: the browser
+  // can paint a frame between the failure and the event, or between the event and the next render. So the
+  // base image stays hidden until it has loaded. (A slow one is therefore not drawn part by part.)
+  // Not tied to the URL: when the base image is asked for at another width, the browser keeps drawing the
+  // one it has until the new one comes, so it stays shown.
+  const [baseShown, setBaseShown] = useState(false);
   // base tiles of a level 0 service (see `level0BaseTiles`) that failed, by key
   const [failedBaseTiles, setFailedBaseTiles] = useState<ReadonlySet<string>>(() => new Set());
   // the same, at once (several tiles can fail before the next render)
@@ -329,7 +332,8 @@ export default function ImageLayerView({
               fetchPriority="high"
               className="absolute"
               data-base-tile=""
-              style={{ ...placeOf(tile), ...(failedBaseTiles.has(key) ? { visibility: 'hidden' as const } : {}) }}
+              // hidden until it has loaded, as the base image (see `baseShown`)
+              style={{ ...placeOf(tile), ...(settledTiles.has(key) && !failedBaseTiles.has(key) ? {} : { visibility: 'hidden' as const }) }}
               onLoad={() => {
                 settleTile(key);
                 onLoaded?.();
@@ -354,13 +358,14 @@ export default function ImageLayerView({
         draggable={false}
         fetchPriority="high"
         className="absolute inset-0 w-full h-full"
-        style={brokenBase === baseSrc ? { visibility: 'hidden' } : undefined}
+        style={baseShown ? undefined : { visibility: 'hidden' }}
         onLoad={() => {
+          setBaseShown(true);
           setBaseSettled(true);
           onLoaded?.();
         }}
         onError={() => {
-          setBrokenBase(baseSrc);
+          setBaseShown(false);
           if (fullBase !== null && !retrying) {
             setRetriedBase(fullBase);
             return;

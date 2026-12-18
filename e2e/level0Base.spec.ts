@@ -158,6 +158,29 @@ test('a base image that fails while the tiles come is hidden, not shown as a bro
   expect(await broken(page)).toEqual([]);
 });
 
+// The frame with the icon comes only now and then (it depends on when the browser paints), so this looks at
+// what makes it possible: an image that has not loaded yet must not be visible.
+for (const profile of ['level0', 'level1'] as const) {
+  test(`the base image is hidden until it has loaded (${profile})`, async ({ page }) => {
+    const { service } = await serve(page, profile);
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(`${service}/**/default.jpg`, async (route) => {
+      await held;
+      await route.fallback();
+    });
+    await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/${profile}/manifest.json`)}`);
+
+    const images = page.locator(`img[src^="${service}/"]`);
+    await expect(images).toHaveCount(profile === 'level0' ? 4 : 1);
+    for (const img of await images.all()) await expect(img).toHaveCSS('visibility', 'hidden');
+
+    release();
+    if (profile === 'level0') for (const img of await page.locator('img[data-base-tile]').all()) await expect(img).toHaveCSS('visibility', 'visible');
+    else await expect.poll(() => loadedTiles(page, service)).toBeGreaterThan(0);
+  });
+}
+
 test('when the coarsest tiles of a store are missing, the finer ones still draw and no error stays', async ({ page }) => {
   await watchBroken(page);
   const { service } = await serve(page, 'level0', { coarsest: false });
