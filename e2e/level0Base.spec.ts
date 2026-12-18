@@ -55,14 +55,14 @@ const manifestFor = (service: string, profile: string) => ({
   ],
 });
 
-const infoFor = (service: string, profile: string) => ({
+const infoFor = (service: string, profile: string, scaleFactors: number[]) => ({
   '@context': 'http://iiif.io/api/image/2/context.json',
   '@id': service,
   protocol: 'http://iiif.io/api/image',
   profile: [`http://iiif.io/api/image/2/${profile}.json`],
   width: W,
   height: H,
-  tiles: [{ width: 512, scaleFactors: [1, 2, 4] }],
+  tiles: [{ width: 512, scaleFactors }],
 });
 
 // The files a static tile store has: the tiles at each scale factor, and the whole image (`full/full`).
@@ -85,13 +85,13 @@ const isCoarsest = (path: string) => {
   return x % 2048 === 0 && y % 2048 === 0 && Math.ceil(w / 4) === size;
 };
 
-async function serve(page: Page, profile: 'level0' | 'level1', { coarsest = true } = {}) {
+async function serve(page: Page, profile: 'level0' | 'level1', { coarsest = true, scaleFactors = [1, 2, 4] } = {}) {
   const service = `${BASE}/${profile}/front`;
   const asked: string[] = [];
   await page.route(`${BASE}/**`, (route) => {
     const url = route.request().url();
     if (url.endsWith('/manifest.json')) return route.fulfill({ json: manifestFor(service, profile), headers: cors });
-    if (url === `${service}/info.json`) return route.fulfill({ json: infoFor(service, profile), headers: cors });
+    if (url === `${service}/info.json`) return route.fulfill({ json: infoFor(service, profile, scaleFactors), headers: cors });
     if (url.startsWith(`${service}/`)) {
       const path = url.slice(service.length + 1);
       asked.push(path);
@@ -172,4 +172,12 @@ test('when the coarsest tiles of a store are missing, the finer ones still draw 
   await page.waitForTimeout(1500);
   await expect(page.getByText('Could not load the image')).toHaveCount(0);
   expect(await broken(page)).toEqual([]);
+});
+
+test('when the only tiles of a store are missing, the error is shown', async ({ page }) => {
+  const { service } = await serve(page, 'level0', { coarsest: false, scaleFactors: [4] });
+  await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/level0/manifest.json`)}`);
+
+  await expect(page.getByText('Could not load the image')).toBeVisible();
+  expect(await loadedTiles(page, service)).toBe(0);
 });

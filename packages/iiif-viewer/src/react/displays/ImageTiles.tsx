@@ -237,8 +237,14 @@ export default function ImageLayerView({
 
   // tiles for what is visible now
   let tiles: ReturnType<typeof tilesForView> = [];
-  const scheme = tileSchemeOf(info);
+  const declared = tileSchemeOf(info);
   const baseTileKeys = baseTiles?.map((tile) => `${tile.key}:${epoch}`) ?? [];
+  // The store lacks its coarsest tiles (all of them failed): take the view from the finer factors instead.
+  // Otherwise a small view, for which the coarsest factor is sharp enough, would ask for nothing more and
+  // stay empty. With a single factor there is nothing finer, and the error stays.
+  const coarsestMissing = baseTileKeys.length > 0 && baseTileKeys.every((k) => failedBaseTiles.has(k));
+  const finer = coarsestMissing && declared ? declared.scaleFactors.filter((f) => f < Math.max(...declared.scaleFactors)) : [];
+  const scheme = declared && finer.length > 0 ? { ...declared, scaleFactors: finer } : declared;
   const baseReady = baseTiles ? baseTileKeys.every((k) => settledTiles.has(k)) : baseSettled;
   if (scheme && baseReady && stage.boxW > 0 && stage.stageW > 0) {
     const toCanvas = canvasWidth / stage.stageW;
