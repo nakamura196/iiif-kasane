@@ -68,6 +68,12 @@ describe('target', () => {
     expect(targetTimeOf(t)).toEqual({ start: 3, end: 4 });
     expect(targetTimeOf({ type: 'SpecificResource', source: 'x', selector: { type: 'PointSelector', instant: 7 } })).toEqual({ start: 7 });
   });
+  it('reads the fragment of a source written as a list (Presentation 4.0)', () => {
+    const t = { type: 'SpecificResource', source: [{ id: 'https://e.org/c#xywh=1,2,3,4&t=10,20', type: 'Canvas' }] };
+    expect(targetTimeOf(t)).toEqual({ start: 10, end: 20 });
+    expect(targetRegionOf(t)).toEqual({ x: 1, y: 2, w: 3, h: 4 });
+    expect(targetTimeOf({ type: 'SpecificResource', source: ['https://e.org/c#t=5'] })).toEqual({ start: 5 });
+  });
   it('領域', () => {
     expect(parseRegionFragment('#xywh=pixel:1,2,3,4')).toEqual({ x: 1, y: 2, w: 3, h: 4 });
     expect(targetRegionOf('https://e.org/c#xywh=10,20,30,40&t=0,1')).toEqual({ x: 10, y: 20, w: 30, h: 40 });
