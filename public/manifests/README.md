@@ -34,6 +34,9 @@ v4 form directly (Scene, PointSelector / WKTSelector, PerspectiveCamera).
 - `youtube-tutorials/` - YouTube の動画を IIIF の Video として参照する例。`collection.json` に日本語版・英語版のマニフェスト 2 件、各 4 本（IIIF Kasane の使い方動画、作成は中村 覚）。
   字幕は動画を作ったときの WebVTT を複製した。YouTube 側は限定公開
 
+- `sample-manifest-multi-target.json` - Annotations whose `target` is a list: one on three Canvases (the library stamps) and one with two places
+  on the same Canvas (the lanterns). Images from the IIIF Cookbook (recipe 0009), originally from Gallica
+
 ## Adding New Manifests
 
 To add a new manifest:

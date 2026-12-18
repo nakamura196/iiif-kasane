@@ -5,6 +5,7 @@
 // The whole graph is never drawn at once: `visibleSubgraph` gives the start (a root and what touches it) and
 // whatever the reader has expanded, and `layoutGraph` places those nodes on rings around the root.
 
+import { regionIdsOf } from '../regions';
 import { localizedString } from './annotationBody';
 import type { AnnotationResource } from './annotationResources';
 import { wikidataIdOf } from './wikidataLabel';
@@ -42,6 +43,8 @@ export interface GraphItem {
   label?: string;
   number?: number;
   regionId?: string;
+  /** The further targets of the annotation: it is linked to the region of each. */
+  moreTargets?: { regionId?: string }[];
   resources?: AnnotationResource[];
 }
 
@@ -110,14 +113,14 @@ export const buildAnnotationGraph = (
       annotationId: item.id,
       ...(item.number !== undefined ? { number: item.number } : {}),
     });
-    if (item.regionId) {
-      const rid = regionNodeId(item.regionId);
-      if (!nodes.has(rid)) nodes.set(rid, { id: rid, kind: 'region', label: item.regionId });
+    const regionIds = regionIdsOf(item);
+    for (const regionId of regionIds) {
+      const rid = regionNodeId(regionId);
+      if (!nodes.has(rid)) nodes.set(rid, { id: rid, kind: 'region', label: regionId });
       link(aid, rid);
       if (object) link(rid, OBJECT_NODE_ID);
-    } else if (object) {
-      link(aid, OBJECT_NODE_ID);
     }
+    if (regionIds.length === 0 && object) link(aid, OBJECT_NODE_ID);
     for (const r of item.resources ?? []) {
       const label = resourceLabel(r, locale);
       const xid = resourceKey(r, label);
@@ -137,7 +140,8 @@ export const buildAnnotationGraph = (
 };
 
 /** Whether an annotation has something to show besides the whole item: a region or a resource. */
-export const hasConnections = (item: GraphItem): boolean => !!item.regionId || (item.resources?.length ?? 0) > 0;
+export const hasConnections = (item: GraphItem): boolean =>
+  regionIdsOf(item).length > 0 || (item.resources?.length ?? 0) > 0;
 
 export interface VisibleGraph {
   nodes: GraphNode[];
@@ -457,7 +461,8 @@ const separateLabels = (nodes: PlacedNode[], rootId: string, anchored?: Readonly
  * An annotation with related resources only (Wikidata, references) keeps the plain selection too:
  * its resources are already shown on its card.
  */
-export const opensDetail = (item: GraphItem & { hitId?: string }): boolean => !item.hitId && !!item.regionId;
+export const opensDetail = (item: GraphItem & { hitId?: string }): boolean =>
+  !item.hitId && regionIdsOf(item).length > 0;
 
 /** How many annotations touch a node (for a region: the annotations on it). */
 export const annotationsTouching = (graph: AnnotationGraph, nodeId: string): number =>

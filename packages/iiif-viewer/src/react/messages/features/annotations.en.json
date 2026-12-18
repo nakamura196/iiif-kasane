@@ -6,6 +6,7 @@
     "canvasAnnotationsEmpty": "There are no annotations on this page",
     "canvasAnnotationsCount": "{count}",
     "canvasAnnotationsAbout": "About the whole image",
+    "canvasAnnotationsOtherTargets": "Also on:",
     "canvasAnnotationsLayer": "On layer: {label}",
     "canvasAnnotationsOpen": "Open link",
     "canvasAnnotationsCanvasLink": "Link to another page of this item",

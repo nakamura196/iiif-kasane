@@ -1,0 +1,310 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target.json",
+  "type": "Manifest",
+  "label": {
+    "ja": [
+      "『黄金虫』（1926 年）: 複数の場所を指す注釈"
+    ],
+    "en": [
+      "Le Scarabée d’or (1926): annotations with several targets"
+    ]
+  },
+  "summary": {
+    "ja": [
+      "1 件の注釈が複数の場所を指す見本です。蔵書印の注釈は 3 つのページを、ランタンの注釈は同じページの 2 か所を指します。"
+    ],
+    "en": [
+      "A sample of annotations that point at several places. The one on the stamps has targets on three pages, and the one on the lanterns has two on the same page."
+    ]
+  },
+  "requiredStatement": {
+    "label": {
+      "ja": [
+        "画像"
+      ],
+      "en": [
+        "Images"
+      ]
+    },
+    "value": {
+      "ja": [
+        "Gallica（フランス国立図書館）ark:/12148/bpt6k1526005v、IIIF Cookbook（レシピ 0009）の画像サーバから"
+      ],
+      "en": [
+        "Gallica (Bibliothèque nationale de France) ark:/12148/bpt6k1526005v, from the image server of the IIIF Cookbook (recipe 0009)"
+      ]
+    }
+  },
+  "homepage": [
+    {
+      "id": "https://gallica.bnf.fr/ark:/12148/bpt6k1526005v",
+      "type": "Text",
+      "label": {
+        "en": [
+          "Gallica"
+        ]
+      },
+      "format": "text/html"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "口絵"
+        ],
+        "en": [
+          "Frontispiece"
+        ]
+      },
+      "width": 3186,
+      "height": 4612,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece/image",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://iiif.io/api/image/3.0/example/reference/59d09e6773341f28ea166e9f3c1e674f-gallica_ark_12148_bpt6k1526005v_f19/full/max/0/default.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 3186,
+                "height": 4612,
+                "service": [
+                  {
+                    "id": "https://iiif.io/api/image/3.0/example/reference/59d09e6773341f28ea166e9f3c1e674f-gallica_ark_12148_bpt6k1526005v_f19",
+                    "type": "ImageService3",
+                    "profile": "level1"
+                  }
+                ]
+              },
+              "target": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece/annotations",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/annotation/stamps",
+              "type": "Annotation",
+              "motivation": "commenting",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "type": "TextualBody",
+                    "value": "フランス国立図書館の赤い蔵書印。3 つのページに押されています。",
+                    "language": "ja",
+                    "format": "text/plain"
+                  },
+                  {
+                    "type": "TextualBody",
+                    "value": "Red stamps of the Bibliothèque nationale, on three pages.",
+                    "language": "en",
+                    "format": "text/plain"
+                  }
+                ]
+              },
+              "target": [
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece#xywh=1680,3685,165,205",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title#xywh=230,1518,512,504",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate#xywh=1497,2030,160,218"
+              ]
+            },
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/annotation/lanterns",
+              "type": "Annotation",
+              "motivation": "commenting",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "type": "TextualBody",
+                    "value": "口絵の 2 つのランタン。",
+                    "language": "ja",
+                    "format": "text/plain"
+                  },
+                  {
+                    "type": "TextualBody",
+                    "value": "The two lanterns of the frontispiece.",
+                    "language": "en",
+                    "format": "text/plain"
+                  }
+                ]
+              },
+              "target": [
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece#xywh=1510,1345,120,182",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece#xywh=1945,2490,140,200"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "標題紙"
+        ],
+        "en": [
+          "Title page"
+        ]
+      },
+      "width": 3204,
+      "height": 4613,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title/image",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://iiif.io/api/image/3.0/example/reference/59d09e6773341f28ea166e9f3c1e674f-gallica_ark_12148_bpt6k1526005v_f20/full/max/0/default.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 3204,
+                "height": 4613,
+                "service": [
+                  {
+                    "id": "https://iiif.io/api/image/3.0/example/reference/59d09e6773341f28ea166e9f3c1e674f-gallica_ark_12148_bpt6k1526005v_f20",
+                    "type": "ImageService3",
+                    "profile": "level1"
+                  }
+                ]
+              },
+              "target": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title/annotations",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/annotation/stamps",
+              "type": "Annotation",
+              "motivation": "commenting",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "type": "TextualBody",
+                    "value": "フランス国立図書館の赤い蔵書印。3 つのページに押されています。",
+                    "language": "ja",
+                    "format": "text/plain"
+                  },
+                  {
+                    "type": "TextualBody",
+                    "value": "Red stamps of the Bibliothèque nationale, on three pages.",
+                    "language": "en",
+                    "format": "text/plain"
+                  }
+                ]
+              },
+              "target": [
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece#xywh=1680,3685,165,205",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title#xywh=230,1518,512,504",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate#xywh=1497,2030,160,218"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate",
+      "type": "Canvas",
+      "label": {
+        "ja": [
+          "書票のページ"
+        ],
+        "en": [
+          "Bookplate"
+        ]
+      },
+      "width": 3198,
+      "height": 4632,
+      "items": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate/image",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "id": "https://iiif.io/api/image/3.0/example/reference/59d09e6773341f28ea166e9f3c1e674f-gallica_ark_12148_bpt6k1526005v_f22/full/max/0/default.jpg",
+                "type": "Image",
+                "format": "image/jpeg",
+                "width": 3198,
+                "height": 4632,
+                "service": [
+                  {
+                    "id": "https://iiif.io/api/image/3.0/example/reference/59d09e6773341f28ea166e9f3c1e674f-gallica_ark_12148_bpt6k1526005v_f22",
+                    "type": "ImageService3",
+                    "profile": "level1"
+                  }
+                ]
+              },
+              "target": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate"
+            }
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate/annotations",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/annotation/stamps",
+              "type": "Annotation",
+              "motivation": "commenting",
+              "body": {
+                "type": "Choice",
+                "items": [
+                  {
+                    "type": "TextualBody",
+                    "value": "フランス国立図書館の赤い蔵書印。3 つのページに押されています。",
+                    "language": "ja",
+                    "format": "text/plain"
+                  },
+                  {
+                    "type": "TextualBody",
+                    "value": "Red stamps of the Bibliothèque nationale, on three pages.",
+                    "language": "en",
+                    "format": "text/plain"
+                  }
+                ]
+              },
+              "target": [
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/frontispiece#xywh=1680,3685,165,205",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/title#xywh=230,1518,512,504",
+                "https://kasane.ldas.jp/manifests/sample-manifest-multi-target/canvas/bookplate#xywh=1497,2030,160,218"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

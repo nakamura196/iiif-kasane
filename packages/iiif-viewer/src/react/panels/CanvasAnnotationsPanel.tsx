@@ -1,6 +1,6 @@
 'use client';
 
-import { useAtom, useSetAtom } from 'jotai';
+import { useAtom, useSetAtom, useStore } from 'jotai';
 import { useDeferredValue, useEffect, useEffectEvent, useMemo, useRef } from 'react';
 import {
   annotationSourcesOf,
@@ -19,6 +19,7 @@ import {
   opensDetail,
   type AnnotationGraph,
   isAnnotationAt,
+  marksOfAnnotation,
   rawCanvasOf,
   labelIn,
   pickBodies,
@@ -34,6 +35,7 @@ import {
   canvasAnnotationKindsAtom,
   canvasAnnotationQueryAtom,
   canvasAnnotationTagsAtom,
+  carriedSelectionAtom,
   selectedCanvasAnnotationAtom,
 } from '../overlays/canvasAnnotationState';
 import { navRequestAtom, nextSeq } from '../displays/structureState';
@@ -54,6 +56,9 @@ import type { Panel, PanelContext } from './types';
 // Show tag chips up to this number, most frequent first (the rest open with "Show all"), so tags with scattered values do not fill the panel
 const TAG_LIMIT = 20;
 
+// Of an annotation with many times, a card names this many and counts the rest (the notes are on one line)
+const TIME_LIMIT = 2;
+
 // The small notes on the right of a card's heading (kind, unit, layer, time)
 function useItemMeta(annotation: CanvasAnnotation) {
   const t = useTranslations('Info');
@@ -65,17 +70,15 @@ function useItemMeta(annotation: CanvasAnnotation) {
   const notes: string[] = [];
   if (motivation && motivation !== 'commenting')
     notes.push(kindLabel(motivation));
-  if (annotation.region.type === 'canvas') notes.push(t('canvasAnnotationsAbout'));
+  const marks = marksOfAnnotation(annotation);
+  if (marks.every((m) => m.region.type === 'canvas')) notes.push(t('canvasAnnotationsAbout'));
   if (annotation.granularity) notes.push(granularityLabel(annotation.granularity));
   if (annotation.layer)
     notes.push(t('canvasAnnotationsLayer', { label: labelIn(annotation.layer.label, locale) || annotation.layer.id }));
-  if (annotation.time)
-    notes.push(
-      fmt(annotation.time.start) +
-        (annotation.time.end !== undefined && fmt(annotation.time.end) !== fmt(annotation.time.start)
-          ? `–${fmt(annotation.time.end)}`
-          : ''),
-    );
+  const times = marks.flatMap((m) => m.time ?? []);
+  for (const { start, end } of times.slice(0, TIME_LIMIT))
+    notes.push(fmt(start) + (end !== undefined && fmt(end) !== fmt(start) ? `–${fmt(end)}` : ''));
+  if (times.length > TIME_LIMIT) notes.push(`+${times.length - TIME_LIMIT}`);
   return notes.length > 0 ? notes.map((n, i) => <span key={i} className="tabular-nums">{n}</span>) : undefined;
 }
 
@@ -92,6 +95,39 @@ function ItemBodies({ annotation, canvasLabels }: { annotation: CanvasAnnotation
   );
 }
 
+// The pages of the annotation's other targets, as links that go there (choosing the card does not turn the page)
+function OtherPages({
+  annotation,
+  canvasLabels,
+  onOpenPage,
+}: {
+  annotation: CanvasAnnotation;
+  canvasLabels: Map<string, string>;
+  onOpenPage: (annotation: CanvasAnnotation, canvasId: string) => void;
+}) {
+  const t = useTranslations('Info');
+  const pages = [...new Set(annotation.otherTargets?.map((o) => o.canvasId))].filter((id) => canvasLabels.has(id));
+  if (pages.length === 0) return null;
+  return (
+    <p className="flex flex-wrap gap-x-2 text-xs" data-other-targets>
+      <span className="text-gray-500 dark:text-gray-300">{t('canvasAnnotationsOtherTargets')}</span>
+      {pages.map((id) => (
+        <button
+          key={id}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation(); // the card under it would be chosen or let go
+            onOpenPage(annotation, id);
+          }}
+          className="text-left text-[var(--ds-primary)] hover:underline"
+        >
+          {canvasLabels.get(id)}
+        </button>
+      ))}
+    </p>
+  );
+}
+
 function Item({
   annotation,
   number,
@@ -100,7 +136,9 @@ function Item({
   canvasLabels,
   bodyStyle,
   playing,
+  onOpenPage,
 }: {
+  onOpenPage: (annotation: CanvasAnnotation, canvasId: string) => void;
   bodyStyle?: StyleDeclarations;
   annotation: CanvasAnnotation;
   /** The same number as the annotation's mark on the image. */
@@ -126,6 +164,7 @@ function Item({
       bodyClassName={bodyStyle?.color ? '[&_*]:!text-inherit' : ''}
     >
       <ItemBodies annotation={annotation} canvasLabels={canvasLabels} />
+      <OtherPages annotation={annotation} canvasLabels={canvasLabels} onOpenPage={onOpenPage} />
       <AnnotationResources resources={annotation.resources} />
     </AnnotationCardFrame>
   );
@@ -140,7 +179,9 @@ function ItemDetail({
   graph,
   onBack,
   onSelectAnnotation,
+  onOpenPage,
 }: {
+  onOpenPage: (annotation: CanvasAnnotation, canvasId: string) => void;
   annotation: CanvasAnnotation;
   number?: number;
   canvasLabels: Map<string, string>;
@@ -165,6 +206,7 @@ function ItemDetail({
       onSelectAnnotation={onSelectAnnotation}
     >
       <ItemBodies annotation={annotation} canvasLabels={canvasLabels} />
+      <OtherPages annotation={annotation} canvasLabels={canvasLabels} onOpenPage={onOpenPage} />
     </AnnotationDetail>
   );
 }
@@ -213,12 +255,15 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
   );
   const filtering = terms.length > 0 || tags.length > 0;
   const { currentTime, seek } = usePlayback();
-  const timed = annotations.some((a) => a.time);
+  const timed = annotations.some((a) => marksOfAnnotation(a).some((m) => m.time));
 
-  // clear the selection when the Canvas changes
+  // clear the selection when the Canvas changes, unless a card's link to its other target led here
+  const store = useStore();
   useEffect(() => {
-    setSelected(null);
-  }, [container?.id, setSelected]);
+    const carried = store.get(carriedSelectionAtom);
+    store.set(carriedSelectionAtom, null);
+    setSelected(carried && carried.canvasId === container?.id ? carried.id : null);
+  }, [container?.id, setSelected, store]);
 
   const canvasLabels = useMemo(() => {
     const m = new Map<string, string>();
@@ -287,17 +332,36 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
   const choose = (a: CanvasAnnotation, isSelected: boolean) => {
     // an annotation on a moment of a video or audio: go there, so that its frame is shown
     // (a little past the start: a seek may land a hair before the asked position)
-    if (a.time && !isSelected) seek(a.time.start + 0.01);
+    const time = marksOfAnnotation(a).find((m) => m.time)?.time;
+    if (time && !isSelected) seek(time.start + 0.01);
     if (focusOnSelect && !isSelected && container) {
       // all the marks of a search hit (one annotation otherwise), so that every word of the hit is in view
       const box = focusBoxOf(
-        annotationsOfSelection(all, selectionKeyOf(a)).map((m) => m.region),
+        annotationsOfSelection(all, selectionKeyOf(a)).flatMap(marksOfAnnotation).map((m) => m.region),
         { width: container.width ?? 0, height: container.height ?? 0 },
       );
       // the chosen annotation is marked on the image already: no second box around the wider part shown
       if (box) setRequest({ seq: nextSeq(), target: { canvasId: container.id, xywh: box }, highlight: false });
     }
     setSelected(isSelected ? null : selectionKeyOf(a));
+  };
+
+  // The link to the page of another target: go to its place there, with the annotation still chosen
+  const openPage = (a: CanvasAnnotation, canvasId: string) => {
+    const targets = (a.otherTargets ?? []).filter((o) => o.canvasId === canvasId);
+    const page = containersOf(manifest).find((c) => c.id === canvasId);
+    const xywh = focusBoxOf(
+      targets.map((o) => o.region),
+      { width: page?.width ?? 0, height: page?.height ?? 0 },
+    );
+    const time = targets.find((o) => o.time)?.time;
+    store.set(carriedSelectionAtom, { canvasId, id: selectionKeyOf(a) });
+    setRequest({
+      seq: nextSeq(),
+      // a little past the start, as in `choose`
+      target: { canvasId, ...(xywh ? { xywh } : {}), ...(time ? { t: [time.start + 0.01, time.end] } : {}) },
+      highlight: false,
+    });
   };
 
   const chooseById = (id: string) => {
@@ -322,6 +386,7 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
               label: labelIn(a.title, locale) || undefined,
               number: numbers?.get(a.id),
               regionId: a.regionId,
+              moreTargets: a.moreTargets,
               resources: a.resources,
             })),
             manifest ? { id: manifest.id, label: labelIn(manifest.label, locale) || undefined } : undefined,
@@ -352,6 +417,7 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
             graph={graph}
             onBack={back}
             onSelectAnnotation={chooseById}
+            onOpenPage={openPage}
           />
         </div>
       ) : null}
@@ -447,7 +513,8 @@ export function CanvasAnnotationsPanelBody({ container, manifest }: PanelContext
                           number={numbers?.get(a.id)}
                           selected={isSelected}
                           onSelect={() => choose(a, isSelected)}
-                          playing={timed && !!a.time && isAnnotationAt(a, currentTime)}
+                          playing={timed && marksOfAnnotation(a).some((m) => m.time && isAnnotationAt(m, currentTime))}
+                          onOpenPage={openPage}
                           canvasLabels={canvasLabels}
                           bodyStyle={styleOf(a).body}
                         />

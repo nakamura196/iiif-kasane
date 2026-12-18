@@ -1,13 +1,14 @@
 'use client';
 
 import { useAtom, useSetAtom } from 'jotai';
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent, useRef } from 'react';
 import {
   articleBodiesOf,
   articleSandbox,
   labelIn,
   chapterLabel,
   openingStep,
+  stepOfSelection,
   sanitizeAnnotationHtml,
   stepText,
   stepArrows,
@@ -67,7 +68,7 @@ const summaryOf = (step: StoryStep, locale: string): string => {
 
 // ストーリー（ガイドツアー）: 説明の注釈を順に送り、その領域に寄って本文を読む。読み取りは core/features/story.ts。
 // 本文は絵の上の札（StoryOverlay）にも出る。自動再生の時計はこのタブが持つ（Viewer に 1 つだけ開くため）。
-function StoryPanel({ manifest }: PanelContext) {
+function StoryPanel({ manifest, container }: PanelContext) {
   const t = useTranslations('Story');
   const { story, at, total, go, setIndex, sizes, locale } = useStory(manifest);
   const [selected, setSelected] = useAtom(selectedCanvasAnnotationAtom);
@@ -89,11 +90,13 @@ function StoryPanel({ manifest }: PanelContext) {
   }, [setOpen, setPlaying]);
 
   // a mark chosen on the picture: follow it when it is a step (no move)
-  useEffect(() => {
-    if (!story || !selected) return;
-    const i = story.steps.findIndex((s) => s.id === selected);
+  const follow = useEffectEvent((id: string) => {
+    const i = story ? stepOfSelection(story, id, at, container?.id) : -1;
     if (i >= 0) setIndex(i);
-  }, [selected, story, setIndex]);
+  });
+  useEffect(() => {
+    if (story && selected) follow(selected);
+  }, [selected, story]);
 
   // On opening the tab, move to the step it shows ("1 / 31" must show scene 1, not the whole picture).
   // Only once per opening; later moves come from the buttons or a chosen mark.
@@ -222,7 +225,7 @@ function StepList({
   label: (n: number) => string;
 }) {
   const item = (i: number, indent: boolean) => (
-    <li key={story.steps[i].id} ref={i === at ? currentRef : undefined}>
+    <li key={i} ref={i === at ? currentRef : undefined}>
       <button
         type="button"
         onClick={() => onGo(i)}
@@ -242,7 +245,7 @@ function StepList({
   return (
     <ol className="space-y-2">
       {story.chapters.map((c) => (
-        <li key={c.id}>
+        <li key={`${c.id}|${c.steps[0]}`}>
           {c.headStep === undefined && chapterLabel(c, locale) ? (
             <p className="text-xs font-medium text-[var(--ds-fg)] opacity-70 px-2">{chapterLabel(c, locale)}</p>
           ) : null}

@@ -562,6 +562,17 @@ export [type] interface AnnotationTag {
     key?: string;
     value: string;
 }
+export [type] interface AnnotationTargetPart {
+    region: AnnotationRegion;
+    time?: AnnotationTime;
+    regionId?: string;
+    targetClasses?: string[];
+}
+export [type] interface AnnotationTime {
+    start: number;
+    end?: number;
+    instant?: true;
+}
 export [type] interface AnnotationV4 {
     id: string;
     type: 'Annotation';
@@ -662,6 +673,10 @@ export [type] interface CanvasAnnotation extends AnnotationStyleSource {
     motivations: string[];
     title?: unknown;
     region: AnnotationRegion;
+    moreTargets?: AnnotationTargetPart[];
+    otherTargets?: (AnnotationTargetPart & {
+        canvasId: string;
+    })[];
     bodies: AnnotationBodyItem[];
     resources?: AnnotationResource[];
     collection?: AnnotationCollectionRef;
@@ -670,11 +685,7 @@ export [type] interface CanvasAnnotation extends AnnotationStyleSource {
         id: string;
         label?: unknown;
     };
-    time?: {
-        start: number;
-        end?: number;
-        instant?: true;
-    };
+    time?: AnnotationTime;
     granularity?: string;
     hitId?: string;
     regionId?: string;
@@ -1076,6 +1087,9 @@ export [type] interface GraphItem {
     label?: string;
     number?: number;
     regionId?: string;
+    moreTargets?: {
+        regionId?: string;
+    }[];
     resources?: AnnotationResource[];
 }
 export [type] interface GraphNode {
@@ -1576,6 +1590,9 @@ export [type] interface RegionGroup<T extends Regional = Regional> {
 export [type] interface Regional {
     id: string;
     regionId?: string;
+    moreTargets?: {
+        regionId?: string;
+    }[];
 }
 export [type] interface RenderingTranscript {
     url: string;
@@ -2148,6 +2165,7 @@ export [value] manifestThumbnailOf: (raw: unknown, height?: number) => string | 
 export [value] mapBoundsOf: (places: MapPlace[]) => [number, number, number, number] | undefined
 export [value] mapPlacesOf: (resource: unknown, locale: string) => MapPlace[]
 export [value] mapViewParams: (v: GeorefMapView) => Partial<Record<"annotations" | "autoRotateOnSelect" | "canvas" | "centerX" | "centerY" | "clustering" | "id" | "license" | "mapLat" | "mapLng" | "mapZoom" | "rotation" | "search" | "zoom", null | string>>
+export [value] marksOfAnnotation: (a: CanvasAnnotation) => CanvasAnnotation[]
 export [value] maskToPolygon: (mask: ArrayLike<number>, w: number, h: number, eps?: number) => XY[] | null
 export [value] matchLanguage: (tag: string, candidates: readonly string[]) => string | undefined
 export [value] matchTarget: (targets: (CanvasTarget & { manifestUrl?: string | undefined; })[], containers: ContainerInfo[]) => (CanvasTarget & { index: number; }) | null
@@ -2255,6 +2273,7 @@ export [value] readingOrder: <T extends LineDetection>(lines: T[]) => ReadingOrd
 export [value] readingTime: (step: StoryStep, locale: string) => number
 export [value] recentManifests: (start: Json, fetchJson: FetchJson, props?: { maxItems?: number | undefined; maxPages?: number | undefined; }) => Promise<ManifestRef[]>
 export [value] regionBoxPercent: (region: AnnotationRegion, canvasW: number, canvasH: number) => PercentBox | null
+export [value] regionIdsOf: (a: Omit<Regional, "id">) => string[]
 export [value] regionInView: (region: ImageRegion, view: { x: number; y: number; w: number; h: number; }) => boolean
 export [value] regionNodeId: (regionId: string) => string
 export [value] regionOf: (id: string) => Region | undefined
@@ -2329,6 +2348,7 @@ export [value] startOf: (manifest: unknown, containers: ContainerInfo[]) => Star
 export [value] stepArrows: (direction: ViewingDirection) => StepArrows
 export [value] stepAt: (scroll: StoryScroll, x: number) => null | number
 export [value] stepInName: (url: string) => null | number
+export [value] stepOfSelection: (story: Story, selected: string, index: number, canvasId?: string | undefined) => number
 export [value] stepRotation: (current: number, delta: number) => number
 export [value] stepTarget: (step: StoryStep, canvasSize?: undefined | { width?: number | undefined; height?: number | undefined; }) => CanvasTarget
 export [value] stepText: (step: StoryStep, locale: string) => { heading?: string | undefined; bodies: AnnotationBodyItem[]; }

@@ -251,6 +251,16 @@ export function openingStep(story: Story, index: number, selected: string | null
   return story.steps[at].id === selected ? null : at;
 }
 
+/**
+ * The step a chosen annotation stands for, or -1. An annotation with targets on several Canvases is a step on each
+ * of them, all with its id: the current step stays when it is one of them, then the one on the shown Canvas is taken.
+ */
+export function stepOfSelection(story: Story, selected: string, index: number, canvasId?: string): number {
+  if (story.steps[index]?.id === selected) return index;
+  const here = story.steps.findIndex((s) => s.id === selected && s.canvasId === canvasId);
+  return here >= 0 ? here : story.steps.findIndex((s) => s.id === selected);
+}
+
 // ---- a long scroll -----------------------------------------------------------
 
 /** A story told along one long horizontal picture (a handscroll): the strip and the sideways slide use it. */

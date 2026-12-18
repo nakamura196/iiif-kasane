@@ -7,6 +7,7 @@ import {
   annotationSourcesOf,
   annotationStyles,
   fallbackStyleOf,
+  marksOfAnnotation,
   paletteOrderOf,
   parseAnnotationCss,
   type AnnotationStyles,
@@ -174,7 +175,7 @@ export function useCanvasAnnotations(
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sheetKey]);
-  const order = useMemo(() => paletteOrderOf(annotations), [annotations]);
+  const order = useMemo(() => paletteOrderOf(annotations.flatMap(marksOfAnnotation)), [annotations]);
   const styleOf = useCallback(
     (a: CanvasAnnotation) => {
       const own = annotationStyles(a, sheets);

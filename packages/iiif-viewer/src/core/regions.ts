@@ -7,7 +7,14 @@
 export interface Regional {
   id: string;
   regionId?: string;
+  /** The further targets of an annotation that has several (see `CanvasAnnotation.moreTargets`). */
+  moreTargets?: { regionId?: string }[];
 }
+
+/** The shared regions an annotation is on, one per target that has one. */
+export const regionIdsOf = (a: Omit<Regional, 'id'>): string[] => [
+  ...new Set([a.regionId, ...(a.moreTargets ?? []).map((t) => t.regionId)].filter((id): id is string => !!id)),
+];
 
 export interface RegionGroup<T extends Regional = Regional> {
   // regionId when shared, otherwise the lone annotation's id.
@@ -16,19 +23,27 @@ export interface RegionGroup<T extends Regional = Regional> {
   annotations: T[];
 }
 
+// An annotation on several shared regions joins the annotations of all of them into one group.
 export const groupByRegion = <T extends Regional>(annotations: T[]): RegionGroup<T>[] => {
-  const groups: RegionGroup<T>[] = [];
+  const groups = new Set<RegionGroup<T>>();
   const byRegion = new Map<string, RegionGroup<T>>();
-  for (const annotation of annotations) {
-    const regionId = annotation.regionId;
-    const existing = regionId ? byRegion.get(regionId) : undefined;
-    if (existing) {
-      existing.annotations.push(annotation);
-      continue;
+  const place = new Map<T, number>();
+  annotations.forEach((annotation, i) => {
+    const ids = annotation.moreTargets ? regionIdsOf(annotation) : annotation.regionId ? [annotation.regionId] : [];
+    const found = new Set(ids.map((id) => byRegion.get(id)).filter((g): g is RegionGroup<T> => !!g));
+    // the earliest of the groups takes in the others
+    const [first, ...rest] = found.size > 1 ? [...groups].filter((g) => found.has(g)) : found;
+    const group = first ?? { key: annotation.regionId ?? annotation.id, annotations: [] };
+    for (const other of rest) {
+      group.annotations.push(...other.annotations);
+      groups.delete(other);
+      for (const [id, g] of byRegion) if (g === other) byRegion.set(id, group);
     }
-    const group: RegionGroup<T> = { key: regionId ?? annotation.id, annotations: [annotation] };
-    groups.push(group);
-    if (regionId) byRegion.set(regionId, group);
-  }
-  return groups;
+    group.annotations.push(annotation);
+    place.set(annotation, i);
+    if (rest.length > 0) group.annotations.sort((a, b) => place.get(a)! - place.get(b)!);
+    groups.add(group);
+    for (const id of ids) byRegion.set(id, group);
+  });
+  return [...groups];
 };

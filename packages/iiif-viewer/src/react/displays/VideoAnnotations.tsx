@@ -5,6 +5,7 @@ import { useAtom, useAtomValue } from 'jotai';
 import {
   annotationPlainText,
   isAnnotationAt,
+  marksOfAnnotation,
   pointPercent,
   regionBoxPercent,
   type CanvasAnnotation,
@@ -32,7 +33,11 @@ export default function VideoAnnotations({ container }: { container: ContainerIn
   const height = container.height ?? 0;
 
   const placed = useMemo(
-    () => annotations.filter((a) => a.region.type !== 'canvas' && !a.layer && !a.painted),
+    () =>
+      annotations
+        .flatMap(marksOfAnnotation) // one frame per target, each at its own time
+        .filter((a) => a.region.type !== 'canvas' && !a.layer && !a.painted)
+        .map((annotation, i) => ({ annotation, key: String(i) })),
     [annotations],
   );
 
@@ -45,7 +50,7 @@ export default function VideoAnnotations({ container }: { container: ContainerIn
     let frame = 0;
     const tick = () => {
       const t = el?.currentTime ?? currentTime;
-      const key = placed.filter((a) => isAnnotationAt(a, t)).map((a) => a.id).join('\n');
+      const key = placed.filter((p) => isAnnotationAt(p.annotation, t)).map((p) => p.key).join('\n');
       setShown((prev) => (prev === key ? prev : key));
       if (el && !el.paused) frame = requestAnimationFrame(tick);
     };
@@ -55,13 +60,13 @@ export default function VideoAnnotations({ container }: { container: ContainerIn
 
   if (placed.length === 0 || !(width > 0) || !(height > 0)) return null;
   const visible = new Set(shown ? shown.split('\n') : []);
-  const drawn = placed.filter((a) => visible.has(a.id));
+  const drawn = placed.filter((p) => visible.has(p.key));
 
   const titleOf = (a: CanvasAnnotation) => annotationPlainText(a, { locale, separator: ' / ' });
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden" data-overlay="video-annotations">
-      {drawn.map((a) => {
+      {drawn.map(({ annotation: a, key }) => {
         const r = a.region;
         const isSel = selected === a.id;
         const st = isSel ? {} : styleOf(a).target;
@@ -82,7 +87,7 @@ export default function VideoAnnotations({ container }: { container: ContainerIn
         if (r.type === 'point') {
           const p = pointPercent(r.x, r.y, width, height);
           return (
-            <div key={a.id} data-annotation-id={a.id} className="absolute" style={{ left: `${p.left}%`, top: `${p.top}%` }}>
+            <div key={key} data-annotation-id={a.id} className="absolute" style={{ left: `${p.left}%`, top: `${p.top}%` }}>
               <span
                 className="absolute block w-3 h-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
                 style={{ backgroundColor: color }}
@@ -95,7 +100,7 @@ export default function VideoAnnotations({ container }: { container: ContainerIn
         if (!b) return null;
         return (
           <div
-            key={a.id}
+            key={key}
             data-annotation-id={a.id}
             className="absolute"
             style={{
