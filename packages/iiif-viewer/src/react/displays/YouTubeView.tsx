@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
-import { parseVtt, type VttCue } from '../../core';
+import { useCallback, useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { useTranslations } from '../env';
 import type { CaptionTrack } from './MediaView';
+import VideoStage, { VideoErrorCard } from './VideoStage';
 
 // YouTube の動画を YouTube の埋め込みプレーヤーで流す（動画は複製しない）。
 // <video> と同じく、再生位置の受け口（mediaRef）と onTimeUpdate を持たせるので、
@@ -217,96 +217,31 @@ export default function YouTubeView({
     };
   }, [videoId, start, mediaRef]);
 
-  // 字幕: 先頭（端末の言語に合うもの）を既定で出す。切り替えは右上の選択で
-  const [chosen, setChosen] = useState(0);
-  const [cues, setCues] = useState<Record<string, VttCue[]>>({});
-  const track = chosen >= 0 ? tracks[chosen] : undefined;
-  useEffect(() => {
-    showing.current = !!track;
-    if (playerRef.current) ownCaptions(playerRef.current, !!track);
-  }, [track]);
-  useEffect(() => {
-    if (!track || cues[track.url]) return;
-    let alive = true;
-    fetch(track.url)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
-      .then((text) => alive && setCues((c) => ({ ...c, [track.url]: parseVtt(text) })))
-      .catch(() => alive && setCues((c) => ({ ...c, [track.url]: [] })));
-    return () => {
-      alive = false;
-    };
-  }, [track, cues]);
-  const line = useMemo(() => {
-    const list = track ? cues[track.url] : undefined;
-    if (!list) return '';
-    return list
-      .filter((c) => c.start <= time && time < c.end)
-      .map((c) => c.text)
-      .join('\n');
-  }, [track, cues, time]);
+  const handleCaptionTrackActive = useCallback((active: boolean) => {
+    showing.current = active;
+    if (playerRef.current) ownCaptions(playerRef.current, active);
+  }, []);
 
   if (failed !== null) {
     const watch = `https://www.youtube.com/watch?v=${videoId}${start > 0 ? `&t=${Math.floor(start)}` : ''}`;
     return (
-      <div className="w-full h-full flex items-center justify-center p-6 bg-[var(--ds-surface-2)]" role="alert">
-        <div className="max-w-md text-center text-sm text-[var(--ds-fg)] space-y-3">
-          <p className="font-semibold">{t('youTubeError')}</p>
-          <p className="text-[var(--ds-fg-muted)]">{t(youTubeReason(failed))}</p>
-          <a
-            href={watch}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-3 py-1.5 rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:bg-[var(--ds-surface-2)]"
-          >
-            {t('youTubeOpen')}
-          </a>
-        </div>
-      </div>
+      <VideoErrorCard
+        title={t('youTubeError')}
+        reason={t(youTubeReason(failed))}
+        href={watch}
+        linkLabel={t('youTubeOpen')}
+      />
     );
   }
 
-  const boxStyle =
-    width && height
-      ? { width: `min(100cqw, calc(100cqh * ${width / height}))`, aspectRatio: `${width} / ${height}` }
-      : { width: '100%', height: '100%' };
-
   return (
-    <div className="w-full h-full flex flex-col bg-black">
-      {tracks.length > 0 && (
-        <div className="shrink-0 flex justify-end px-2 py-1 text-xs text-white">
-          <label className="flex items-center gap-1">
-            <span>{t('youTubeCaptions')}</span>
-            <select
-              className="rounded bg-black text-white border border-white/30 px-1"
-              value={chosen}
-              onChange={(e) => setChosen(Number(e.target.value))}
-            >
-              {tracks.map((tr, i) => (
-                <option key={tr.url} value={i}>
-                  {tr.label}
-                </option>
-              ))}
-              <option value={-1}>{t('youTubeCaptionsOff')}</option>
-            </select>
-          </label>
-        </div>
-      )}
-      <div className="relative flex-1 min-h-0 flex items-center justify-center" style={{ containerType: 'size' }}>
-        <div className="relative" style={boxStyle}>
-          <div ref={host} className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full" />
-          {overlay}
-        </div>
-        {line && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-24 flex justify-center px-4">
-            <div
-              className="max-w-[90%] whitespace-pre-line rounded bg-black/75 px-3 py-1 text-center text-white"
-              style={{ fontSize: 'clamp(13px, 2.4cqw, 22px)' }}
-            >
-              {line}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+    <VideoStage
+      width={width}
+      height={height}
+      overlay={overlay}
+      externalCaptions={{ tracks, time, onTrackActiveChange: handleCaptionTrackActive }}
+    >
+      <div ref={host} className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full" />
+    </VideoStage>
   );
 }

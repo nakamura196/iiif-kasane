@@ -2,6 +2,7 @@
 
 import { useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { useTranslations } from '../env';
+import VideoStage from './VideoStage';
 
 export interface CaptionTrack {
   url: string;
@@ -108,20 +109,9 @@ export default function MediaView({ kind, src, format, width, height, tracks = [
     </video>
   );
 
-  if (overlay && width && height) {
-    // 動画と同じ縦横比で、枠いっぱいに収まる箱（黒い余白を除いた絵の部分）。重ねる物はこの中に置く。
-    return (
-      <div className="w-full h-full flex items-center justify-center bg-black" style={{ containerType: 'size' }}>
-        <div
-          className="relative"
-          style={{ width: `min(100cqw, calc(100cqh * ${width / height}))`, aspectRatio: `${width} / ${height}` }}
-        >
-          {video}
-          {overlay}
-        </div>
-      </div>
-    );
-  }
-
-  return <div className="w-full h-full flex items-center justify-center bg-black">{video}</div>;
+  return (
+    <VideoStage width={overlay ? width : undefined} height={overlay ? height : undefined} overlay={overlay}>
+      {video}
+    </VideoStage>
+  );
 }

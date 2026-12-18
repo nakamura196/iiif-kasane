@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
-import { parseVtt, vimeoEmbedUrl, vimeoPageUrl, type VttCue } from '../../core';
+import { vimeoEmbedUrl, vimeoPageUrl } from '../../core';
 import { useTranslations } from '../env';
 import type { CaptionTrack } from './MediaView';
+import VideoStage, { VideoErrorCard } from './VideoStage';
 
 // Plays a Vimeo video in Vimeo's embedded player without copying the video file.
 // Exposes the same mediaRef proxy and onTimeUpdate callback as <video> and YouTubeView,
@@ -193,104 +194,29 @@ export default function VimeoView({
     };
   }, [embedUrl, start, mediaRef]);
 
-  // Captions overlay (Vimeo iframe cannot accept manifest WebVTT tracks directly)
-  const [chosen, setChosen] = useState(0);
-  const [cues, setCues] = useState<Record<string, VttCue[]>>({});
-  const track = chosen >= 0 ? tracks[chosen] : undefined;
-  useEffect(() => {
-    if (!track || cues[track.url]) return;
-    let alive = true;
-    fetch(track.url)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
-      .then((text) => alive && setCues((c) => ({ ...c, [track.url]: parseVtt(text) })))
-      .catch(() => alive && setCues((c) => ({ ...c, [track.url]: [] })));
-    return () => {
-      alive = false;
-    };
-  }, [track, cues]);
-
-  const line = useMemo(() => {
-    const list = track ? cues[track.url] : undefined;
-    if (!list) return '';
-    return list
-      .filter((c) => c.start <= time && time < c.end)
-      .map((c) => c.text)
-      .join('\n');
-  }, [track, cues, time]);
-
   if (failed !== null) {
     const watch = vimeoPageUrl(videoId, hash, start);
     return (
-      <div className="w-full h-full flex items-center justify-center p-6 bg-[var(--ds-surface-2)]" role="alert">
-        <div className="max-w-md text-center text-sm text-[var(--ds-fg)] space-y-3">
-          <p className="font-semibold">{t('vimeoError')}</p>
-          <p className="text-[var(--ds-fg-muted)]">{t(vimeoReason(failed))}</p>
-          <a
-            href={watch}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-3 py-1.5 rounded-lg border border-[var(--ds-border)] bg-[var(--ds-surface)] hover:bg-[var(--ds-surface-2)]"
-          >
-            {t('vimeoOpen')}
-          </a>
-        </div>
-      </div>
+      <VideoErrorCard
+        title={t('vimeoError')}
+        reason={t(vimeoReason(failed))}
+        href={watch}
+        linkLabel={t('vimeoOpen')}
+      />
     );
   }
 
-  const boxStyle =
-    width && height
-      ? { width: `min(100cqw, calc(100cqh * ${width / height}))`, aspectRatio: `${width} / ${height}` }
-      : { width: '100%', height: '100%' };
-
   return (
-    <div className="w-full h-full flex flex-col bg-black">
-      {tracks.length > 0 && (
-        <div className="shrink-0 flex justify-end px-2 py-1 text-xs text-white">
-          <label className="flex items-center gap-1">
-            <span>{t('youTubeCaptions')}</span>
-            <select
-              className="rounded bg-black text-white border border-white/30 px-1"
-              value={chosen}
-              onChange={(e) => setChosen(Number(e.target.value))}
-            >
-              {tracks.map((tr, i) => (
-                <option key={tr.url} value={i}>
-                  {tr.label}
-                </option>
-              ))}
-              <option value={-1}>{t('youTubeCaptionsOff')}</option>
-            </select>
-          </label>
-        </div>
-      )}
-      <div
-        className="relative flex-1 min-h-0 flex items-center justify-center"
-        style={{ containerType: 'size' }}
-      >
-        <div className="relative" style={boxStyle}>
-          <iframe
-            key={embedUrl}
-            ref={iframeRef}
-            src={embedUrl}
-            title="Vimeo video player"
-            className="w-full h-full border-0"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
-          {overlay}
-        </div>
-        {line && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-24 flex justify-center px-4">
-            <div
-              className="max-w-[90%] whitespace-pre-line rounded bg-black/75 px-3 py-1 text-center text-white"
-              style={{ fontSize: 'clamp(13px, 2.4cqw, 22px)' }}
-            >
-              {line}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+    <VideoStage width={width} height={height} overlay={overlay} externalCaptions={{ tracks, time }}>
+      <iframe
+        key={embedUrl}
+        ref={iframeRef}
+        src={embedUrl}
+        title="Vimeo video player"
+        className="w-full h-full border-0"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+      />
+    </VideoStage>
   );
 }
