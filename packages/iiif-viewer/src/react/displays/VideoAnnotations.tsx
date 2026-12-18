@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
 import {
+  annotationPlainText,
   isAnnotationAt,
-  pickBodies,
   pointPercent,
   regionBoxPercent,
   type CanvasAnnotation,
@@ -15,8 +15,6 @@ import { useContentLocale } from '../env';
 import { selectedCanvasAnnotationAtom } from '../overlays/canvasAnnotationState';
 import { useCanvasAnnotations } from '../overlays/useCanvasAnnotations';
 import { usePlayback } from '../playback';
-
-const plain = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
 const STROKE = '#2563eb';
 const SELECTED = '#f97316';
@@ -59,11 +57,7 @@ export default function VideoAnnotations({ container }: { container: ContainerIn
   const visible = new Set(shown ? shown.split('\n') : []);
   const drawn = placed.filter((a) => visible.has(a.id));
 
-  const titleOf = (a: CanvasAnnotation) =>
-    pickBodies(a.bodies, locale)
-      .filter((b) => b.kind === 'text')
-      .map((b) => (/html/i.test(b.format ?? '') ? plain(b.value ?? '') : b.value))
-      .join(' / ');
+  const titleOf = (a: CanvasAnnotation) => annotationPlainText(a, { locale, separator: ' / ' });
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden" data-overlay="video-annotations">

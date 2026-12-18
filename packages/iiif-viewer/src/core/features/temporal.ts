@@ -440,19 +440,39 @@ export const sanitizeTemporalHtml = (html: string): string => {
   return out;
 };
 
-const ENTITIES: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&nbsp;': ' ', '&quot;': '"', '&#39;': "'", '&amp;': '&' };
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+};
 
-/** The text of a TextualBody value (HTML tags removed). */
+const decodeHtmlEntities = (s: string): string =>
+  s.replace(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === '#') {
+      const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+    }
+    return ENTITIES[e.toLowerCase()] ?? m;
+  });
+
+/** The text of a TextualBody value (HTML tags removed, HTML entities decoded). */
 export const plainText = (value: string, isHtml = false): string => {
   if (!isHtml && !/<[a-z/][^>]*>/i.test(value)) return value.trim();
-  return value
-    .replace(/<\s*br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|li|h[1-6]|blockquote)>/gi, '\n')
-    .replace(/<[^>]*>/g, '')
-    .replace(/&(?:lt|gt|nbsp|quot|#39|amp);/g, (e) => ENTITIES[e] ?? e)
+  return decodeHtmlEntities(
+    value
+      .replace(/<\s*br\s*\/?>/gi, '\n')
+      .replace(/<\/(p|div|li|h[1-6]|blockquote)>/gi, '\n')
+      .replace(/<[^>]*>/g, ''),
+  )
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 };
+
+const hasTaggingPurpose = (purpose: unknown): boolean =>
+  Array.isArray(purpose) ? purpose.includes('tagging') : purpose === 'tagging';
 
 // ---------------------------------------------------------------- 時刻つきの注釈（文字起こし）
 
@@ -495,11 +515,11 @@ export const timedTextsOf = (container: unknown): TimedText[] => {
       if (targetRegionOf(anno.target)) continue;
       const values = asList(anno.body)
         .map(obj)
-        .filter((b): b is Json => !!b && b.type === 'TextualBody' && str(b.purpose) !== 'tagging')
-        .map((b) => plainText(str(b.value) ?? '', str(b.format) === 'text/html'))
+        .filter((b): b is Json => !!b && b.type === 'TextualBody' && !hasTaggingPurpose(b.purpose))
+        .map((b) => plainText(str(b.value) ?? '', /html/i.test(str(b.format) ?? '')))
         .filter(Boolean);
       const bodyValue = str(anno.bodyValue);
-      if (bodyValue) values.push(bodyValue);
+      if (bodyValue) values.push(plainText(bodyValue));
       if (values.length === 0) continue;
       const language = asList(anno.body)
         .flatMap((b) => asList(obj(b)?.language))

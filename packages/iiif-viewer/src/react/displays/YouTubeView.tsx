@@ -96,7 +96,7 @@ interface Props {
   mediaRef: MutableRefObject<HTMLMediaElement | null>;
   onTimeUpdate?: (seconds: number) => void;
   /** Spatial annotation overlay placed in a box matching the video's aspect ratio. */
-  overlay?: ReactNode;
+  overlay: ReactNode | null;
 }
 
 // YouTube 側の字幕（CC）は、こちらの字幕を出している間は消す（同じ字幕が二重に出ないように）。

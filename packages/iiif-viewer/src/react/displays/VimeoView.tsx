@@ -74,7 +74,7 @@ interface Props {
   mediaRef: MutableRefObject<HTMLMediaElement | null>;
   onTimeUpdate?: (seconds: number) => void;
   /** Spatial annotation overlay placed in a box matching the video's aspect ratio. */
-  overlay?: ReactNode;
+  overlay: ReactNode | null;
 }
 
 export default function VimeoView({

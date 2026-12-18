@@ -21,6 +21,7 @@ import {
   searchLocalAnnotations,
   searchSceneAnnotations,
   searchTranscripts,
+  targetOfSearchMatch,
   transcriptFilesOf,
   type TranscriptSource,
   type LocalSearchSource,
@@ -348,17 +349,13 @@ export function ContentSearchPanelBody(ctx: PanelContext) {
       if (hit) setSelectedScene(hit.id);
       return;
     }
-    // A caption hit goes to that time on that Canvas
-    if (m.time) {
-      setRequest({ seq: nextSeq(), target: { canvasId: m.canvasId, t: m.time } });
-      return;
-    }
-    // fit all the regions of the hit (a phrase spans several words), not only the first
+    // fit all the regions of the hit (a phrase spans several words), while preserving any time range
+    const target = targetOfSearchMatch(m);
     const union = hitUnionXywh(m.regions, m.canvasId);
     // A hit of several words: while the marks are shown they mark each word, so no frame is drawn around the union
     // (it would also cover the text between the words). With the marks hidden the frame is the only sign of the hit.
     const marked = showMarks && (union?.count ?? 0) > 1;
-    setRequest({ seq: nextSeq(), target: { canvasId: m.canvasId, ...(union ? { xywh: union.box } : {}) }, ...(marked ? { highlight: false } : {}) });
+    setRequest({ seq: nextSeq(), target, ...(marked ? { highlight: false } : {}) });
   };
 
   const clear = () => {
