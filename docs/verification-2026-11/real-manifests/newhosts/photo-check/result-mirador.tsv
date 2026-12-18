@@ -1,0 +1,29 @@
+k	photo	note
+17	yes	
+18	yes	
+19	yes	
+91	no	JSON syntax error banner
+95	yes	image clearly displayed (auto FAIL)
+96	yes	image clearly displayed (auto FAIL)
+97	yes	image clearly displayed (auto FAIL)
+177	no	blank white canvas, no image
+178	no	blank white canvas, no image
+186	no	Failed to fetch error
+187	no	Failed to fetch error
+188	no	Failed to fetch error
+207	yes	
+221	yes	image clearly displayed (auto FAIL)
+223	yes	image clearly displayed (auto FAIL)
+297	yes	image clearly displayed (auto FAIL)
+298	yes	image clearly displayed (auto FAIL)
+299	yes	image clearly displayed (auto FAIL)
+302	no	empty, 1 of 0, no title
+303	no	empty, 1 of 0, no title
+4	yes	image clearly displayed (auto FAIL)
+5	yes	image clearly displayed (auto FAIL)
+290	no	Failed to fetch error
+291	no	Failed to fetch error
+292	no	Failed to fetch error
+338	yes	image clearly displayed (auto FAIL)
+339	yes	image clearly displayed (auto FAIL)
+340	yes	image clearly displayed (auto FAIL)

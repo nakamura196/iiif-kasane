@@ -1,0 +1,2 @@
+recipe	api_version	title	subject	urls	verdict	evidence	notes
+0064-opera-one-canvas	v3	Table of Contents for Multiple A/V Files on a Single Canvas	1 つの Canvas に複数の A/V ファイルを並べ、目次から移動する	https://iiif.io/api/cookbook/recipe/0064-opera-one-canvas/manifest.json	YES	基本○ ページが開き本文が出る; 基本○ 資料のタイトルが画面に出る（L'Elisir D'Amore）; 基本○ 動画の要素が出る; 主題○ 総再生時間が 2:01:18 と出る; 主題○ 目次に部分の名前が出る; 主題○ 「Atto Secondo」を押すと、その時刻（3971.24）へ移る（画面の時刻と、第 2 幕のファイルへの切り替え）（画面 1:06:11、-elixir/vae0637_accessH264_low_act_2.mp4）	

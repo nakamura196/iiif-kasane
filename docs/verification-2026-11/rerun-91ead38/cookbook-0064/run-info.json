@@ -1,0 +1,22 @@
+{
+ "measuredAt": "2026-11-09T07:28:05.347Z",
+ "measuredAtLocal": "Sun Nov 08 2026 23:28:05 GMT-0800 (米国太平洋標準時)",
+ "node": "v25.6.0",
+ "chrome": "157.0.8103.38",
+ "playwright": "1.64.0",
+ "os": "darwin 27.2.0",
+ "kasaneHeaders": {
+  "status": 200,
+  "last-modified": "Mon, 09 Nov 2026 06:58:03 GMT",
+  "etag": "W/\"6af16efb-c5aa\"",
+  "server": "GitHub.com",
+  "date": "Mon, 09 Nov 2026 07:28:05 GMT"
+ },
+ "githubPagesDeployment": {
+  "created_at": "2026-11-09T06:57:55Z",
+  "sha": "43fdce25d2355922981704fee52b4b267771e423"
+ },
+ "shots": "/private/tmp/claude-501/-Users-nakamura-git-digital-archive-papers/61f726c0-972a-4ab4-9553-fb451f6cf784/scratchpad/rerun-shots/cookbook-0064",
+ "rowsMeasured": 1,
+ "urlsMeasured": 1
+}
