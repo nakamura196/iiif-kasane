@@ -61,6 +61,17 @@ const boundsOf = (layers: ImageLayer[], w: number, h: number) => {
 
 const pct = (v: number) => `${v * 100}%`;
 
+/** Where the ring of an image goes, in pixels of the box (see `LoadingRing`). */
+interface RingPlace {
+  key: string;
+  left: number;
+  top: number;
+  room: number;
+}
+
+/** The width of the large ring, in pixels: rings nearer than this touch. */
+const RING_SIZE = 40;
+
 /** The bounds of `r` moved by the matrix. */
 const movedBounds = (r: ImageRegion, [a, b, c, d, e, f]: AlignTransform['matrix']): ImageRegion => {
   const xs = [r.x, r.x + r.w].flatMap((x) => [r.y, r.y + r.h].map((y) => a * x + c * y + e));
@@ -209,7 +220,7 @@ export default function ImageCompareView({
   // The rings of the images of a side not drawn yet. Drawn in the box, over both sides: inside its layer, a ring
   // would be cut by the swipe line or the lens, faded or blended with the side, and moved and bent with B.
   // `parts`: where the side is seen in the box; the ring goes to the one that shows the most of the image.
-  const rings = (side: 0 | 1, s: StageInfo, parts: ImageRegion[]) =>
+  const ringsOf = (side: 0 | 1, s: StageInfo, parts: ImageRegion[]): RingPlace[] =>
     layers[side].flatMap((l, i) => {
       if (!blank.has(`${side}:${i}`)) return [];
       const own = side === 1 && alignB ? b : { width, height };
@@ -228,8 +239,10 @@ export default function ImageCompareView({
         .filter((p): p is ImageRegion => !!p)
         .sort((p, q) => q.w * q.h - p.w * p.h)[0];
       if (!seen) return [];
-      return [<LoadingRing key={`${side}:${i}`} left={seen.x + seen.w / 2} top={seen.y + seen.h / 2} room={Math.min(seen.w, seen.h)} />];
+      return [{ key: `${side}:${i}`, left: seen.x + seen.w / 2, top: seen.y + seen.h / 2, room: Math.min(seen.w, seen.h) }];
     });
+  const drawRings = (places: RingPlace[], ringOpacity = 1) =>
+    places.map(({ key, ...place }) => <LoadingRing key={key} {...place} opacity={ringOpacity} />);
   const boxOf = (s: StageInfo): ImageRegion => ({ x: 0, y: 0, w: s.boxW, h: s.boxH });
   const chipB = tint ? <TintDot color={TINT_COLORS[1]} /> : null;
 
@@ -246,7 +259,7 @@ export default function ImageCompareView({
               onViewChange={setView}
               extra={side === 0 || !alignB ? extra : undefined}
               container={container}
-              over={(stage) => rings(side, stage, [boxOf(stage)])}
+              over={(stage) => drawRings(ringsOf(side, stage, [boxOf(stage)]))}
             >
               {(stage) => draw(side, stage)}
             </ImageView>
@@ -289,7 +302,12 @@ export default function ImageCompareView({
       const inLens = intersect(whole, { x: at.x - half, y: at.y - half, w: half * 2, h: half * 2 });
       seenB = inLens ? [inLens] : [];
     }
-    const ringsB = rings(1, s, seenB);
+    const ringsA = ringsOf(0, stage, seenA);
+    // Laid over each other, two rings at the same place would be one over the other: A's is enough (B's may be
+    // faded). An aligned B can be elsewhere, and then each has its own.
+    const ringsB = ringsOf(1, s, seenB).filter(
+      (r) => mode !== 'overlay' || !ringsA.some((a) => Math.hypot(a.left - r.left, a.top - r.top) < RING_SIZE),
+    );
     return (
       <>
       {/* swipe and spyglass hide A inside the cut, also where B paints nothing; overlay only fades B in
@@ -306,9 +324,8 @@ export default function ImageCompareView({
           {!alignB && container && <OverlayLayer container={container} canvasWidth={width} canvasHeight={height} stage={s} />}
         </div>
       </div>
-      {/* laid over each other, one ring is enough */}
-      {(mode !== 'overlay' || ringsB.length === 0) && rings(0, stage, seenA)}
-      {ringsB}
+      {drawRings(ringsA)}
+      {drawRings(ringsB, mode === 'overlay' && blend === 'normal' ? opacity : 1)}
       </>
     );
   };

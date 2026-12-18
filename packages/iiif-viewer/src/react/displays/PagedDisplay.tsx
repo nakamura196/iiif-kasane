@@ -108,17 +108,17 @@ export function pagePaintOf(
 }
 
 /**
- * The rings of a page in a strip, for its images that are not drawn yet (`areas`, in Canvas units). A page can be
+ * The rings of a page in a strip, for its images that are not drawn yet (`waiting`, in Canvas units). A page can be
  * larger than the strip shows, so each ring goes to the middle of the part that is scrolled into view.
  */
 function StripRings({
   page,
-  areas,
+  waiting,
   canvasWidth,
   canvasHeight,
 }: {
   page: React.RefObject<HTMLDivElement | null>;
-  areas: ImageRegion[];
+  waiting: { area: ImageRegion; opacity: number }[];
   canvasWidth: number;
   canvasHeight: number;
 }) {
@@ -145,6 +145,8 @@ function StripRings({
     const ro = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(measure);
     ro?.observe(strip);
     ro?.observe(el);
+    // the other pages too: one that learns its size late moves this one, with no scroll and no change of its own size
+    for (const other of strip.children) ro?.observe(other);
     return () => {
       strip.removeEventListener('scroll', measure);
       ro?.disconnect();
@@ -153,9 +155,9 @@ function StripRings({
   if (!seen) return null;
   const kx = size.w / canvasWidth;
   const ky = size.h / canvasHeight;
-  return areas.map((a, i) => {
+  return waiting.map(({ area: a, opacity }, i) => {
     const r = intersect({ x: a.x * kx, y: a.y * ky, w: a.w * kx, h: a.h * ky }, seen);
-    return r && <LoadingRing key={i} left={r.x + r.w / 2} top={r.y + r.h / 2} room={Math.min(r.w, r.h)} />;
+    return r && <LoadingRing key={i} left={r.x + r.w / 2} top={r.y + r.h / 2} room={Math.min(r.w, r.h)} opacity={opacity} />;
   });
 }
 
@@ -237,8 +239,12 @@ function StagedPage({
     const stageW = size.w;
     const stageH = size.h;
     const whole = { x: 0, y: 0, w: cw, h: ch };
-    // a page turned by the reader: its images are elsewhere, so the ring stands for the page
-    const waiting = paint.layers.filter((it) => blank.has(it.key)).map((it) => (imageTransform ? whole : (it.layer.target ?? whole)));
+    const missing = paint.layers.filter((it) => blank.has(it.key));
+    // a page turned by the reader: its images are elsewhere, so one ring stands for the page
+    const waiting =
+      imageTransform && missing.length > 0
+        ? [{ area: whole, opacity: Math.max(...missing.map((it) => it.opacity)) }]
+        : missing.map((it) => ({ area: it.layer.target ?? whole, opacity: it.opacity }));
     const stage = { scale: 1, tx: 0, ty: 0, stageW, stageH, boxW: stageW, boxH: stageH };
     return (
       <div
@@ -270,7 +276,7 @@ function StagedPage({
             ))}
         </div>
         {waiting.length > 0 && (
-          <StripRings page={box} areas={imageTransform ? waiting.slice(0, 1) : waiting} canvasWidth={cw} canvasHeight={ch} />
+          <StripRings page={box} waiting={waiting} canvasWidth={cw} canvasHeight={ch} />
         )}
       </div>
     );

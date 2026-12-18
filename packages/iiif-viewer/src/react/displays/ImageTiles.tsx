@@ -109,6 +109,7 @@ export type LayerWait = 'hidden' | 'partly' | null;
 /**
  * The ring that stands for an image not drawn yet, centred at `left`, `top` of its positioned parent.
  * `room`: how much of the image is in view (its shorter side, in pixels of the screen).
+ * `opacity`: that of the image; one faded out completely has no ring.
  */
 export function LoadingRing({
   left,
@@ -125,6 +126,7 @@ export function LoadingRing({
   onStage?: boolean;
 }) {
   const t = useTranslations('Viewer');
+  if (opacity <= 0) return null;
   return (
     <div
       data-image-loading=""

@@ -85,7 +85,37 @@ const centreOf = async (l: Locator) => {
   return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
 };
 const rings = (page: Page) => page.locator('[data-image-loading]');
+const sharpening = (page: Page) => page.getByText('Loading the sharper image');
 const sign = (page: Page) => page.getByRole('status').filter({ hasText: 'Loading image' });
+
+// B at a quarter of its size, in the bottom right corner of A
+const cornerMatrix = [0.25, 0, 0, 0.25, W * 0.75, H * 0.75];
+// only the members of a Curation can be aligned (they are named by their Canvas ids)
+const curation = {
+  '@context': ['http://iiif.io/api/presentation/2/context.json', 'http://codh.rois.ac.jp/iiif/curation/1/context.json'],
+  '@id': `${BASE}/curation.json`,
+  '@type': 'cr:Curation',
+  label: 'Two prints',
+  selections: [
+    {
+      '@id': `${BASE}/curation/range`,
+      '@type': 'sc:Range',
+      within: { '@id': `${BASE}/manifest.json`, '@type': 'sc:Manifest' },
+      members: [0, 1].map((i) => ({ '@id': `${BASE}/canvas/${i}`, '@type': 'sc:Canvas', label: `print ${i}` })),
+    },
+  ],
+};
+const openAligned = (page: Page) =>
+  page.goto(
+    `/en/compare/?iiif-content=${encodeURIComponent(`${BASE}/curation.json`)}&a=0&b=1&mode=overlay&align=${encodeURIComponent(`${BASE}/align.json`)}`,
+  );
+/** Serves two prints, B aligned to the corner of A; `image` answers the images. */
+const serveAligned = (page: Page, image: (route: Route, url: string) => unknown) =>
+  serve(page, manifestOf([imageOf('a'), imageOf('b')]), (route, url) => {
+    if (url.endsWith('/curation.json')) return route.fulfill({ json: curation, headers: cors });
+    if (url.endsWith('/align.json')) return route.fulfill({ json: { pairs: [{ a: `${BASE}/canvas/0`, b: `${BASE}/canvas/1`, matrix: cornerMatrix }] }, headers: cors });
+    return image(route, url);
+  });
 
 test('a page of a strip larger than the screen: the ring stays in the part in view', async ({ page }) => {
   const images = gate();
@@ -244,32 +274,11 @@ test('comparing: each side has its ring while both are read, not covered by the 
 
 test('comparing: the ring of an aligned B is where the alignment puts B, at its usual size', async ({ page }) => {
   const held = gate();
-  // B at a quarter of its size, in the bottom right corner of A
-  const matrix = [0.25, 0, 0, 0.25, W * 0.75, H * 0.75];
-  // only the members of a Curation can be aligned (they are named by their Canvas ids)
-  const curation = {
-    '@context': ['http://iiif.io/api/presentation/2/context.json', 'http://codh.rois.ac.jp/iiif/curation/1/context.json'],
-    '@id': `${BASE}/curation.json`,
-    '@type': 'cr:Curation',
-    label: 'Two prints',
-    selections: [
-      {
-        '@id': `${BASE}/curation/range`,
-        '@type': 'sc:Range',
-        within: { '@id': `${BASE}/manifest.json`, '@type': 'sc:Manifest' },
-        members: [0, 1].map((i) => ({ '@id': `${BASE}/canvas/${i}`, '@type': 'sc:Canvas', label: `print ${i}` })),
-      },
-    ],
-  };
-  await serve(page, manifestOf([imageOf('a'), imageOf('b')]), async (route, url) => {
-    if (url.endsWith('/curation.json')) return route.fulfill({ json: curation, headers: cors });
-    if (url.endsWith('/align.json')) return route.fulfill({ json: { pairs: [{ a: `${BASE}/canvas/0`, b: `${BASE}/canvas/1`, matrix }] }, headers: cors });
+  await serveAligned(page, async (route, url) => {
     if (url.startsWith(`${BASE}/b/`)) await held.opened;
     return png(route);
   });
-  await page.goto(
-    `/en/compare/?iiif-content=${encodeURIComponent(`${BASE}/curation.json`)}&a=0&b=1&mode=overlay&align=${encodeURIComponent(`${BASE}/align.json`)}`,
-  );
+  await openAligned(page);
   await expect(page.locator('[data-iiif-compare-aligned]')).toBeAttached();
   await expect(rings(page)).toHaveCount(1);
   const a = page.locator('[data-iiif-stage]').first();
@@ -285,3 +294,132 @@ test('comparing: the ring of an aligned B is where the alignment puts B, at its 
   held.open();
   await expect(rings(page)).toHaveCount(0);
 });
+
+test('comparing: an aligned B does not take the ring of A, which is read too', async ({ page }) => {
+  const held = gate();
+  await serveAligned(page, async (route) => {
+    await held.opened;
+    return png(route);
+  });
+  await openAligned(page);
+  await expect(rings(page)).toHaveCount(2);
+  const a = page.locator('[data-iiif-stage]').first();
+  // the middle of A, and the middle of its bottom right corner
+  await expect
+    .poll(async () => {
+      const s = (await a.boundingBox())!;
+      const at = await rings(page).evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => r.x + r.width / 2));
+      return at.map((x) => ((x - s.x) / s.width).toFixed(2)).sort();
+    })
+    .toEqual(['0.50', '0.88']);
+  held.open();
+  await expect(rings(page)).toHaveCount(0);
+});
+
+test('comparing: the ring of B is as faint as B', async ({ page }) => {
+  const held = gate();
+  await serve(page, manifestOf([choiceOf('a', 'b')]), async (route, url) => {
+    if (url.startsWith(`${BASE}/b/`)) await held.opened;
+    return png(route);
+  });
+  await open(page);
+  await expect.poll(() => came(page, 'a')).toBeGreaterThan(0);
+  await page.getByLabel('Compare', { exact: true }).selectOption('overlay');
+  const opacity = page.getByLabel('Opacity of B');
+  await opacity.fill('30');
+  await expect(rings(page)).toHaveCount(1);
+  await expect(rings(page)).toHaveCSS('opacity', '0.3');
+  await opacity.fill('0');
+  await expect(rings(page)).toHaveCount(0);
+  await opacity.fill('100');
+  await expect(rings(page)).toHaveCount(1);
+  held.open();
+  await expect(rings(page)).toHaveCount(0);
+});
+
+test('a strip: the ring stays in view when a page before it learns its size', async ({ page }) => {
+  const images = gate();
+  const size = gate();
+  // the sizes are only in the info.json files
+  const manifest = manifestOf([imageOf('p0'), imageOf('p1')], 'continuous');
+  const bare = JSON.parse(JSON.stringify({ ...manifest, viewingDirection: 'top-to-bottom' }), (k, v) => (k === 'width' || k === 'height' ? undefined : v));
+  await serve(page, bare, async (route) => {
+    await images.opened;
+    return png(route);
+  });
+  await page.route(`${BASE}/p0/info.json`, async (route) => {
+    await size.opened;
+    return route.fulfill({ json: infoOf(`${BASE}/p0`), headers: cors });
+  });
+  // a page fits in the strip once, not twice
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await open(page);
+  const strip = page.locator('[data-iiif-strip]');
+  const second = page.locator(`[data-canvas-id="${BASE}/canvas/1"]`);
+  const ring = second.locator('[data-image-loading]');
+  await expect(ring).toBeInViewport({ ratio: 1 });
+  const before = (await second.boundingBox())!.y;
+  size.open();
+  await expect.poll(async () => (await second.boundingBox())!.y).toBeGreaterThan(before + 100);
+  await expect
+    .poll(async () => {
+      const s = (await strip.boundingBox())!;
+      const p = (await second.boundingBox())!;
+      return Math.abs((await centreOf(ring)).y - (p.y + Math.min(s.y + s.height, p.y + p.height)) / 2);
+    })
+    .toBeLessThan(3);
+  images.open();
+  await expect(rings(page)).toHaveCount(0);
+});
+
+const closedService = {
+  id: `${BASE}/probe`,
+  type: 'AuthProbeService2',
+  service: [
+    {
+      id: `${BASE}/login`,
+      type: 'AuthAccessService2',
+      profile: 'active',
+      label: { en: ['Login'] },
+      service: [{ id: `${BASE}/token`, type: 'AuthAccessTokenService2' }],
+    },
+  ],
+};
+const noToken = (route: Route) =>
+  route.fulfill({
+    contentType: 'text/html',
+    body: `<script>parent.postMessage({ type: 'AuthAccessTokenError2', profile: 'missingAspect', messageId: new URLSearchParams(location.search).get('messageId') }, '*')</script>`,
+  });
+
+for (const substitute of [false, true]) {
+  test(`behind a login ${substitute ? 'with a substitute: the sign of the substitute' : 'with no picture: no word of a sharper image'}`, async ({ page }) => {
+    const tiles = gate();
+    const copy = gate();
+    await serve(page, manifestOf([imageOf('closed', [closedService])]), async (route, url) => {
+      if (url.endsWith('/probe')) {
+        const answer = { type: 'AuthProbeResult2', status: 401, ...(substitute ? { substitute: imageOf('copy') } : {}) };
+        return route.fulfill({ json: answer, headers: cors });
+      }
+      if (url.includes('/token')) return noToken(route);
+      if (url.startsWith(`${BASE}/copy/`)) {
+        await copy.opened;
+        return png(route);
+      }
+      if (isBase(url)) return missing(route);
+      await tiles.opened;
+      return missing(route);
+    });
+    await open(page);
+    await expect(page.locator('[data-auth-action="confirm"]')).toBeVisible();
+    const shown = page.locator(`img[src^="${BASE}/${substitute ? 'copy' : 'closed'}/"]`);
+    // without a substitute: the base image has failed, and the tiles are asked for
+    await expect.poll(() => shown.count()).toBeGreaterThan(substitute ? 0 : 1);
+    await expect(sign(page)).toHaveCount(substitute ? 1 : 0);
+    await expect(sharpening(page)).toHaveCount(0);
+    copy.open();
+    tiles.open();
+    if (substitute) await expect.poll(() => came(page, 'copy')).toBeGreaterThan(0);
+    await expect(sign(page)).toHaveCount(0);
+    await expect(sharpening(page)).toHaveCount(0);
+  });
+}

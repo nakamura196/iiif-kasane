@@ -100,8 +100,6 @@ function ImageBody({
   // while access is being checked or the login is offered, no image is expected, so no "could not load"
   const authPanels = useAuthPanels();
   const authPending = authPanels.some(({ state }) => state.phase !== 'ok');
-  // the login panel is on screen (not while access is only being checked)
-  const loginShown = authPanels.some(({ state }) => state.phase !== 'ok' && state.phase !== 'probing');
   const settings = useAtomValue(layerSettingsAtom);
   const setSettings = useSetAtom(layerSettingsAtom);
   const order = useAtomValue(layerOrderAtom)[container.id];
@@ -206,8 +204,9 @@ function ImageBody({
   };
 
   const primaryImage = drawn.find((it) => !isVideoLayer(it.layer));
-  // only for an image that is drawn here (the comparison shows its own rings), has a size and is not behind a login
-  const waitingBase = !!baseLayer && !sides && !!width && !!height && baseWait !== null && !loginShown;
+  // only for an image that is drawn here (the comparison shows its own rings) and has a size. The layer waits for
+  // nothing while the login stands for its image
+  const waitingBase = !!baseLayer && !sides && !!width && !!height && baseWait !== null;
   const showPanorama = panoramaActive && Boolean(primaryImage) && !(sides && cmp.mode !== 'single');
 
   return (
@@ -315,7 +314,8 @@ function ImageBody({
         <AuthPrompt />
         {!showPanorama && failedBase && !waitingBase && items.length === 1 && !authPending && <FailedHint />}
         {!showPanorama && waitingBase && <LoadingOverlay label={t('imageLoading')} />}
-        {!showPanorama && !waitingBase && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
+        {/* behind a login the tiles can still be asked for after the base image failed: there is nothing to sharpen */}
+        {!showPanorama && !waitingBase && !failedBase && pendingTiles > 0 && <LoadingChip label={t('imageSharpening')} />}
       </div>
     </>
   );
