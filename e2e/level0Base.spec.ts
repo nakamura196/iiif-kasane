@@ -10,6 +10,7 @@ import { expect, test, type Page } from '@playwright/test';
 const BASE = 'https://example.org/level0-base';
 const W = 3509;
 const H = 2506;
+type Size = { w: number; h: number };
 
 // A 1×1 gray PNG (any image will do; it is drawn at the tile's size)
 const PNG = Buffer.from(
@@ -18,7 +19,7 @@ const PNG = Buffer.from(
 );
 const cors = { 'access-control-allow-origin': '*' };
 
-const manifestFor = (service: string, profile: string) => ({
+const manifestFor = (service: string, profile: string, size: Size) => ({
   '@context': 'http://iiif.io/api/presentation/3/context.json',
   id: `${BASE}/${profile}/manifest.json`,
   type: 'Manifest',
@@ -27,8 +28,8 @@ const manifestFor = (service: string, profile: string) => ({
     {
       id: `${BASE}/${profile}/canvas`,
       type: 'Canvas',
-      width: W,
-      height: H,
+      width: size.w,
+      height: size.h,
       items: [
         {
           id: `${BASE}/${profile}/page`,
@@ -42,8 +43,8 @@ const manifestFor = (service: string, profile: string) => ({
                 id: `${service}/full/full/0/default.jpg`,
                 type: 'Image',
                 format: 'image/jpeg',
-                width: W,
-                height: H,
+                width: size.w,
+                height: size.h,
                 service: [{ '@id': service, '@type': 'ImageService2', profile }],
               },
               target: `${BASE}/${profile}/canvas`,
@@ -55,43 +56,40 @@ const manifestFor = (service: string, profile: string) => ({
   ],
 });
 
-const infoFor = (service: string, profile: string) => ({
+const infoFor = (service: string, profile: string, scaleFactors: number[], size: Size) => ({
   '@context': 'http://iiif.io/api/image/2/context.json',
   '@id': service,
   protocol: 'http://iiif.io/api/image',
   profile: [`http://iiif.io/api/image/2/${profile}.json`],
-  width: W,
-  height: H,
-  tiles: [{ width: 512, scaleFactors: [1, 2, 4] }],
+  width: size.w,
+  height: size.h,
+  tiles: [{ width: 512, scaleFactors }],
 });
 
-// The files a static tile store has: the tiles at each scale factor, and the whole image (`full/full`).
-const tilePaths = new Set<string>();
-for (const f of [1, 2, 4]) {
-  const span = 512 * f;
-  for (let y = 0; y < H; y += span) {
-    for (let x = 0; x < W; x += span) {
-      const w = Math.min(span, W - x);
-      const h = Math.min(span, H - y);
-      tilePaths.add(`${x},${y},${w},${h}/${Math.ceil(w / f)},/0/default.jpg`);
+// The files a static tile store has: the tiles at each scale factor.
+const tilePathsOf = (size: Size, scaleFactors: number[]) => {
+  const paths = new Set<string>();
+  for (const f of scaleFactors) {
+    const span = 512 * f;
+    for (let y = 0; y < size.h; y += span) {
+      for (let x = 0; x < size.w; x += span) {
+        const w = Math.min(span, size.w - x);
+        const h = Math.min(span, size.h - y);
+        paths.add(`${x},${y},${w},${h}/${Math.ceil(w / f)},/0/default.jpg`);
+      }
     }
   }
-}
-
-// a tile of scale factor 4 (a span of 2048 px, or the clipped edge of one)
-const isCoarsest = (path: string) => {
-  const [x, y, w] = path.split('/')[0].split(',').map(Number);
-  const size = Number(path.split('/')[1].replace(',', ''));
-  return x % 2048 === 0 && y % 2048 === 0 && Math.ceil(w / 4) === size;
+  return paths;
 };
 
-async function serve(page: Page, profile: 'level0' | 'level1', { coarsest = true } = {}) {
+async function serve(page: Page, profile: 'level0' | 'level1', { coarsest = true, scaleFactors = [1, 2, 4], size = { w: W, h: H } } = {}) {
+  const stored = tilePathsOf(size, coarsest ? scaleFactors : scaleFactors.filter((f) => f < Math.max(...scaleFactors)));
   const service = `${BASE}/${profile}/front`;
   const asked: string[] = [];
   await page.route(`${BASE}/**`, (route) => {
     const url = route.request().url();
-    if (url.endsWith('/manifest.json')) return route.fulfill({ json: manifestFor(service, profile), headers: cors });
-    if (url === `${service}/info.json`) return route.fulfill({ json: infoFor(service, profile), headers: cors });
+    if (url.endsWith('/manifest.json')) return route.fulfill({ json: manifestFor(service, profile, size), headers: cors });
+    if (url === `${service}/info.json`) return route.fulfill({ json: infoFor(service, profile, scaleFactors, size), headers: cors });
     if (url.startsWith(`${service}/`)) {
       const path = url.slice(service.length + 1);
       asked.push(path);
@@ -99,8 +97,8 @@ async function serve(page: Page, profile: 'level0' | 'level1', { coarsest = true
       // base image (the whole image, by keyword or as pixels) fails
       const served =
         profile === 'level0'
-          ? (tilePaths.has(path) && (coarsest || !isCoarsest(path))) || path === 'full/full/0/default.jpg'
-          : !path.startsWith('full/') && !path.startsWith(`0,0,${W},${H}/`);
+          ? stored.has(path) || path === 'full/full/0/default.jpg'
+          : !path.startsWith('full/') && !path.startsWith(`0,0,${size.w},${size.h}/`);
       if (served) {
         return route.fulfill({ body: PNG, contentType: 'image/png', headers: cors });
       }
@@ -172,4 +170,29 @@ test('when the coarsest tiles of a store are missing, the finer ones still draw 
   await page.waitForTimeout(1500);
   await expect(page.getByText('Could not load the image')).toHaveCount(0);
   expect(await broken(page)).toEqual([]);
+});
+
+test('when the only tiles of a store are missing, the error is shown', async ({ page }) => {
+  const { service } = await serve(page, 'level0', { coarsest: false, scaleFactors: [4] });
+  await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/level0/manifest.json`)}`);
+
+  await expect(page.getByText('Could not load the image')).toBeVisible();
+  expect(await loadedTiles(page, service)).toBe(0);
+});
+
+test('a large store without its coarsest tiles: the finer ones cover the whole picture', async ({ page }) => {
+  const { service } = await serve(page, 'level0', { coarsest: false, size: { w: 14000, h: 14000 } });
+  await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/level0/manifest.json`)}`);
+
+  // 14 x 14 tiles of scale factor 2, more than the usual limit of 150
+  await expect.poll(() => loadedTiles(page, service)).toBe(196);
+  await expect(page.getByText('Could not load the image')).toHaveCount(0);
+});
+
+test('when the finer tiles would be too many for the view, the error stays instead of part of the picture', async ({ page }) => {
+  const { service } = await serve(page, 'level0', { coarsest: false, scaleFactors: [1, 8], size: { w: 14000, h: 14000 } });
+  await page.goto(`/en/viewer/?iiif-content=${encodeURIComponent(`${BASE}/level0/manifest.json`)}`);
+
+  await expect(page.getByText('Could not load the image')).toBeVisible();
+  expect(await loadedTiles(page, service)).toBe(0);
 });
