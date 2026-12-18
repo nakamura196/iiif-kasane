@@ -88,7 +88,7 @@ export default function MediaPainting({
         tracks={tracks}
         mediaRef={mediaRef}
         onTimeUpdate={setCurrentTime}
-        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : undefined}
+        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null}
       />
     );
   }
@@ -105,7 +105,7 @@ export default function MediaPainting({
         tracks={tracks}
         mediaRef={mediaRef}
         onTimeUpdate={setCurrentTime}
-        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : undefined}
+        overlay={container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null}
       />
     );
   }
@@ -120,7 +120,7 @@ export default function MediaPainting({
       tracks={tracks}
       mediaRef={mediaRef}
       onTimeUpdate={setCurrentTime}
-      overlay={option.kind === 'Video' && container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : undefined}
+      overlay={option.kind === 'Video' && container.kind === 'Canvas' ? <VideoAnnotations container={container} /> : null}
     />
   );
 }

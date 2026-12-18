@@ -4,6 +4,7 @@
 // 大文字と小文字、全角と半角（NFKC）の違いは無視する。前後の文は、同じ注釈の本文から切り出す。
 
 import {
+  annotationPlainText,
   annotationSourcesOf,
   canvasIdsOf,
   manifestItemsOf,
@@ -13,36 +14,10 @@ import {
 } from '../annotations';
 import type { ContentSearchMatch, ContentSearchRegion } from './index';
 
+export { annotationPlainText };
+
 /** 前後に添える文字数 */
 const CONTEXT_CHARS = 30;
-
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-
-/**
- * 本文の文字（HTML ならタグを外す）。タグ（purpose か motivation が tagging）は資料の文字ではなく分類なので含めない。
- * The body text (tags stripped from HTML). Tags (purpose or sole motivation tagging) are a classification, not the
- * document's text, so they are left out: a search for "fig" should not hit every region tagged block_fig.
- */
-export const annotationPlainText = (a: CanvasAnnotation): string =>
-  a.bodies
-    .filter((b) => b.kind === 'text' && b.value && !b.tagging)
-    .map((b) =>
-      /html/i.test(b.format ?? '') || /<[a-z][^>]*>/i.test(b.value!)
-        ? b
-            .value!.replace(/<br\s*\/?>/gi, ' ')
-            .replace(/<[^>]*>/g, '')
-            .replace(/&(#\d+|#x[\da-f]+|[a-z]+);/gi, (m, e: string) => {
-              if (e[0] === '#') {
-                const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
-                return Number.isFinite(n) ? String.fromCodePoint(n) : m;
-              }
-              return ENTITIES[e.toLowerCase()] ?? m;
-            })
-        : b.value!,
-    )
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .trim();
 
 /** 比べるための形（NFKC・小文字）と、その 1 文字ずつが元の何文字目だったか。 */
 export const foldForSearch = (text: string): { folded: string; at: number[] } => {

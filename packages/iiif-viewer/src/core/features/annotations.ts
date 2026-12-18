@@ -7,10 +7,11 @@
 
 import type { ManifestV4 } from '../types/iiif';
 
-import { annotationTitleOf, readAnnotationBodies, type AnnotationBodyItem } from './annotationBody';
+import { annotationTitleOf, pickBodies, readAnnotationBodies, type AnnotationBodyItem } from './annotationBody';
 import { readAnnotationResources, type AnnotationResource } from './annotationResources';
 import { parseStyleClasses, readStylesheetField, type AnnotationStyleSource } from './annotationStyle';
-import { targetTimeOf } from './temporal';
+import type { CanvasTarget } from './structure';
+import { plainText, targetTimeOf } from './temporal';
 
 export { sanitizeAnnotationHtml, safeAnnotationUrl } from './annotationHtml';
 export { pickBodies, type AnnotationBodyItem } from './annotationBody';
@@ -97,6 +98,42 @@ export const selectedHitOf = (selected: string | null, annotations: { id: string
   const mark = annotations.find((a) => a.id === selected);
   return mark ? selectionKeyOf(mark) : selected;
 };
+
+/**
+ * Plain text of an annotation's non-tagging text bodies (HTML stripped, entities decoded).
+ * Tagging bodies (purpose or sole motivation `tagging`) are excluded so classification tags
+ * never leak into search text or overlay labels. When `locale` is given, picks the preferred
+ * language per Choice via `pickBodies`.
+ */
+export function annotationPlainText(
+  a: Pick<CanvasAnnotation, 'bodies'>,
+  options?: { locale?: string; separator?: string },
+): string {
+  const bodies = options?.locale ? pickBodies(a.bodies, options.locale) : a.bodies;
+  const separator = options?.separator ?? ' ';
+  return bodies
+    .filter((b) => b.kind === 'text' && b.value && !b.tagging)
+    .map((b) => plainText(b.value!, /html/i.test(b.format ?? '')).replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .join(separator);
+}
+
+/**
+ * Build a navigation target (`CanvasTarget`) from a Canvas annotation, preserving both
+ * spatial (`xywh`) and temporal (`t`) coordinates when present.
+ */
+export function targetOfAnnotation(
+  canvasId: string,
+  a: Pick<CanvasAnnotation, 'region' | 'time'>,
+): CanvasTarget {
+  const r = a.region;
+  const box = r.type === 'rect' ? r : r.type === 'polygon' ? r.bbox : undefined;
+  return {
+    canvasId,
+    ...(box && box.w > 0 && box.h > 0 ? { xywh: [box.x, box.y, box.w, box.h] as [number, number, number, number] } : {}),
+    ...(a.time ? { t: [a.time.start, a.time.end] as [number, number | undefined] } : {}),
+  };
+}
 
 /** All the annotations (marks) of the selected hit; one annotation unless it is a Content Search hit. */
 export const annotationsOfSelection = <T extends { id: string; hitId?: string }>(

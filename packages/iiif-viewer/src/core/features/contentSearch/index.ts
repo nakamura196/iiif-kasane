@@ -8,6 +8,7 @@
 
 import { labelIn } from '../../services/paintedModels';
 import { bboxOf } from '../annotations';
+import type { CanvasTarget } from '../structure';
 
 export type ContentSearchVersion = 1 | 2;
 
@@ -438,6 +439,19 @@ export function hitUnionXywh(
   if (rings.length === 0) return undefined;
   const { x, y, w, h } = bboxOf(rings);
   return { box: [x, y, w, h], count: rings.length };
+}
+
+/**
+ * Build a navigation target (`CanvasTarget`) from a Content Search match, preserving both
+ * spatial (`xywh`, union of all regions on the Canvas) and temporal (`t`) coordinates when present.
+ */
+export function targetOfSearchMatch(m: ContentSearchMatch): CanvasTarget {
+  const union = hitUnionXywh(m.regions, m.canvasId);
+  return {
+    canvasId: m.canvasId,
+    ...(union ? { xywh: union.box } : {}),
+    ...(m.time ? { t: m.time } : {}),
+  };
 }
 
 /** The fixed Text Granularity units, largest first. */

@@ -25,7 +25,7 @@ interface Props {
    * Drawn over the picture of a video, in a box of the picture's own size (from `width` / `height`),
    * so that positions given as percentages of the Canvas land on the right place.
    */
-  overlay?: ReactNode;
+  overlay: ReactNode | null;
 }
 
 /** Where a video is moved before playing, so that its first frame is drawn (seconds). */
