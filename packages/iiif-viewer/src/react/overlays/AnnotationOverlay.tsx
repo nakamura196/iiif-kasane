@@ -7,6 +7,7 @@ import {
   groupByRegion,
   isSearchHit,
   labelIn,
+  marksOfAnnotation,
   matchesCanvasAnnotation,
   narrowByKindAndUnit,
   pickBodies,
@@ -163,6 +164,7 @@ export function AnnotationOverlayView({ container, canvasWidth, canvasHeight, st
   const storySelected = storyOpen ? (storyFrame && selectedHit ? selectedHit : '\u0000') : null;
   const drawn = useMemo(() => {
     const shown = narrowed
+      .flatMap(marksOfAnnotation) // one mark per target on this Canvas
       .filter((a) => a.region.type !== 'canvas' && !a.layer) // layer annotations are drawn by the layer itself
       .filter((a) => storySelected === null || selectionKeyOf(a) === storySelected)
       // the marks of a text search (highlighting) are not hidden by the marks switch (the search tab has its own)
@@ -174,14 +176,22 @@ export function AnnotationOverlayView({ container, canvasWidth, canvasHeight, st
   const chosen = useMemo(() => {
     if (!selectedHit || !filtering) return [];
     // every mark of the selected hit stays, not only the one that was pressed (with the marks switched off, only search marks)
-    const marks = annotationsOfSelection(annotations, selectedHit).filter(
+    const marks = annotationsOfSelection(annotations, selectedHit).flatMap(marksOfAnnotation).filter(
       (x) => x.region.type !== 'canvas' && !x.layer && (showMarks || isSearchHit(x)),
     );
     return groupByRegion(marks.filter((x) => !drawn.some((g) => g.annotations.some((m) => m.id === x.id))));
   }, [selectedHit, filtering, showMarks, drawn, annotations]);
   const toggle = useCallback((id: string, isSel: boolean) => setSelected(isSel ? null : id), [setSelected]);
   const all = useMemo(
-    () => [...drawn, ...chosen].map((g) => ({ group: g, box: boxOfRegion(g.annotations[0]) })),
+    () => {
+      // the marks of one annotation with several targets share its id, so the key counts them
+      const times = new Map<string, number>();
+      return [...drawn, ...chosen].map((g) => {
+        const n = times.get(g.key) ?? 0;
+        times.set(g.key, n + 1);
+        return { group: g, box: boxOfRegion(g.annotations[0]), key: JSON.stringify([g.key, n]) };
+      });
+    },
     [drawn, chosen],
   );
   if (all.length === 0 || !(canvasWidth > 0) || !(canvasHeight > 0)) return null;
@@ -211,9 +221,9 @@ export function AnnotationOverlayView({ container, canvasWidth, canvasHeight, st
           onPick={(a) => setSelected(selectionKeyOf(a))}
         />
       ) : null}
-      {marks.map(({ group: g }) => (
+      {marks.map(({ group: g, key }) => (
         <Mark
-          key={g.key}
+          key={key}
           group={g}
           number={numbers?.get(g.annotations[0].id)}
           selected={isSelected(g)}

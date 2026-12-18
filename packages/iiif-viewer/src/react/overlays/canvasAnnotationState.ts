@@ -3,6 +3,10 @@ import { atom } from 'jotai';
 // The chosen annotation, shared by the list in the right panel and the marks over the image. Kept in each Viewer's store.
 export const selectedCanvasAnnotationAtom = atom<string | null>(null);
 
+// A selection that moves to another page with the reader: the link on a card to the annotation's other target. Moving to a
+// page clears the selection; on this page it becomes `id` instead.
+export const carriedSelectionAtom = atom<{ canvasId: string; id: string } | null>(null);
+
 // The unit (Text Granularity: line, word …) chosen in the annotations tab; null is all. The marks over the image and
 // over the page thumbnails follow it too, except the hits of a text search (highlighting), which the search tab narrows.
 export const canvasAnnotationGranularityAtom = atom<string | null>(null);

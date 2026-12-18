@@ -78,7 +78,8 @@ export function searchLocalAnnotations(sources: LocalSearchSource[], q: string, 
         const before = text.slice(Math.max(0, start - CONTEXT_CHARS), start);
         const after = text.slice(end, end + CONTEXT_CHARS);
         out.push({
-          id: `${a.id}#search=${start}`,
+          // an annotation with targets on several Canvases is a hit on each of them
+          id: `${a.id}#search=${start}&canvas=${canvasId}`,
           canvasId,
           regions: [regionOf(a, canvasId, text)],
           match: text.slice(start, end),

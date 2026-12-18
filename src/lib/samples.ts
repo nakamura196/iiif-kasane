@@ -115,6 +115,15 @@ export const SAMPLES: Sample[] = [
     },
     manifest: withBasePath('/manifests/sample-manifest-mixed.json'), tab: 'pages',
   },
+  {
+    id: 'multi-target', media: 'image',
+    title: { ja: '複数の場所を指す注釈:『黄金虫』', en: 'Annotations with several targets: Le Scarabée d’or' },
+    note: {
+      ja: '1 件の注釈が複数の場所を指す例です。蔵書印の注釈は 3 つのページを指し、「ほかの対象」のリンクで相手のページの印へ移れます。ランタンの注釈は同じページの 2 か所を指し、枠が 2 つ出ます。画像は IIIF Cookbook から（Gallica / フランス国立図書館）',
+      en: 'One annotation can point at several places. The one on the library stamps has targets on three pages, and its “Also on” links go to the stamp on the other page. The one on the lanterns has two places on one page, with a box on each. Images from the IIIF Cookbook (Gallica / BnF)',
+    },
+    manifest: withBasePath('/manifests/sample-manifest-multi-target.json'), tab: 'canvasAnnotations',
+  },
 ];
 
 // 「開く」の行き先（/viewer）。一覧の画面と、サムネイルを撮るスクリプトの両方で使う

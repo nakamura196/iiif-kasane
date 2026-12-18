@@ -144,3 +144,21 @@ describe('the numbers on the marks', () => {
     expect(b.className).toContain('z-10');
   });
 });
+
+describe('an annotation with several targets on the Canvas', () => {
+  const two = { ...annotation('urn:two', ''), target: [`${canvasId}#xywh=100,100,300,20`, `${canvasId}#xywh=100,500,300,20`] };
+
+  it('has a box at each place, all with its one number', () => {
+    const b = badges(render(1000, 1000, [two, annotation('urn:next', 'xywh=600,700,100,100')]));
+    expect(b.map(({ n, top }) => ({ n, top }))).toEqual([
+      { n: 1, top: 11 },
+      { n: 1, top: 51 },
+      { n: 2, top: 75 },
+    ]);
+  });
+
+  it('has all its boxes chosen together', () => {
+    const b = badges(render(1000, 1000, [two, annotation('urn:next', 'xywh=600,700,100,100')], 'urn:two'));
+    expect(b.map((x) => x.className.includes('bg-orange-500'))).toEqual([true, true, false]);
+  });
+});

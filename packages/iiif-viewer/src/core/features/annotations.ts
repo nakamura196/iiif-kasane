@@ -38,12 +38,38 @@ export interface AnnotationCollectionRef {
   total?: number;
 }
 
+/** The part of a video or audio an annotation is about, in seconds (see `CanvasAnnotation.time`). */
+export interface AnnotationTime {
+  start: number;
+  end?: number;
+  instant?: true;
+}
+
+/** One target of an annotation: the place, and what is written on that target alone. */
+export interface AnnotationTargetPart {
+  region: AnnotationRegion;
+  time?: AnnotationTime;
+  regionId?: string;
+  targetClasses?: string[];
+}
+
 export interface CanvasAnnotation extends AnnotationStyleSource {
   id: string;
   motivations: string[];
   /** The heading (IIIF language map or string): the annotation's label, else its main text body's label. */
   title?: unknown;
+  /** The place of the first target on this Canvas. */
   region: AnnotationRegion;
+  /**
+   * The further targets on this Canvas, when the annotation has several (`target` is a list). `region`, `time`,
+   * `regionId` and `targetClasses` are those of the first one. `marksOfAnnotation` gives them all.
+   */
+  moreTargets?: AnnotationTargetPart[];
+  /**
+   * The targets on other Canvases, in document order. A region in percent is read as the whole Canvas
+   * (the size of that Canvas is not known here).
+   */
+  otherTargets?: (AnnotationTargetPart & { canvasId: string })[];
   bodies: AnnotationBodyItem[];
   /** Related resources (pictures, Wikidata, Wikipedia, references), from the resource bodies and `seeAlso`. */
   resources?: AnnotationResource[];
@@ -61,7 +87,7 @@ export interface CanvasAnnotation extends AnnotationStyleSource {
    * a FragmentSelector, or a PointSelector's `instant`). Without `end` it runs to the end of the media
    * (`#t=10`), except for an `instant`, which is a single moment.
    */
-  time?: { start: number; end?: number; instant?: true };
+  time?: AnnotationTime;
   /** Text Granularity extension: the unit of text the annotation stands for (line, word …). */
   granularity?: string;
   /**
@@ -140,6 +166,16 @@ export const annotationsOfSelection = <T extends { id: string; hitId?: string }>
   annotations: T[],
   selectedHit: string | null,
 ): T[] => (selectedHit === null ? [] : annotations.filter((a) => selectionKeyOf(a) === selectedHit));
+
+/**
+ * The annotation once per target on this Canvas, each with the region, time, region id and classes of that target.
+ * They keep the annotation's id, so they are selected together. An annotation with one target is returned as it is.
+ */
+export const marksOfAnnotation = (a: CanvasAnnotation): CanvasAnnotation[] => {
+  if (!a.moreTargets?.length) return [a];
+  const { moreTargets, region, time, regionId, targetClasses, ...shared } = a;
+  return [{ region, time, regionId, targetClasses }, ...moreTargets].map((part) => ({ ...shared, ...part }));
+};
 
 export const bboxOf = (rings: Point[][]): Box => {
   const pts = rings.flat();
@@ -268,7 +304,7 @@ const idOf = (v: unknown): string | undefined => (typeof v === 'string' ? v : st
 const stripFragment = (url: string): string => url.split('#')[0];
 
 interface ParsedTarget {
-  canvasId?: string;
+  canvasId: string;
   region: AnnotationRegion;
 }
 
@@ -310,8 +346,8 @@ const bodyClassesOf = (body: unknown): string[] => {
   return [...new Set(out)];
 };
 
-const parseTarget = (target: unknown, w?: number, h?: number): ParsedTarget | null => {
-  const t = asList(target)[0];
+// One target (not a list of them)
+const parseTarget = (t: unknown, w?: number, h?: number): ParsedTarget | null => {
   if (typeof t === 'string') {
     const box = parseXywh(t.includes('#') ? t.slice(t.indexOf('#')) : '', w, h);
     return { canvasId: stripFragment(t), region: box ? { type: 'rect', ...box } : { type: 'canvas' } };
@@ -336,6 +372,41 @@ const parseTarget = (target: unknown, w?: number, h?: number): ParsedTarget | nu
 // Shared Region extension: only a Specific Resource target carries a region id.
 const regionIdOf = (target: unknown): string | undefined =>
   isObj(target) && target.type === 'SpecificResource' ? str(target.id) : undefined;
+
+const timeOfTarget = (target: unknown): AnnotationTime | undefined => {
+  const time = targetTimeOf(target);
+  if (!time) return undefined;
+  const instant =
+    time.end === undefined &&
+    asList(isObj(target) ? target.selector : undefined).some(
+      (sel) => isObj(sel) && sel.type === 'PointSelector' && num(sel.instant) === time.start,
+    );
+  return { start: time.start, ...(time.end !== undefined ? { end: time.end } : {}), ...(instant ? { instant: true as const } : {}) };
+};
+
+const partOf = (raw: unknown, region: AnnotationRegion): AnnotationTargetPart => {
+  const targetClasses = parseStyleClasses(isObj(raw) ? raw.styleClass : undefined);
+  const time = timeOfTarget(raw);
+  const regionId = regionIdOf(raw);
+  return {
+    ...(targetClasses.length ? { targetClasses } : {}),
+    region,
+    ...(time ? { time } : {}),
+    ...(regionId ? { regionId } : {}),
+  };
+};
+
+// The same place written twice (or the same shared region) is one target
+const withoutRepeats = (parts: AnnotationTargetPart[]): AnnotationTargetPart[] => {
+  if (parts.length < 2) return parts;
+  const seen = new Set<string>();
+  return parts.filter((p) => {
+    const key = p.regionId ?? JSON.stringify([p.region, p.time]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
 
 // ---- pages and annotations ---------------------------------------------------
 
@@ -451,8 +522,10 @@ export const nextPageOf = (page: unknown): string | undefined => (isObj(page) ? 
 /**
  * Reads the annotations of the pages that target `canvasId`.
  * `canvasIds`: every Canvas of the manifest, given only when the pages are the Canvas's own
- * (`annotations`). An annotation there whose target names none of them is taken to be on this Canvas
+ * (`annotations`). An annotation there whose (first) target names none of them is taken to be on this Canvas
  * (Cookbook 0464 reuses the Canvas of 0008 and its annotation targets a Canvas URI that does not exist).
+ * An annotation with several targets is one entry: its places on this Canvas are `region` and `moreTargets`,
+ * and those on other Canvases (of the manifest, when `canvasIds` is given) are `otherTargets`.
  */
 export const readCanvasAnnotations = (
   canvasId: string,
@@ -475,65 +548,70 @@ export const readCanvasAnnotations = (
       if (painting && !bodies.some((b) => b.kind === 'text')) continue; // images etc. are painted elsewhere
       const layerInfo = isObj(page.__layer) ? (page.__layer as Json) : undefined;
       const layerIds = (layerInfo?.ids as string[] | undefined) ?? [];
-      const target = parseTarget(raw.target, canvasSize?.width, canvasSize?.height);
-      if (!target) continue;
-      let layer: CanvasAnnotation['layer'];
-      if (layerInfo && target.canvasId !== undefined && layerIds.includes(target.canvasId)) {
+      const targets = asList(raw.target).flatMap((t) => {
+        const target = parseTarget(t, canvasSize?.width, canvasSize?.height);
+        if (!target) return [];
+        if (!layerInfo || !layerIds.includes(target.canvasId)) return [{ raw: t, inLayer: false, ...target }];
         // inside an image layer: the region is in pixels of that image; scale it onto the Canvas
-        const t = asList(raw.target)[0];
         const sel = isObj(t) ? asList(t.selector).find(isObj) : undefined;
         const size = /^\^?(\d+),(\d+)$/.exec(str(sel?.size) ?? '');
         const iw = size ? Number(size[1]) : (layerInfo.width as number | undefined);
         const ih = size ? Number(size[2]) : (layerInfo.height as number | undefined);
         const cw = canvasSize?.width;
         const ch = canvasSize?.height;
-        if (target.region.type === 'rect' && iw && ih && cw && ch) {
-          const r = target.region;
-          target.region = { type: 'rect', x: (r.x / iw) * cw, y: (r.y / ih) * ch, w: (r.w / iw) * cw, h: (r.h / ih) * ch };
+        let region = target.region;
+        if (region.type === 'rect' && iw && ih && cw && ch) {
+          const r = region;
+          region = { type: 'rect', x: (r.x / iw) * cw, y: (r.y / ih) * ch, w: (r.w / iw) * cw, h: (r.h / ih) * ch };
         }
-        layer = { id: layerIds[0], label: layerInfo.label };
-        target.canvasId = canvasId;
-      }
-      if (canvasIds && target.canvasId !== undefined && !canvasIds.has(target.canvasId)) target.canvasId = canvasId;
-      if (target.canvasId !== canvasId) continue;
-      // supplementing on the whole Canvas (captions, transcripts) is shown elsewhere; on a region of the
-      // image it is text read from that place (OCR), and is drawn like other annotations
-      if (motivations.includes('supplementing') && target.region.type === 'canvas') continue;
+        return [{ raw: t, inLayer: true, canvasId, region }];
+      });
+      if (targets.length === 0) continue;
+      // no target names this Canvas and the first names none of the manifest: it is taken to be on this one
+      const adrift =
+        !!canvasIds && !canvasIds.has(targets[0].canvasId) && !targets.some((t) => t.canvasId === canvasId);
+      const hereId = adrift ? targets[0].canvasId : canvasId;
+      const here = targets.filter(
+        (t) =>
+          t.canvasId === hereId &&
+          // supplementing on the whole Canvas (captions, transcripts) is shown elsewhere; on a region of the
+          // image it is text read from that place (OCR), and is drawn like other annotations
+          !(motivations.includes('supplementing') && t.region.type === 'canvas'),
+      );
+      if (here.length === 0) continue;
+      // a layer draws its own annotations, so the targets in a layer and on the Canvas are not mixed: the first decides
+      const { inLayer } = here[0];
+      const layer = inLayer && layerInfo ? { id: layerIds[0], label: layerInfo.label } : undefined;
+      const [first, ...moreTargets] = withoutRepeats(
+        here.filter((t) => t.inLayer === inLayer).map((t) => partOf(t.raw, t.region)),
+      );
+      const otherTargets = targets
+        .filter((t) => t.canvasId !== canvasId && (!canvasIds || canvasIds.has(t.canvasId)))
+        // read again without this Canvas's size, which a region in percent must not be measured by
+        .map((t) => ({ canvasId: t.canvasId, ...partOf(t.raw, parseTarget(t.raw)?.region ?? t.region) }));
       const resources = readAnnotationResources(bodies, raw.seeAlso);
       const id = str(raw.id) ?? `${canvasId}#annotation-${out.length}`;
       if (seen.has(id)) continue;
       seen.add(id);
-      const targetClasses = parseStyleClasses(isObj(asList(raw.target)[0]) ? (asList(raw.target)[0] as Json).styleClass : undefined);
       const bodyClasses = bodyClassesOf(raw.body);
       const sheet = readStylesheetField(raw.stylesheet);
-      const rawTarget = asList(raw.target)[0];
-      const time = targetTimeOf(rawTarget);
-      const instant =
-        !!time &&
-        time.end === undefined &&
-        asList(isObj(rawTarget) ? rawTarget.selector : undefined).some(
-          (sel) => isObj(sel) && sel.type === 'PointSelector' && num(sel.instant) === time.start,
-        );
       const title = annotationTitleOf(raw);
       out.push({
         id,
         motivations,
         ...(title !== undefined ? { title } : {}),
         ...sheet,
-        ...(targetClasses.length ? { targetClasses } : {}),
         ...(bodyClasses.length ? { bodyClasses } : {}),
-        region: target.region,
+        ...first,
+        ...(moreTargets.length ? { moreTargets } : {}),
+        ...(otherTargets.length ? { otherTargets } : {}),
         bodies,
         ...(resources.length ? { resources } : {}),
         ...(collection ? { collection } : {}),
         ...(painting ? { painted: true } : {}),
         ...(layer ? { layer } : {}),
-        ...(time
-          ? { time: { start: time.start, ...(time.end !== undefined ? { end: time.end } : {}), ...(instant ? { instant: true as const } : {}) } }
-          : {}),
         ...(str(raw.textGranularity) ? { granularity: str(raw.textGranularity) } : {}),
         ...(options?.hitIds && str(raw.hitId) ? { hitId: str(raw.hitId) } : {}),
-        ...(regionIdOf(rawTarget) ? { regionId: regionIdOf(rawTarget) } : {}),
       });
     }
   }
@@ -554,12 +632,15 @@ export const canvasIdsOf = (manifest: unknown): Set<string> =>
 
 /**
  * Whether an annotation is shown at `seconds` of the media. An annotation without a time is always shown;
- * one at a single instant is shown for `instantWindow` seconds from it.
+ * one at a single instant is shown for `instantWindow` seconds from it. With several targets, any of them counts.
  */
 export const isAnnotationAt = (a: CanvasAnnotation, seconds: number, instantWindow = 1): boolean => {
-  if (!a.time) return true;
-  const end = a.time.end ?? (a.time.instant ? a.time.start + instantWindow : Infinity);
-  return seconds >= a.time.start && seconds < end;
+  const at = (time: AnnotationTime | undefined) => {
+    if (!time) return true;
+    const end = time.end ?? (time.instant ? time.start + instantWindow : Infinity);
+    return seconds >= time.start && seconds < end;
+  };
+  return at(a.time) || (a.moreTargets ?? []).some((t) => at(t.time));
 };
 
 // ---- placing on the image ----------------------------------------------------
