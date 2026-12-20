@@ -78,8 +78,9 @@
     }
   },
   "dependencies": {
-    "3d-tiles-renderer": "0.5.4",
-    "@iiif/parser": "4.0.7"
+    "@iiif/parser": "4.0.7",
+    "@sparkjsdev/spark": "2.4.0",
+    "3d-tiles-renderer": "0.5.4"
   },
   "devDependencies": {
     "vite": "8.3.7"

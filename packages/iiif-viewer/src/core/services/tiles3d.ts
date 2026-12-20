@@ -2,25 +2,11 @@
 // and detecting tilesets whose bounding volumes were exported in Y-up.
 // Framework-free: must not import three.js.
 
+import { hasSplatExtension, mediaTypeOf, pathnameOf } from './modelUrl';
+
 export interface Bounds3 {
   min: readonly [number, number, number];
   max: readonly [number, number, number];
-}
-
-function mediaTypeOf(body: unknown): string | null {
-  if (!body || typeof body !== 'object') return null;
-  const raw = (body as { format?: unknown }).format;
-  if (typeof raw !== 'string') return null;
-  const mediaType = raw.split(';', 1)[0].trim().toLowerCase();
-  return mediaType || null;
-}
-
-function pathnameOf(url: string): string {
-  try {
-    return new URL(url, 'https://example.invalid').pathname;
-  } catch {
-    return url.split(/[?#]/, 1)[0];
-  }
 }
 
 /**
@@ -57,7 +43,7 @@ export function isTilesetUrlAmong(
   if (match) return isTilesetModel(match.body, url);
   if (typeof url === 'string' && url) {
     const path = pathnameOf(url).toLowerCase();
-    if (path.endsWith('.glb') || path.endsWith('.gltf')) return false;
+    if (path.endsWith('.glb') || path.endsWith('.gltf') || hasSplatExtension(path)) return false;
     if (path.endsWith('.json')) return true;
   }
   return isTilesetModel(fallbackBody, url);

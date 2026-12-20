@@ -1,16 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type Ref } from 'react';
-import { Html } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
   Box3,
   type BufferGeometry,
   Matrix4,
   type Object3D,
-  PerspectiveCamera,
   Sphere,
-  Vector3,
 } from 'three';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -18,17 +15,14 @@ import { TilesRenderer, type TileBoundingVolume } from '3d-tiles-renderer/three'
 import { GLTFExtensionsPlugin } from '3d-tiles-renderer/three/plugins';
 import { DEFAULT_LRU_CACHE, LRUCache, type Tile, type Tileset } from '3d-tiles-renderer/core';
 import {
-  fitView,
   inheritRootQuery,
   tilesetUpAxis,
   type Bounds3,
-  type Vec3,
 } from '../../core';
-import { useTranslations } from '../env';
-import { Spinner } from '../layout/Loading';
 import type { AnnotationSurface } from './Annotations';
 import ModelStage, {
-  placeCamera,
+  ModelLoadingChip,
+  useFitOnce,
   useModelStage,
   type PlacedModel,
   type StageModel,
@@ -154,8 +148,7 @@ export default function TilesScene({
   extraModels?: PlacedModel[];
   viewRef?: Ref<ViewHandle>;
 }) {
-  const { camera, gl, size, controls, invalidate } = useThree();
-  const t = useTranslations('Viewer');
+  const { camera, gl, size, invalidate } = useThree();
   const stage = useModelStage();
 
   const [tiles, setTiles] = useState<TilesRenderer | null>(null);
@@ -389,47 +382,7 @@ export default function TilesScene({
   // Fit the camera once when bounds arrive (unless a manifest default Camera is active).
   // Re-runs only if the tileset URL changes or the one-time Y-up orientation flip occurs;
   // never reframes as finer tiles stream in.
-  const frameKey = `${url}:${yUp ? 'y' : 'z'}`;
-  const framedKeyRef = useRef<string | null>(null);
-  const initialTargetRef = useRef<Vector3 | null>(null);
-  const appliedControlsRef = useRef<unknown>(null);
-
-  useEffect(() => {
-    if (stage.cam || !bounds) return;
-    const { center, radius } = bounds.sphere;
-    const orbit = controls as unknown as { target?: Vector3; update?: () => void } | null;
-
-    if (framedKeyRef.current !== frameKey) {
-      framedKeyRef.current = frameKey;
-      appliedControlsRef.current = null;
-      const fov = camera instanceof PerspectiveCamera ? camera.fov : 50;
-      const aspect = size.height > 0 ? size.width / size.height : 1;
-      const c: Vec3 = [center.x, center.y, center.z];
-      const view = fitView(c, radius, [c[0], c[1] + 2, c[2] + 5], fov, aspect);
-      const target = new Vector3(...view.target);
-      initialTargetRef.current = target;
-
-      placeCamera(camera, {
-        position: view.position,
-        target,
-        center,
-        radius,
-        // a small object in metres needs a nearer plane than 1 cm
-        minNear: Math.min(0.01, radius * 0.01),
-      });
-      camera.updateMatrixWorld();
-
-      if (orbit?.target) {
-        orbit.target.copy(target);
-        orbit.update?.();
-        appliedControlsRef.current = orbit;
-      }
-    } else if (orbit?.target && appliedControlsRef.current === null && initialTargetRef.current) {
-      orbit.target.copy(initialTargetRef.current);
-      orbit.update?.();
-      appliedControlsRef.current = orbit;
-    }
-  }, [stage.cam, bounds, frameKey, camera, controls, size.width, size.height]);
+  useFitOnce(bounds?.sphere ?? null, `${url}:${yUp ? 'y' : 'z'}`, Boolean(stage.cam));
 
   // Throw fatal root/initial load errors during render so ModelErrorBoundary displays them.
   if (fatalError) {
@@ -459,17 +412,7 @@ export default function TilesScene({
           tilesContent
         )}
       </group>
-      {!hasLoadedModel && (
-        <Html center position={bounds?.sphere.center} style={{ pointerEvents: 'none' }}>
-          <div
-            className="flex items-center gap-2 rounded-full bg-[var(--ds-surface)]/85 px-3 py-1.5 text-xs text-[var(--ds-fg)] shadow-sm backdrop-blur-sm whitespace-nowrap"
-            role="status"
-          >
-            <Spinner small />
-            <span>{t('loading')}</span>
-          </div>
-        </Html>
-      )}
+      {!hasLoadedModel && <ModelLoadingChip position={bounds?.sphere.center} />}
     </ModelStage>
   );
 }
