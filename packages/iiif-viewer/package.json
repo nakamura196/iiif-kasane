@@ -79,12 +79,12 @@
   },
   "dependencies": {
     "@iiif/parser": "4.0.7",
-    "3d-tiles-renderer": "0.5.4"
+    "3d-tiles-renderer": "0.5.5"
   },
   "devDependencies": {
     "@sparkjsdev/spark": "2.4.0",
     "potree-core": "2.0.17",
-    "vite": "8.3.7"
+    "vite": "8.4.2"
   },
   "publishConfig": {
     "access": "public"
