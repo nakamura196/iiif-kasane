@@ -99,3 +99,25 @@
 - CSS は `iiif-kasane` と `iiif-viewer` の両方に効くようにした。`--iiif-viewer-*` の変数、`.iiif-viewer` の class、`data-iiif-viewer-style` は変えていない（変えると、色を指定しているよそのページが崩れる）
 - `/element/v<版>/` のパスは変えない。`element` は決まった慣習ではないが、変えると既存の埋め込みが壊れる。案内の先頭は npm 経由の jsDelivr（`https://cdn.jsdelivr.net/npm/iiif-kasane@<版>/dist/iiif-kasane.js`）にした。0.2.0 の jsDelivr の URL で、ブラウザで表示できることを確かめた（後から読む部品も含めて）
 - 確かめたこと: 組み立て（`dist/` に iiif-kasane.js・iiif-viewer.js・style.css）、Playwright で 4 通り（新しいタグ／古いファイルと古いタグ／両方を同じページに／jsDelivr の 0.2.0）とも表示され、エラー 0。tsc、vitest 971 件
+
+## 2026-12-19 Prototype: 3D Gaussian splats in a Scene (branch feat/gaussian-splats)
+
+- Added `@sparkjsdev/spark` 2.4.0 (MIT, pinned). Only `three/SplatScene.tsx` imports it, and it is loaded lazily when a splat is shown. Camera, grid, measuring and annotations come from `ModelStage`
+- Size, before -> after (same machine, `npm pack --dry-run`): tarball 2,335,475 -> 3,291,053 bytes (+0.96 MB, +41%), unpacked 8,077,065 -> 10,847,829 (+2.77 MB), 600 -> 609 files. Almost all of it is the tag's splat chunk (2.75 MB, gzip 0.95 MB; spark embeds its WASM and workers). An app that installs the package also gets about 17 MB more in node_modules
+- What a page with the tag loads first (static imports of iiif-kasane.js): gzip 654,953 -> 656,666 bytes (+1.7 KB). In the built tag, a GLB page did not fetch the splat chunk
+- Test data: one compressed PLY from SuperSplat (139,410 splats, 8.5 MB), not published (its rights are not evaluated). It is drawn in the file's own coordinates, so it appears upside down unless the manifest has a RotateTransform. No automatic turn: nothing in the file says which way is up
+- Checked in the browser: display, RotateTransform, measuring, one annotation in front, progressive GLB -> splat, a missing detailed splat keeps the GLB, GLB beside a splat, a splat as an extra model is skipped with a warning, errors for a plain PLY and a 404. Switching GLB/splat 4 times did not grow the texture and geometry counts. Turning the canvas's ACES tone mapping off did not change a pixel of the splat. GLB and 3D Tiles pictures matched the version before this change (6 manifests, 0 to 4 differing pixels)
+- Annotation occlusion: 174 surface points, seen from 10 degrees aside. A tolerance of 1% of the radius wrongly hid 22%, 2% hid 14%; seen from behind, 10% and 11% stayed visible. Chose 2%
+- Limits: spark's raycast visits every splat (6.2 ms median per ray at 139k splats, so about 45 ms at 1M if it scales linearly; not measured), and the marks are checked one ray each when the camera stops. spark needs three >= 0.180, while this package still allows 0.178: there a Vite build of spark passes with a warning (`THREE.Timer` is missing) and creating the renderer throws, so only splats fail. The README says that splats need 0.180. Dropping 0.178 was rejected: it would force an update on people who show no splats. .spz, .splat, .ksplat and .sog are accepted but were not tested, nor were large files or phones
+
+### 2026-12-19, after the code review (8 findings, all fixed)
+
+- Correction to the size above: spark is now bundled into the npm entries (`dist/lib/vendor/spark.js`, with its license) and is no longer a dependency. Reason: spark declares three.js as a required peer, so npm installed three.js for every app, also for those that show only images. Checked by installing the packed file with react, react-dom and jotai only: neither three nor spark is installed. Cost: the tarball holds spark twice (tag and npm entries), 4,251,125 bytes instead of 3,291,053 (2,335,475 before splats); unpacked 13,677,817; 619 files. In exchange, the 17 MB more in node_modules are gone
+- Rejected: spark as an optional peer. An existing 3D app would then have a missing import in its build after an update, even if it shows no splat
+- Progressive GLB -> splat: the splat is now downloaded and decoded while the GLB stays, and checked (file type, renderer) before the switch. The first version only asked with HEAD, so the GLB vanished during the download, a plain PLY replaced it with an error, and hosts that allow only GET never switched
+- `extSplats` (32-bit centres) instead of spark's default 16-bit floats. With the default, a splat at x = 139700 did not show at all. Costs 32 instead of 16 bytes per splat
+- spark averages the three scales of a matrix. Mirrored or stretched splats now use its covariance mode (`covSplats`); the others keep the normal mode
+- Occlusion measured again with the new storage, same 174 points, 10 degrees aside: 1% hid 22%, 2% hid 15%; from behind 11% and 12% stayed visible. Median ray 4.6 ms (139k splats)
+- three 0.178: a direct splat shows an error; a progressive one keeps the GLB and downloads nothing
+- Levels of detail: checked by letting spark build them while loading (139,410 -> 185,939 splats), not with a file from its build-lod tool
+- `e2e/splatScene.spec.ts` makes its own small splats. All 6 tests failed on the build before these fixes

@@ -5,6 +5,7 @@ export * from './services/manifestParser';
 export * from './services/paintedModels';
 export * from './services/contentLanguage';
 export * from './services/modelTransform';
+export * from './services/splats';
 export * from './services/tiles3d';
 export * from './services/utils';
 export * from './services/upgradeV2';

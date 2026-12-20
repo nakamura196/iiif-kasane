@@ -2143,6 +2143,9 @@ export [value] isPuzzleSolved: (b: PuzzleBoard) => boolean
 export [value] isResourceBody: (b: AnnotationBodyItem) => boolean
 export [value] isSceneMatch: (m: ContentSearchMatch) => boolean
 export [value] isSearchHit: (a: { motivations?: readonly string[] | undefined; }) => boolean
+export [value] isSplatModel: (body: unknown, url: string) => boolean
+export [value] isSplatPlyHeader: (header: string) => boolean
+export [value] isSplatUrlAmong: (url: string, options: readonly { url: string; body: unknown; }[], fallbackBody?: unknown) => boolean
 export [value] isTagBody: (b: AnnotationBodyItem) => boolean
 export [value] isTilesetModel: (body: unknown, url: string) => boolean
 export [value] isTilesetUrlAmong: (url: string, options: readonly { url: string; body: unknown; }[], fallbackBody?: unknown) => boolean
@@ -2313,6 +2316,7 @@ export [value] resolveViewerShortcut: (input: ShortcutKeyInput, context: Shortcu
 export [value] resolveViewing: (base: ViewingInfo, override: ViewingOverride) => ViewingInfo
 export [value] rewriteOldGeoHost: (url: string) => string
 export [value] rgbTensor: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number, mean: number[], std: number[]) => Float32Array<ArrayBufferLike>
+export [value] robustBounds: (positions: ArrayLike<number>) => Bounds3 | null
 export [value] rotateLeft: (px: Uint8ClampedArray<ArrayBufferLike>, w: number, h: number) => Uint8ClampedArray<ArrayBufferLike>
 export [value] rotatedBounds: (w: number, h: number, degrees: number) => { w: number; h: number; }
 export [value] rotationFromCss: (css: string, styleClass: string | undefined) => number | undefined

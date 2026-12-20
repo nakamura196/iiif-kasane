@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  lazy,
   startTransition,
   Suspense,
   useCallback,
@@ -11,7 +12,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import { Clone, useGLTF } from '@react-three/drei';
+import { Clone, Html, useGLTF } from '@react-three/drei';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { Box3, Matrix4, PerspectiveCamera, Points, PointsMaterial, Sphere, Vector3, type Camera, type Object3D } from 'three';
 import gsap from 'gsap';
@@ -26,12 +27,14 @@ import {
   showAnnotationsAtom,
   showGridAtom,
 } from '../atoms';
-import { useTheme } from '../env';
+import { useTheme, useTranslations } from '../env';
+import { Spinner } from '../layout/Loading';
 import { storyCameraAtom, storyCameraDoneAtom } from '../overlays/storyState';
 import {
   chosenOption,
   defaultCameraOf,
   fitView,
+  isSplatModel,
   isTilesetModel,
   runFocusFlight,
   sceneSpatialScaleOf,
@@ -61,6 +64,67 @@ export function placeCamera(
     camera.updateProjectionMatrix();
   }
   camera.lookAt(target);
+}
+
+// Fit the camera once per `frameKey` when `sphere` arrives (unless `skip` is true, e.g. when a
+// manifest default Camera is active), and sync the OrbitControls target if controls mount later.
+export function useFitOnce(sphere: Sphere | null, frameKey: string, skip = false) {
+  const { camera, size, controls } = useThree();
+  const framedKeyRef = useRef<string | null>(null);
+  const initialTargetRef = useRef<Vector3 | null>(null);
+  const appliedControlsRef = useRef<unknown>(null);
+
+  useEffect(() => {
+    if (skip || !sphere) return;
+    const { center, radius } = sphere;
+    const orbit = controls as unknown as { target?: Vector3; update?: () => void } | null;
+
+    if (framedKeyRef.current !== frameKey) {
+      framedKeyRef.current = frameKey;
+      appliedControlsRef.current = null;
+      const fov = camera instanceof PerspectiveCamera ? camera.fov : 50;
+      const aspect = size.height > 0 ? size.width / size.height : 1;
+      const c: Vec3 = [center.x, center.y, center.z];
+      const view = fitView(c, radius, [c[0], c[1] + 2, c[2] + 5], fov, aspect);
+      const target = new Vector3(...view.target);
+      initialTargetRef.current = target;
+
+      placeCamera(camera, {
+        position: view.position,
+        target,
+        center,
+        radius,
+        // a small object in metres needs a nearer plane than 1 cm
+        minNear: Math.min(0.01, radius * 0.01),
+      });
+      camera.updateMatrixWorld();
+
+      if (orbit?.target) {
+        orbit.target.copy(target);
+        orbit.update?.();
+        appliedControlsRef.current = orbit;
+      }
+    } else if (orbit?.target && appliedControlsRef.current === null && initialTargetRef.current) {
+      orbit.target.copy(initialTargetRef.current);
+      orbit.update?.();
+      appliedControlsRef.current = orbit;
+    }
+  }, [skip, sphere, frameKey, camera, controls, size.width, size.height]);
+}
+
+export function ModelLoadingChip({ position }: { position?: Vector3 }) {
+  const t = useTranslations('Viewer');
+  return (
+    <Html center position={position} style={{ pointerEvents: 'none' }}>
+      <div
+        className="flex items-center gap-2 rounded-full bg-[var(--ds-surface)]/85 px-3 py-1.5 text-xs text-[var(--ds-fg)] shadow-sm backdrop-blur-sm whitespace-nowrap"
+        role="status"
+      >
+        <Spinner small />
+        <span>{t('loading')}</span>
+      </div>
+    </Html>
+  );
 }
 
 // Place the camera from the manifest's default Camera (Presentation 4.0).
@@ -293,6 +357,9 @@ function TilesetUpgrade({ url, ready, onReady }: { url: string; ready: boolean; 
   return null;
 }
 
+// Imports spark, so load it only when a detailed splat is there to upgrade to.
+const SplatUpgrade = lazy(() => import('./SplatUpgrade'));
+
 // Shared scene features around a format-specific model: camera, grid, view buttons,
 // extra GLBs, annotations, and measuring marks.
 export default function ModelStage({
@@ -322,10 +389,15 @@ export default function ModelStage({
         const url = upgradeUrl(m, choices);
         if (!url) return [];
         const index = m.options.length - 1;
-        const isTileset = isTilesetModel(m.options[index].body, url);
-        // Extra 3D Tiles models stay unsupported, so never upgrade an extra to a tileset.
-        if (isTileset && modelIndex > 0) return [];
-        return [{ id: m.id, url, index, isTileset }];
+        const body = m.options[index].body;
+        const kind: 'tileset' | 'splat' | 'gltf' = isTilesetModel(body, url)
+          ? 'tileset'
+          : isSplatModel(body, url)
+            ? 'splat'
+            : 'gltf';
+        // Extra 3D Tiles and Gaussian splat models stay unsupported, so never upgrade an extra to them.
+        if (kind !== 'gltf' && modelIndex > 0) return [];
+        return [{ id: m.id, url, index, kind }];
       }),
     [paintedModels, choices],
   );
@@ -361,25 +433,24 @@ export default function ModelStage({
           </Suspense>
         </ModelErrorBoundary>
       ))}
-      {upgrades.map((u) => (
-        // Give up a failed detailed version and keep the light one.
-        <ModelErrorBoundary key={u.id}>
-          <Suspense fallback={null}>
-            {u.isTileset ? (
-              <TilesetUpgrade
-                url={u.url}
-                ready={Boolean(model?.ready)}
-                onReady={() => startTransition(() => setChoices((c) => (u.id in c ? c : { ...c, [u.id]: u.index })))}
-              />
-            ) : (
-              <Upgrade
-                url={u.url}
-                onReady={() => startTransition(() => setChoices((c) => (u.id in c ? c : { ...c, [u.id]: u.index })))}
-              />
-            )}
-          </Suspense>
-        </ModelErrorBoundary>
-      ))}
+      {upgrades.map((u) => {
+        const markReady = () =>
+          startTransition(() => setChoices((c) => (u.id in c ? c : { ...c, [u.id]: u.index })));
+        return (
+          // Give up a failed detailed version and keep the light one.
+          <ModelErrorBoundary key={u.id}>
+            <Suspense fallback={null}>
+              {u.kind === 'tileset' ? (
+                <TilesetUpgrade url={u.url} ready={Boolean(model?.ready)} onReady={markReady} />
+              ) : u.kind === 'splat' ? (
+                <SplatUpgrade url={u.url} ready={Boolean(model?.ready)} onReady={markReady} />
+              ) : (
+                <Upgrade url={u.url} onReady={markReady} />
+              )}
+            </Suspense>
+          </ModelErrorBoundary>
+        );
+      })}
       {/* Hide annotation marks while measuring so mark clicks do not mix with picks. */}
       {model?.ready && model.surface && showAnnotations && !stage.measuring && (
         <Annotations surface={model.surface} />

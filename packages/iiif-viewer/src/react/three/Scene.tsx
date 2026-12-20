@@ -30,6 +30,7 @@ import {
   createBasisColorState,
   initialHiddenPartsOf,
   inspectModelScene,
+  isSplatUrlAmong,
   isTilesetUrlAmong,
   type BasisColorState,
   type SceneNodeLike,
@@ -242,6 +243,7 @@ function GltfScene({
 }
 
 const TilesScene = lazy(() => import('./TilesScene'));
+const SplatScene = lazy(() => import('./SplatScene'));
 const EMPTY_EXTRAS: PlacedModel[] = [];
 
 export default function Scene({
@@ -260,10 +262,11 @@ export default function Scene({
   const allOptions = useMemo(() => paintedModels.flatMap((pm) => pm.options), [paintedModels]);
   const mainBody = paintedModels[0] ? chosenOption(paintedModels[0], choices).body : undefined;
   const mainIsTileset = isTilesetUrlAmong(glbUrl, allOptions, mainBody);
+  const mainIsSplat = !mainIsTileset && isSplatUrlAmong(glbUrl, allOptions, mainBody);
 
-  const { gltfExtras, skippedTilesetExtras } = useMemo(() => {
+  const { gltfExtras, skippedExtras } = useMemo(() => {
     if (extraModels.length === 0) {
-      return { gltfExtras: EMPTY_EXTRAS, skippedTilesetExtras: [] as string[] };
+      return { gltfExtras: EMPTY_EXTRAS, skippedExtras: [] as string[] };
     }
     const kept: PlacedModel[] = [];
     const skipped: string[] = [];
@@ -272,30 +275,40 @@ export default function Scene({
         extraModels.length === paintedModels.length - 1 && paintedModels[i + 1]
           ? chosenOption(paintedModels[i + 1], choices).body
           : undefined;
-      if (isTilesetUrlAmong(m.url, allOptions, fallbackBody)) {
+      if (
+        isTilesetUrlAmong(m.url, allOptions, fallbackBody) ||
+        isSplatUrlAmong(m.url, allOptions, fallbackBody)
+      ) {
         skipped.push(m.url);
       } else {
         kept.push(m);
       }
     });
-    return { gltfExtras: kept, skippedTilesetExtras: skipped };
+    return { gltfExtras: kept, skippedExtras: skipped };
   }, [extraModels, allOptions, paintedModels, choices]);
 
   const warnedExtrasRef = useRef('');
-  const skippedKey = skippedTilesetExtras.join('\n');
+  const skippedKey = skippedExtras.join('\n');
   useEffect(() => {
     if (!skippedKey || warnedExtrasRef.current === skippedKey) return;
     warnedExtrasRef.current = skippedKey;
     console.warn(
-      '[iiif-viewer] Extra 3D Tiles models are not supported yet and were skipped:',
-      skippedTilesetExtras,
+      '[iiif-viewer] Extra 3D Tiles and Gaussian splat models are not supported yet and were skipped:',
+      skippedExtras,
     );
-  }, [skippedKey, skippedTilesetExtras]);
+  }, [skippedKey, skippedExtras]);
 
   if (mainIsTileset) {
     return (
       <Suspense fallback={null}>
         <TilesScene url={glbUrl} extraModels={gltfExtras} viewRef={viewRef} />
+      </Suspense>
+    );
+  }
+  if (mainIsSplat) {
+    return (
+      <Suspense fallback={null}>
+        <SplatScene url={glbUrl} extraModels={gltfExtras} viewRef={viewRef} />
       </Suspense>
     );
   }
