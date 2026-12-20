@@ -268,10 +268,28 @@ function Upgrade({ url, onReady }: { url: string; onReady: () => void }) {
 
 // Switch a progressive model whose detailed option is a tileset once the light model
 // is ready; tilesets stream progressively and must not be passed to useGLTF.
-function TilesetUpgrade({ ready, onReady }: { ready: boolean; onReady: () => void }) {
+// The switch unmounts the light model, so first check that the root tileset can be read:
+// a missing, broken or login-protected one must leave the light model on screen.
+function TilesetUpgrade({ url, ready, onReady }: { url: string; ready: boolean; onReady: () => void }) {
+  const onReadyRef = useRef(onReady);
   useEffect(() => {
-    if (ready) onReady();
-  }, [ready, onReady]);
+    onReadyRef.current = onReady;
+  }, [onReady]);
+  useEffect(() => {
+    if (!ready) return;
+    const abort = new AbortController();
+    fetch(url, { signal: abort.signal })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const tileset = (await res.json()) as { asset?: unknown; root?: unknown } | null;
+        if (!tileset?.asset || !tileset.root) throw new Error('not a tileset');
+        if (!abort.signal.aborted) onReadyRef.current();
+      })
+      .catch((e: unknown) => {
+        if (!abort.signal.aborted) console.warn('[iiif-viewer] Detailed 3D Tiles not available, keeping the light model:', e);
+      });
+    return () => abort.abort();
+  }, [url, ready]);
   return null;
 }
 
@@ -349,6 +367,7 @@ export default function ModelStage({
           <Suspense fallback={null}>
             {u.isTileset ? (
               <TilesetUpgrade
+                url={u.url}
                 ready={Boolean(model?.ready)}
                 onReady={() => startTransition(() => setChoices((c) => (u.id in c ? c : { ...c, [u.id]: u.index })))}
               />

@@ -69,6 +69,8 @@ export function isTilesetUrlAmong(
  *
  * Used so signed tileset tokens reach tile and sub-tileset requests without leaking
  * to other origins; relative, invalid, or query-less URLs are returned unchanged.
+ * Parameters are copied as written, not decoded and encoded again: a signature may be
+ * compared character by character (`~` would become `%7E`).
  */
 export function inheritRootQuery(tileUrl: string, rootUrl: string): string {
   let root: URL;
@@ -85,14 +87,13 @@ export function inheritRootQuery(tileUrl: string, rootUrl: string): string {
   if (root.origin === 'null' || target.origin !== root.origin) return tileUrl;
 
   const existingKeys = new Set(target.searchParams.keys());
-  let changed = false;
-  for (const [key, value] of root.searchParams) {
-    if (!existingKeys.has(key)) {
-      target.searchParams.append(key, value);
-      changed = true;
-    }
-  }
-  return changed ? target.toString() : tileUrl;
+  const missing = root.search
+    .slice(1)
+    .split('&')
+    .filter((part) => part && ![...new URLSearchParams(part).keys()].some((key) => existingKeys.has(key)));
+  if (missing.length === 0) return tileUrl;
+  target.search = [target.search.slice(1), ...missing].filter(Boolean).join('&');
+  return target.toString();
 }
 
 function isValidBounds(b: Bounds3 | null | undefined): b is Bounds3 {

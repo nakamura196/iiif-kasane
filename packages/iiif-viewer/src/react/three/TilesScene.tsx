@@ -169,6 +169,10 @@ export default function TilesScene({
   const [rawBounds, setRawBounds] = useState<{ url: string; box: Box3; sphere: Sphere } | null>(null);
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const hasLoadedModel = loadedUrl === url;
+  // Set once the up axis will not change any more. Until then the stage is not "ready":
+  // a later flip would place the camera again and lose a story view already flown to.
+  const [settledUrl, setSettledUrl] = useState<string | null>(null);
+  const orientationSettled = settledUrl === url;
   const hasShownModelRef = useRef(false);
   const [fatalErrorState, setFatalErrorState] = useState<{ url: string; error: Error } | null>(null);
   const fatalError = fatalErrorState?.url === url ? fatalErrorState.error : null;
@@ -212,10 +216,10 @@ export default function TilesScene({
             box: bounds.box,
             sphere: bounds.sphere,
             surface: annotationSurface,
-            ready: hasLoadedModel,
+            ready: hasLoadedModel && orientationSettled,
           }
         : null,
-    [bounds, annotationSurface, hasLoadedModel],
+    [bounds, annotationSurface, hasLoadedModel, orientationSettled],
   );
 
   // Create and manage the imperative TilesRenderer instance (StrictMode-safe).
@@ -294,6 +298,7 @@ export default function TilesScene({
             if (tilesRef.current === renderer) tilesRef.current = null;
             renderer.group.visible = false;
             setLoadedUrl((prev) => (prev === url ? null : prev));
+            setSettledUrl((prev) => (prev === url ? null : prev));
             setOrientation({ url, yUp: true });
             return;
           }
@@ -301,6 +306,7 @@ export default function TilesScene({
       }
       hasShownModelRef.current = true;
       setLoadedUrl(url);
+      if (yUp || orientationCheckedUrlRef.current === url) setSettledUrl(url);
     };
 
     const onLoadError = (e: { tile: Tile | null; error: Error; url: string | URL }) => {
@@ -316,7 +322,12 @@ export default function TilesScene({
     };
 
     const onTilesLoadEnd = () => {
-      if (cancelled || hasShownModelRef.current) return;
+      if (cancelled) return;
+      if (hasShownModelRef.current) {
+        // Every tile for this view is in and none told the axis: go on with the current one.
+        setSettledUrl(url);
+        return;
+      }
       const stats = (renderer as unknown as { stats?: TilesStats }).stats;
       if (stats && stats.downloading === 0 && stats.parsing === 0 && stats.queued === 0 && stats.failed > 0) {
         setFatalErrorState({ url, error: lastTileError ?? new Error('Failed to load 3D Tiles') });

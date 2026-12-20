@@ -227,6 +227,15 @@ describe('inheritRootQuery', () => {
     );
   });
 
+  it('copies parameters exactly as written, without encoding them again', () => {
+    expect(
+      inheritRootQuery(
+        'https://cdn.example.org/scan/tile.glb?a=x~y',
+        'https://cdn.example.org/scan/tileset.json?Signature=ab~c-d_e&Key=a%2Fb+c&flag',
+      ),
+    ).toBe('https://cdn.example.org/scan/tile.glb?a=x~y&Signature=ab~c-d_e&Key=a%2Fb+c&flag');
+  });
+
   it('keeps existing tile parameters and only adds missing ones', () => {
     expect(
       inheritRootQuery('https://cdn.example.org/scan/tile.glb?token=own&v=2', signedRoot),
