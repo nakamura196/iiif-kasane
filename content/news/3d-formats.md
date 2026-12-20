@@ -3,6 +3,8 @@ date: 2026-12-20
 title.ja: 3D Tiles・3D ガウシアンスプラット・点群に対応しました
 title.en: Kasane now shows 3D Tiles, Gaussian splats and point clouds
 action.href: /samples/kasane
+video.ja: G1GdndvjdjA
+video.en: HpLcSaOxJdE
 ---
 
 ## ja
