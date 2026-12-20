@@ -71,6 +71,24 @@ export const SAMPLES: Sample[] = [
     manifest: 'https://kasane-samples.ldas.jp/rotunde/manifest.json',
   },
   {
+    id: 'gardos-tower-splats', media: '3d',
+    title: { ja: 'ガルドシュ塔（3D ガウシアンスプラット）', en: 'Gardoš tower (3D Gaussian splats)' },
+    note: {
+      ja: 'ベオグラードの塔を、ドローンの写真 206 枚から約 65 万個のガウシアンで表した例（Mladen Milić、CC BY-NC 4.0）。ファイルは上下が逆なので、マニフェストの RotateTransform で向きを直しています',
+      en: 'A tower in Belgrade, shown as about 650,000 Gaussians made from 206 drone photos (Mladen Milić, CC BY-NC 4.0). The file is upside down, so the manifest turns it with a RotateTransform',
+    },
+    manifest: 'https://kasane-samples.ldas.jp/gardos-tower/manifest.json',
+  },
+  {
+    id: 'utah-capitol-points', media: '3d',
+    title: { ja: 'ユタ州議事堂（点群）', en: 'Utah State Capitol (point cloud)' },
+    note: {
+      ja: '航空レーザー測量の点群、約 348 万点（ユタ州と協力機関、OpenTopography 配布、CC BY 4.0）。Potree 形式に分割してあり、見ている範囲に必要な点を読み込みます',
+      en: 'An airborne lidar point cloud of about 3.48 million points (State of Utah and partners, distributed by OpenTopography, CC BY 4.0). It is split into the Potree format, and the points needed for the view are loaded',
+    },
+    manifest: 'https://kasane-samples.ldas.jp/utah-capitol/manifest.json',
+  },
+  {
     id: 'uthina-panorama-360', media: 'image',
     title: { ja: '360° パノラマ写真（ウティナ 4 地点）', en: '360° equirectangular panoramas (Uthina, 4 viewpoints)' },
     note: {
