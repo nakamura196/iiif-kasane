@@ -116,6 +116,71 @@ The panel shows tabs according to the content of the resource. A tab with nothin
 - Captions and transcripts, if any, appear in the information panel.
 - A page that combines several media plays them together.
 
+## 3D Tiles, Gaussian splats and point clouds
+
+Besides GLB and glTF models, a Scene can show three more kinds of 3D data. This section goes through them with the samples, and then shows how to open your own data.
+
+- **3D Tiles**: a large model split into many small tiles. Finer tiles are used for the parts that look larger on screen.
+- **3D Gaussian splats**: a scene made from photos as many soft, colored blobs.
+- **Point clouds**: points with a position and a color, such as a lidar survey, in the Potree 1.x format. Only the points needed for the current view are loaded.
+
+### Step 1. Open a sample
+
+The [Kasane samples](../samples/kasane/) page has one example of each format. Press "Open in viewer".
+
+![The three samples on the samples page](../../help/3d-formats/samples.en.webp)
+
+### Step 2. Look at the model
+
+The model is on the right and its description is on the left. The controls are the same as for any 3D model (see "3D models" above): drag to turn, use the wheel to zoom, and press "Fit" to see the whole model again.
+
+![The 3D Tiles sample: a fountain from the 1873 World's Fair in Vienna](../../help/3d-formats/tiles.en.webp)
+
+Gaussian splats look much like a photograph near the middle of the captured area. Near its edge the blobs are sparse and look blurred.
+
+![The Gaussian splat sample: the Gardoš tower in Belgrade](../../help/3d-formats/splats.en.webp)
+
+Zoom into a point cloud and more points load. Very close, you can see the individual points.
+
+![The point cloud sample: the Utah State Capitol](../../help/3d-formats/points.en.webp)
+
+### Step 3. Check the rights
+
+The "Rights" tab shows the credit and the license given in the manifest. Two of the samples may not be used commercially (CC BY-NC 4.0). Check the terms before you reuse the data.
+
+### Step 4. Write a manifest for your own data
+
+In a Scene, give the URL of the data as the body of a painting annotation:
+
+```json
+{
+  "type": "Annotation",
+  "motivation": ["painting"],
+  "body": {
+    "id": "https://example.org/fountain/tiles/tileset.json",
+    "type": "Model",
+    "format": "application/3dtiles+json"
+  },
+  "target": { "id": "https://example.org/manifest.json/scene/1", "type": "Scene" }
+}
+```
+
+How Kasane tells the formats apart:
+
+- **3D Tiles**: the URL of `tileset.json`, or `"format": "application/3dtiles+json"`.
+- **Gaussian splats**: the file itself, ending in `.ply`, `.spz`, `.splat`, `.ksplat` or `.sog`. A `.ply` file is always read as Gaussian splats. The formats `model/ply`, `application/ply`, `model/vnd.gaussian-splat` and `model/spz` also work.
+- **Point clouds**: the URL of `cloud.js`, which PotreeConverter 1.x writes. Potree 2 (`metadata.json`) is not supported. Data written as LAS or LAZ cannot be read; keep the default binary output.
+
+A `RotateTransform` or other transform on the body works as for a GLB model. The Gaussian splat sample uses one to turn its upside-down file the right way up. See the [samples' manifests](https://kasane-samples.ldas.jp/) for complete examples.
+
+If the data is on another site, that server must allow cross-origin requests (CORS).
+
+### Step 5. Open it
+
+Enter the URL of your manifest on the top page and press "View".
+
+![The URL of a manifest entered on the top page](../../help/3d-formats/open.en.webp)
+
 ## Annotations
 
 Annotations are shown on top of the resource.
@@ -198,7 +263,7 @@ For images protected by IIIF authentication (Authorization Flow API 2.0), a "Log
 
 ### "This kind of content cannot be displayed"
 
-The content is of a kind that Kasane cannot handle yet. For 3D, Kasane supports models in GLB format and point clouds.
+The content is of a kind that Kasane cannot handle yet. For 3D, Kasane supports GLB and glTF models, 3D Tiles, 3D Gaussian splats and point clouds (see "3D Tiles, Gaussian splats and point clouds").
 
 ### Inference says the image could not be loaded
 
