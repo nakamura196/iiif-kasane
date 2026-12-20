@@ -660,6 +660,18 @@ export [type] interface BasisSummary {
     meshCount: number;
     color: string;
 }
+export [type] interface Bounds3 {
+    min: readonly [
+        number,
+        number,
+        number
+    ];
+    max: readonly [
+        number,
+        number,
+        number
+    ];
+}
 export [type] interface Box {
     x: number;
     y: number;
@@ -2100,6 +2112,7 @@ export [value] imageToCanvasOf: (layer: { target?: undefined | { x: number; y: n
 export [value] imageViewParams: (v: GeorefImageView) => Partial<Record<"annotations" | "autoRotateOnSelect" | "canvas" | "centerX" | "centerY" | "clustering" | "id" | "license" | "mapLat" | "mapLng" | "mapZoom" | "rotation" | "search" | "zoom", null | string>>
 export [value] imageViewToStage: (v: GeorefImageView, stage: StageGeometry, canvasWidth: number, canvasHeight: number, rotation?: number) => StageView
 export [value] infoCandidateOf: (json: unknown, url: string) => CompareCandidate | null
+export [value] inheritRootQuery: (tileUrl: string, rootUrl: string) => string
 export [value] initialExpansion: (graph: AnnotationGraph, rootId: string, limit?: number) => Set<string>
 export [value] initialHiddenPartsOf: (parts: readonly ModelPart[]) => Record<string, boolean>
 export [value] inlineSharedServices: <T>(manifest: T) => T
@@ -2131,6 +2144,8 @@ export [value] isResourceBody: (b: AnnotationBodyItem) => boolean
 export [value] isSceneMatch: (m: ContentSearchMatch) => boolean
 export [value] isSearchHit: (a: { motivations?: readonly string[] | undefined; }) => boolean
 export [value] isTagBody: (b: AnnotationBodyItem) => boolean
+export [value] isTilesetModel: (body: unknown, url: string) => boolean
+export [value] isTilesetUrlAmong: (url: string, options: readonly { url: string; body: unknown; }[], fallbackBody?: unknown) => boolean
 export [value] isTocNodeActive: (node: TocNode, canvasId: string | undefined, time?: number) => boolean
 export [value] isUnresolvableEditorId: (url: string | undefined) => boolean
 export [value] isVideoLayer: (layer: ImageLayer) => boolean
@@ -2371,6 +2386,8 @@ export [value] tilesCovering: (service: ImageServiceRef, info: ImageInfo, scheme
 export [value] tilesFor: (view: MapView, width: number, height: number, template: string) => MapTile[]
 export [value] tilesForRegion: (service: ImageServiceRef, info: ImageInfo, scheme: { width: number; height: number; scaleFactors: number[]; }, region: ImageRegion, longSide: number, limit?: number) => null | { scaleFactor: number; tiles: Tile[]; }
 export [value] tilesForView: (service: ImageServiceRef, info: ImageInfo, scheme: { width: number; height: number; scaleFactors: number[]; }, screenPxPerSourcePx: number, visible: ImageRegion, limit?: number) => Tile[]
+export [value] tilesetIsYUp: (content: Bounds3, tile: Bounds3) => boolean
+export [value] tilesetUpAxis: (content: Bounds3, tile: Bounds3) => "y" | "z" | null
 export [value] timedCaptionsOf: (container: unknown) => TimedCaptions[]
 export [value] timedTextsOf: (container: unknown) => TimedText[]
 export [value] timelineImageUrl: (item: TimelineItem, maxPx?: number) => string | undefined
