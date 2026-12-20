@@ -45,7 +45,10 @@ export default function MeasureMarks({
       ))}
       {a && b && mid && (
         <>
-          <Line points={[a, b]} color="#f97316" lineWidth={2} depthTest={false} renderOrder={998} />
+          {/* From `a`, because the line is drawn in 32-bit floats: survey coordinates (4514272 m) would be off by up to 0.25 m. */}
+          <group position={a}>
+            <Line points={[[0, 0, 0], b.clone().sub(a)]} color="#f97316" lineWidth={2} depthTest={false} renderOrder={998} />
+          </group>
           <Html position={mid} center style={{ pointerEvents: 'none' }}>
             <div className="px-2 py-0.5 rounded bg-white/90 dark:bg-gray-800/90 text-sm font-medium text-gray-900 dark:text-gray-100 shadow whitespace-nowrap">
               {formatLength(distanceBetween(a.toArray(), b.toArray()), scale)}

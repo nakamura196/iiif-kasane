@@ -35,6 +35,7 @@ import {
   type BasisColorState,
   type SceneNodeLike,
 } from '../../core';
+import { isPotreeUrlAmong } from '../../core/services/potree';
 
 export type { PlacedModel, ViewHandle } from './ModelStage';
 
@@ -244,6 +245,7 @@ function GltfScene({
 
 const TilesScene = lazy(() => import('./TilesScene'));
 const SplatScene = lazy(() => import('./SplatScene'));
+const PotreeScene = lazy(() => import('./PotreeScene'));
 const EMPTY_EXTRAS: PlacedModel[] = [];
 
 export default function Scene({
@@ -263,6 +265,7 @@ export default function Scene({
   const mainBody = paintedModels[0] ? chosenOption(paintedModels[0], choices).body : undefined;
   const mainIsTileset = isTilesetUrlAmong(glbUrl, allOptions, mainBody);
   const mainIsSplat = !mainIsTileset && isSplatUrlAmong(glbUrl, allOptions, mainBody);
+  const mainIsPotree = !mainIsTileset && !mainIsSplat && isPotreeUrlAmong(glbUrl, allOptions, mainBody);
 
   const { gltfExtras, skippedExtras } = useMemo(() => {
     if (extraModels.length === 0) {
@@ -277,7 +280,8 @@ export default function Scene({
           : undefined;
       if (
         isTilesetUrlAmong(m.url, allOptions, fallbackBody) ||
-        isSplatUrlAmong(m.url, allOptions, fallbackBody)
+        isSplatUrlAmong(m.url, allOptions, fallbackBody) ||
+        isPotreeUrlAmong(m.url, allOptions, fallbackBody)
       ) {
         skipped.push(m.url);
       } else {
@@ -293,7 +297,7 @@ export default function Scene({
     if (!skippedKey || warnedExtrasRef.current === skippedKey) return;
     warnedExtrasRef.current = skippedKey;
     console.warn(
-      '[iiif-viewer] Extra 3D Tiles and Gaussian splat models are not supported yet and were skipped:',
+      '[iiif-viewer] Extra 3D Tiles, Gaussian splat and point cloud models are not supported yet and were skipped:',
       skippedExtras,
     );
   }, [skippedKey, skippedExtras]);
@@ -309,6 +313,13 @@ export default function Scene({
     return (
       <Suspense fallback={null}>
         <SplatScene url={glbUrl} extraModels={gltfExtras} viewRef={viewRef} />
+      </Suspense>
+    );
+  }
+  if (mainIsPotree) {
+    return (
+      <Suspense fallback={null}>
+        <PotreeScene url={glbUrl} extraModels={gltfExtras} viewRef={viewRef} />
       </Suspense>
     );
   }

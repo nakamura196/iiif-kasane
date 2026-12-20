@@ -44,6 +44,7 @@ import {
   type DefaultCamera,
   type Vec3,
 } from '../../core';
+import { checkPotreeCloud, isPotreeModel } from '../../core/services/potree';
 import Annotations, { type AnnotationSurface } from './Annotations';
 import MeasureMarks, { useMeasure } from './MeasureTool';
 import ModelErrorBoundary from './ModelErrorBoundary';
@@ -330,11 +331,26 @@ function Upgrade({ url, onReady }: { url: string; onReady: () => void }) {
   return null;
 }
 
-// Switch a progressive model whose detailed option is a tileset once the light model
-// is ready; tilesets stream progressively and must not be passed to useGLTF.
-// The switch unmounts the light model, so first check that the root tileset can be read:
+function checkTileset(json: unknown): void {
+  const tileset = json as { asset?: unknown; root?: unknown } | null;
+  if (!tileset?.asset || !tileset.root) throw new Error('not a tileset');
+}
+
+// Switch a progressive model whose detailed option is a tileset or a Potree point cloud once the
+// light model is ready; these stream progressively and must not be passed to useGLTF.
+// The switch unmounts the light model, so first check that the root file can be read:
 // a missing, broken or login-protected one must leave the light model on screen.
-function TilesetUpgrade({ url, ready, onReady }: { url: string; ready: boolean; onReady: () => void }) {
+function StreamedUpgrade({
+  url,
+  ready,
+  check,
+  onReady,
+}: {
+  url: string;
+  ready: boolean;
+  check: (json: unknown) => void; // throws when the root file cannot be shown
+  onReady: () => void;
+}) {
   const onReadyRef = useRef(onReady);
   useEffect(() => {
     onReadyRef.current = onReady;
@@ -345,15 +361,14 @@ function TilesetUpgrade({ url, ready, onReady }: { url: string; ready: boolean; 
     fetch(url, { signal: abort.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const tileset = (await res.json()) as { asset?: unknown; root?: unknown } | null;
-        if (!tileset?.asset || !tileset.root) throw new Error('not a tileset');
+        check(await res.json());
         if (!abort.signal.aborted) onReadyRef.current();
       })
       .catch((e: unknown) => {
-        if (!abort.signal.aborted) console.warn('[iiif-viewer] Detailed 3D Tiles not available, keeping the light model:', e);
+        if (!abort.signal.aborted) console.warn('[iiif-viewer] Detailed model not available, keeping the light model:', e);
       });
     return () => abort.abort();
-  }, [url, ready]);
+  }, [url, ready, check]);
   return null;
 }
 
@@ -390,12 +405,14 @@ export default function ModelStage({
         if (!url) return [];
         const index = m.options.length - 1;
         const body = m.options[index].body;
-        const kind: 'tileset' | 'splat' | 'gltf' = isTilesetModel(body, url)
+        const kind: 'tileset' | 'splat' | 'potree' | 'gltf' = isTilesetModel(body, url)
           ? 'tileset'
           : isSplatModel(body, url)
             ? 'splat'
-            : 'gltf';
-        // Extra 3D Tiles and Gaussian splat models stay unsupported, so never upgrade an extra to them.
+            : isPotreeModel(body, url)
+              ? 'potree'
+              : 'gltf';
+        // Extra 3D Tiles, Gaussian splat and point cloud models stay unsupported, so never upgrade an extra to them.
         if (kind !== 'gltf' && modelIndex > 0) return [];
         return [{ id: m.id, url, index, kind }];
       }),
@@ -440,8 +457,13 @@ export default function ModelStage({
           // Give up a failed detailed version and keep the light one.
           <ModelErrorBoundary key={u.id}>
             <Suspense fallback={null}>
-              {u.kind === 'tileset' ? (
-                <TilesetUpgrade url={u.url} ready={Boolean(model?.ready)} onReady={markReady} />
+              {u.kind === 'tileset' || u.kind === 'potree' ? (
+                <StreamedUpgrade
+                  url={u.url}
+                  ready={Boolean(model?.ready)}
+                  check={u.kind === 'potree' ? checkPotreeCloud : checkTileset}
+                  onReady={markReady}
+                />
               ) : u.kind === 'splat' ? (
                 <SplatUpgrade url={u.url} ready={Boolean(model?.ready)} onReady={markReady} />
               ) : (

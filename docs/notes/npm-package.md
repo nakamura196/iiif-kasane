@@ -121,3 +121,37 @@
 - three 0.178: a direct splat shows an error; a progressive one keeps the GLB and downloads nothing
 - Levels of detail: checked by letting spark build them while loading (139,410 -> 185,939 splats), not with a file from its build-lod tool
 - `e2e/splatScene.spec.ts` makes its own small splats. All 6 tests failed on the build before these fixes
+
+## 2026-12-19: Potree point clouds (prototype, on top of #417)
+
+- Question: can potree-core 2.0.17 read the old `cloud.js` format with three.js 0.187? Yes. Test data: an
+  aerial scan, version 1.7, 3,481,512 points, `.bin` nodes, 54 MB, not in this repository. A view of the
+  whole scan at 1000 x 700 loaded 128 nodes (744,568 points) without an error.
+- potree-core is put inside the package like spark. npm tarball 4,251,125 -> 4,466,373 bytes.
+- Gaps in potree-core handled in `potreeAsset.ts`: it reads an error page (404) as points; it skips unknown
+  attributes, which shifts the bytes after them; it drops the promise of the points of a node that also has
+  a hierarchy file, so a failure left "loading" on screen; it leaves the geometry of the root node.
+- Marks hidden behind points: a point is hit within the gap to its neighbours (spacing / 2^level of the
+  finest node shown there). 100 marks on the ground and 100 placed 30 m below, seen from above / at 45 degrees:
+  half the gap showed 32 / 46 buried marks, the whole gap 0 / 11, twice the gap 0 / 5. Ground marks seen:
+  99 / 86, 99 / 83, 98 / 82. Chosen: the whole gap.
+- The file's own coordinates are kept (4,514,272 m here), so that notes can use survey coordinates. The line
+  of the measuring tool was drawn in 32-bit floats from the origin; it now starts at its first point.
+- Speed: median 16.7 ms per frame while rotating with 40 marks (1280 x 800, headless Chromium on a Mac).
+- Not checked: PotreeConverter 2 (`metadata.json`) is not recognized; version 1.8 and LAS/LAZ nodes are refused
+  or untested; clouds without colour (drawn by height); three.js 0.178; phones; real GPU memory use.
+
+### 2026-12-20, after the code review (6 findings, all fixed)
+
+- Correction to "drawn by height" above: potree-core's height mode takes the z of the scene, which is not up
+  after the turn to y up, so a cloud without colours had one flat colour. The colours are now computed from
+  the z of the file when a node arrives.
+- Colours were too bright: potree-core's default treats the sRGB colours of the file as linear. A grey of 90
+  was drawn about 70 levels brighter. Both encodings are now set to the same value.
+- Correction to the marks above: the gap is now taken from the finest node shown around each point, not from
+  anywhere below its node. Same data, the whole gap: buried marks seen 0 from above, 7 at 45 degrees (was 11);
+  ground marks 99 and 82.
+- A page or a cut file sent with status 200 left "loading" on screen; now it is an error. A progressive model
+  keeps its light version when the cloud is LAS/LAZ or has unknown attributes. The Fit button works when the
+  first view misses the cloud.
+- `e2e/potreeScene.spec.ts` makes its own small cloud. 6 of its 14 tests failed before these fixes.
