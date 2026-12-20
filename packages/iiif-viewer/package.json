@@ -78,6 +78,7 @@
     }
   },
   "dependencies": {
+    "3d-tiles-renderer": "0.5.4",
     "@iiif/parser": "4.0.7"
   },
   "devDependencies": {

@@ -1,69 +1,90 @@
 'use client';
 
-import { useState, useRef, useMemo, useCallback } from 'react';
+import { useState, useRef, useMemo, useCallback, useEffect } from 'react';
 import { useThree, useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
-import AnnotationMarker from '../three/AnnotationMarker';
-import AreaMarker from '../three/AreaMarker';
+import AnnotationMarker from './AnnotationMarker';
+import AreaMarker from './AreaMarker';
 import { useAtom, useAtomValue } from 'jotai';
-import { annotationsAtom, visibleAnnotationsAtom } from '../atoms';
-import { selectedAnnotationIdAtom } from '../atoms';
+import { annotationsAtom, selectedAnnotationIdAtom, visibleAnnotationsAtom } from '../atoms';
 import { storyNotesAtom, storyOpenAtom } from '../overlays/storyState';
 import { useTranslations } from '../env';
-import { useEffect } from 'react';
-import { Vector3, Mesh, Frustum, Matrix4, Raycaster, Box3, Sphere } from 'three';
-import { computeFocusCamera, runFocusFlight } from '../../core';
-import { groupByRegion } from '../../core';
-import { GLTF } from 'three-stdlib';
+import { Vector3, Object3D, Frustum, Matrix4, Raycaster } from 'three';
+import { computeFocusCamera, groupByRegion, runFocusFlight } from '../../core';
 
-// 再利用可能なオブジェクト
+// Reusable scratch objects for per-frame occlusion checks.
 const sharedFrustum = new Frustum();
 const sharedMatrix = new Matrix4();
 const sharedRaycaster = new Raycaster();
+// Disable hit radii on points and lines so point tiles do not hide every mark.
+sharedRaycaster.params.Points.threshold = 0;
+sharedRaycaster.params.Line.threshold = 0;
 const sharedCameraDirection = new Vector3();
 const sharedToAnnotation = new Vector3();
-const prevCameraPosition = new Vector3();
 
-// パフォーマンス設定
-const CAMERA_MOVE_THRESHOLD = 0.01; // カメラ移動の閾値（スクロール時の微小な動きを無視）
-const IDLE_FRAMES_BEFORE_RAYCAST = 30; // 停止後このフレーム数待ってからRaycast（約0.5秒 @ 60fps）
+const CAMERA_MOVE_THRESHOLD = 0.01; // ignore tiny camera jitter
+const IDLE_FRAMES_BEFORE_RAYCAST = 30; // ~0.5s at 60fps
+// Cap streaming-triggered occlusion passes to ~5% of wall-clock time (1 / (1 + 20)).
+const SUBSCRIBE_COOLDOWN_FACTOR = 20;
+const DEFAULT_TOLERANCE = () => 0.01;
 
-export default function Annotations({ model }: { model: GLTF }) {
+/** Surface that annotation marks sit on, used for occlusion raycasts and focus framing. */
+export interface AnnotationSurface {
+  objects: Object3D[];
+  center: [number, number, number];
+  radius: number;
+  tolerance?: (distance: number) => number;
+  subscribe?: (onChange: () => void) => () => void;
+}
+
+export default function Annotations({ surface }: { surface: AnnotationSurface }) {
   const t = useTranslations('Viewer');
   const [openAnnotationId, setOpenAnnotationId] = useState<string | null>(null);
   const [selectedAnnotationId, setSelectedAnnotationId] = useAtom(selectedAnnotationIdAtom);
   const [annotations] = useAtom(annotationsAtom);
   const [visibleAnnotations] = useAtom(visibleAnnotationsAtom);
   const { camera } = useThree();
-  // OrbitControls(makeDefault)。注視点(target)を動かす・飛行中に無効化するために取得。
+  // OrbitControls (makeDefault) for updating target and pausing controls during flights.
   const controls = useThree((s) => s.controls) as unknown as
     | { target: Vector3; update?: () => void; enabled?: boolean }
     | null;
-  const [meshList, setMeshList] = useState<Mesh[]>([]);
   const [visibilityMap, setVisibilityMap] = useState<Record<string, boolean>>({});
+  const prevCameraPositionRef = useRef(new Vector3());
   const idleFrameCountRef = useRef(0);
-  const needsRaycastRef = useRef(true);
+  const needsImmediateRaycastRef = useRef(true);
+  const subscribeStaleRef = useRef(false);
+  const lastPassDurationRef = useRef(0);
+  const lastPassEndRef = useRef(0);
 
+  const markStale = useCallback(() => {
+    subscribeStaleRef.current = true;
+  }, []);
+
+  const scheduleRaycast = useCallback(() => {
+    idleFrameCountRef.current = 0;
+    needsImmediateRaycastRef.current = true;
+  }, []);
+
+  // Re-run after the idle wait when the surface changes; geometry updates only mark stale
+  // so streaming tiles do not reset the wait.
   useEffect(() => {
-    const meshes: Mesh[] = [];
-    model.scene.traverse((child) => {
-      if (child.type === 'Mesh') {
-        meshes.push(child as Mesh);
-      }
-    });
-    setMeshList(meshes);
-  }, [model]);
+    scheduleRaycast();
+    return surface.subscribe?.(markStale);
+  }, [surface, scheduleRaycast, markStale]);
 
-  // 同じ場所（target.id が同じ）の注釈は、印を 1 つにまとめる
-  // 検索・絞り込みで外れた注釈の印は出さない
+  // Re-run after the idle wait when annotations change.
+  useEffect(() => {
+    scheduleRaycast();
+  }, [annotations, scheduleRaycast]);
+
+  // Group annotations sharing the same target region into a single mark.
   const regionGroups = useMemo(() => groupByRegion(visibleAnnotations), [visibleAnnotations]);
-  // 番号は一覧と同じく、全注釈の中での順番
+  // Preserve 1-based numbering from the full annotation list.
   const numberOf = useMemo(
     () => new Map(annotations.map((a, i) => [a.id, i + 1])),
     [annotations],
   );
 
-  // アノテーション位置をメモ化
   const annotationPositions = useMemo(() => {
     const positions: Record<string, Vector3> = {};
     annotations.forEach((annotation) => {
@@ -75,40 +96,51 @@ export default function Annotations({ model }: { model: GLTF }) {
     return positions;
   }, [annotations]);
 
-  // カメラが停止した時のみRaycastを実行
+  // Run occlusion raycasts once the camera settles, throttled to at most once per 30 frames
+  // (and at most ~5% of wall-clock time for passes triggered only by streaming updates).
   useFrame(() => {
     if (annotations.length === 0) return;
 
-    // カメラの移動量をチェック
+    const prevCameraPosition = prevCameraPositionRef.current;
     const cameraMoved = camera.position.distanceTo(prevCameraPosition) > CAMERA_MOVE_THRESHOLD;
     prevCameraPosition.copy(camera.position);
 
     if (cameraMoved) {
-      // カメラが動いている間はカウンタをリセット
       idleFrameCountRef.current = 0;
-      needsRaycastRef.current = true;
+      needsImmediateRaycastRef.current = true;
       return;
     }
 
-    // カメラが停止している
     idleFrameCountRef.current++;
 
-    // 停止後、一定フレーム待ってからRaycast実行（1回のみ）
-    if (!needsRaycastRef.current) return;
+    const immediate = needsImmediateRaycastRef.current;
+    const subscribeOnly = !immediate && subscribeStaleRef.current;
+    if (!immediate && !subscribeOnly) return;
     if (idleFrameCountRef.current < IDLE_FRAMES_BEFORE_RAYCAST) return;
+    // Delay only subscribe-driven passes after a slow pass; keep subscribeStaleRef set so
+    // the final stale mark still runs once the cooldown elapses.
+    if (
+      subscribeOnly &&
+      performance.now() - lastPassEndRef.current < lastPassDurationRef.current * SUBSCRIBE_COOLDOWN_FACTOR
+    ) {
+      return;
+    }
 
-    // Raycast実行
-    needsRaycastRef.current = false;
+    // Reset the counter so continuous geometry updates re-run at most once per 30 frames.
+    needsImmediateRaycastRef.current = false;
+    subscribeStaleRef.current = false;
+    idleFrameCountRef.current = 0;
 
-    // Frustum更新
+    const passStart = performance.now();
+
     sharedMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     sharedFrustum.setFromProjectionMatrix(sharedMatrix);
     camera.getWorldDirection(sharedCameraDirection);
 
     const newVisibilityMap: Record<string, boolean> = {};
-    const visibleAnnotations: { id: string; position: Vector3 }[] = [];
+    const inFrustum: { id: string; position: Vector3 }[] = [];
 
-    // 第1パス: Frustum + カメラ前方判定（軽量）
+    // Pass 1: frustum and front-of-camera culling.
     annotations.forEach((annotation) => {
       const position = annotationPositions[annotation.id];
       if (!position) {
@@ -116,56 +148,56 @@ export default function Annotations({ model }: { model: GLTF }) {
         return;
       }
 
-      // Frustum判定
       if (!sharedFrustum.containsPoint(position)) {
         newVisibilityMap[annotation.id] = false;
         return;
       }
 
-      // カメラ前後判定
       sharedToAnnotation.subVectors(position, camera.position).normalize();
       if (sharedCameraDirection.dot(sharedToAnnotation) <= 0) {
         newVisibilityMap[annotation.id] = false;
         return;
       }
 
-      // 視野内のアノテーションをリストに追加
-      visibleAnnotations.push({ id: annotation.id, position });
+      inFrustum.push({ id: annotation.id, position });
     });
 
-    // 第2パス: 視野内のアノテーションのみRaycast（重い処理）
-    if (meshList.length > 0) {
-      visibleAnnotations.forEach(({ id, position }) => {
-        sharedToAnnotation.subVectors(position, camera.position).normalize();
-        sharedRaycaster.set(camera.position, sharedToAnnotation);
-        const intersects = sharedRaycaster.intersectObjects(meshList, true);
-        const distance = camera.position.distanceTo(position);
-
-        if (intersects.length > 0 && intersects[0].distance < distance - 0.01) {
-          newVisibilityMap[id] = false;
-        } else {
-          newVisibilityMap[id] = true;
-        }
-      });
+    // Pass 2: raycast only annotations inside the view frustum.
+    const toleranceOf = surface.tolerance ?? DEFAULT_TOLERANCE;
+    if (surface.objects.length > 0) {
+      const prevFar = sharedRaycaster.far;
+      try {
+        inFrustum.forEach(({ id, position }) => {
+          const distance = camera.position.distanceTo(position);
+          const limit = distance - toleranceOf(distance);
+          if (limit <= sharedRaycaster.near) {
+            newVisibilityMap[id] = true;
+            return;
+          }
+          sharedToAnnotation.subVectors(position, camera.position).normalize();
+          sharedRaycaster.set(camera.position, sharedToAnnotation);
+          sharedRaycaster.far = limit;
+          const intersects = sharedRaycaster.intersectObjects(surface.objects, true);
+          newVisibilityMap[id] = intersects.length === 0;
+        });
+      } finally {
+        sharedRaycaster.far = prevFar;
+      }
     } else {
-      // メッシュがない場合は視野内=可視
-      visibleAnnotations.forEach(({ id }) => {
+      inFrustum.forEach(({ id }) => {
         newVisibilityMap[id] = true;
       });
     }
 
+    const passEnd = performance.now();
+    lastPassDurationRef.current = Math.max(0, passEnd - passStart);
+    lastPassEndRef.current = passEnd;
+
     setVisibilityMap(newVisibilityMap);
   });
 
-  // モデルのバウンディング球（半径はフォーカス時のカメラ距離の基準、中心は視点が無いときの向きの基準）
-  const { focusRadius, focusCenter } = useMemo(() => {
-    const sphere = new Sphere();
-    new Box3().setFromObject(model.scene).getBoundingSphere(sphere);
-    return {
-      focusRadius: sphere.radius || 1,
-      focusCenter: [sphere.center.x, sphere.center.y, sphere.center.z] as [number, number, number],
-    };
-  }, [model]);
+  const focusRadius = surface.radius || 1;
+  const focusCenter = surface.center;
 
   const focusOnAnnotation = useCallback((annotationId: string) => {
     const annotation = annotations.find((a) => a.id === annotationId);
@@ -182,25 +214,22 @@ export default function Annotations({ model }: { model: GLTF }) {
       target: [value[0], value[1], value[2]],
       cameraPos: [camera.position.x, camera.position.y, camera.position.z],
       radius: focusRadius,
-      // camPos は「点と異なる場合のみ」有効視点として扱われる（parser は
-      // カメラ注釈が無いと camPos=点 にフォールバックするため）。
+      // camPos is valid only when distinct from the point (parser falls back to the point).
       camPos: Array.isArray(camPosRaw) && camPosRaw.length >= 3
         ? [camPosRaw[0], camPosRaw[1], camPosRaw[2]]
         : null,
-      // マニフェストのカメラが向く先（lookAt）。あれば回転の中心にする
+      // Orbit around the manifest camera's lookAt when present.
       camLookAt: Array.isArray(lookAtRaw) && lookAtRaw.length >= 3
         ? [lookAtRaw[0], lookAtRaw[1], lookAtRaw[2]]
         : null,
-      // 注釈の法線（Voyager direction）で正面から見る。
+      // Face the annotation normal (Voyager direction) when present.
       normal: Array.isArray(normalRaw) && normalRaw.length >= 3
         ? [normalRaw[0], normalRaw[1], normalRaw[2]]
         : null,
-      // 視点も法線も無いときは、モデルの中心から点へ向かう外向きに見る
+      // Fallback: look outward from the model center toward the point.
       center: focusCenter,
     });
 
-    // 飛行の実行（トゥイーン掃除・飛行中の controls 無効化・完了後の復帰）は
-    // runFocusFlight に集約（依存注入でユニットテスト可能）。
     runFocusFlight({ camera, controls, gsap }, position, target);
   }, [annotations, camera, controls, focusRadius, focusCenter]);
 
@@ -217,7 +246,7 @@ export default function Annotations({ model }: { model: GLTF }) {
   };
   const pick = (a: (typeof annotations)[number]) => {
     if (a.id === selectedAnnotationId) {
-      // already selected (the effect will not run again): open it, and fly back to its Camera
+      // Already selected (effect will not re-run): open it and fly back to its Camera.
       setOpenAnnotationId(a.id);
       if (ownCamera(a)) focusOnAnnotation(a.id);
       return;
@@ -249,7 +278,7 @@ export default function Annotations({ model }: { model: GLTF }) {
   return (
     <>
       {regionGroups.map((group) => {
-        // 形は先頭の注釈から取る（拡張の決まりで、同じ場所の注釈は同じ形を持つ）
+        // Use the first annotation's selector shape (shared across a region group).
         const annotation = group.annotations[0];
         const type = annotation.data?.target?.selector?.type;
         const isOpen = group.annotations.some((a) => a.id === openAnnotationId);
