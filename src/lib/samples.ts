@@ -62,6 +62,15 @@ export const SAMPLES: Sample[] = [
     manifest: withBasePath('/manifests/uthina-laberii-demo.json'), tab: 'modelParts',
   },
   {
+    id: 'rotunde-3d-tiles', media: '3d',
+    title: { ja: 'ロトゥンデの噴水（3D Tiles）', en: 'Rotunde fountain (3D Tiles)' },
+    note: {
+      ja: '1873 年のウィーン万国博覧会で会場のロトゥンデに置かれ、現在はグラーツの市立公園にある噴水の 3D モデル（noe-3d.at、CC BY-NC 4.0）。3D Tiles に分割してあり、近づくと細かい段階のタイルに替わります',
+      en: 'A 3D model of the fountain that stood in the Rotunde at the 1873 World’s Fair in Vienna, now in the Graz City Park (noe-3d.at, CC BY-NC 4.0). It is split into 3D Tiles, and finer tiles load as you move closer',
+    },
+    manifest: 'https://kasane-samples.ldas.jp/rotunde/manifest.json',
+  },
+  {
     id: 'uthina-panorama-360', media: 'image',
     title: { ja: '360° パノラマ写真（ウティナ 4 地点）', en: '360° equirectangular panoramas (Uthina, 4 viewpoints)' },
     note: {
