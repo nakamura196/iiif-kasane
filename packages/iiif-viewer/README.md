@@ -35,7 +35,11 @@ Besides GLB/glTF, a Scene can show a 3D Tiles tileset and a 3D Gaussian splat (a
 splats: `format: model/ply`, or a URL ending in `.ply`). **Splats need three.js 0.180 or later**; the
 other models also work with 0.178. A splat is drawn in the coordinates of its file. If it appears
 upside down, add a `RotateTransform` to the manifest.
-The splat renderer ([spark](https://github.com/sparkjsdev/spark), MIT) is inside the package; there is
+A Potree point cloud (the `cloud.js` format of PotreeConverter 1.x, with `.bin` nodes) is shown when the
+URL ends in `/cloud.js`. It keeps the coordinates of its file, turned from z up to y up: a point
+(x, y, z) of the file is (x, z, -y) in the Scene. A cloud without colours is coloured by height.
+The renderers for splats ([spark](https://github.com/sparkjsdev/spark), MIT) and point clouds
+([potree-core](https://github.com/tentone/potree-core), MIT and BSD) are inside the package; there is
 nothing more to install.
 
 Up to 0.3.0, the main entry needed the 3D packages, and `CanvasComponent`, `Scene` and

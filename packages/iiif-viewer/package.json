@@ -83,6 +83,7 @@
   },
   "devDependencies": {
     "@sparkjsdev/spark": "2.4.0",
+    "potree-core": "2.0.17",
     "vite": "8.3.7"
   },
   "publishConfig": {

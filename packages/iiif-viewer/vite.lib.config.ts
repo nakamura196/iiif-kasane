@@ -13,14 +13,19 @@ const src = (p: string) => fileURLToPath(new URL(`./src/${p}`, import.meta.url))
 const deps = [...Object.keys(pkg.peerDependencies), ...Object.keys(pkg.dependencies)];
 const external = (id: string) => deps.some((d) => id === d || id.startsWith(`${d}/`));
 
-// spark (Gaussian splats) goes into the package instead of being a dependency: it requires three.js,
-// so npm would install three.js also for apps that show no 3D. Its MIT notice goes along.
-const SPARK = '@sparkjsdev/spark';
-const sparkDir = new URL('../../node_modules/@sparkjsdev/spark/', import.meta.url);
-const sparkLicense = (): import('vite').Plugin => ({
-  name: 'iiif-viewer-spark-license',
+// spark (Gaussian splats) and potree-core (point clouds) go into the package instead of being
+// dependencies: they require three.js, so npm would install three.js also for apps that show no 3D.
+// Their licence notices go along.
+const VENDORED: Record<string, string> = { '@sparkjsdev/spark': 'spark', 'potree-core': 'potree-core' };
+const vendorName = (id: string | null) =>
+  Object.entries(VENDORED).find(([pkgName]) => id?.includes(`/node_modules/${pkgName}/`))?.[1];
+const vendorLicenses = (): import('vite').Plugin => ({
+  name: 'iiif-viewer-vendor-licenses',
   generateBundle() {
-    this.emitFile({ type: 'asset', fileName: 'vendor/spark.LICENSE.txt', source: readFileSync(new URL('LICENSE', sparkDir)) });
+    for (const [pkgName, name] of Object.entries(VENDORED)) {
+      const source = readFileSync(new URL(`../../node_modules/${pkgName}/LICENSE`, import.meta.url));
+      this.emitFile({ type: 'asset', fileName: `vendor/${name}.LICENSE.txt`, source });
+    }
   },
 });
 
@@ -31,7 +36,7 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   // The worker URL is made relative to the importing file (new URL(..., import.meta.url)).
   base: './',
-  plugins: [sparkLicense()],
+  plugins: [vendorLicenses()],
   worker: {
     format: 'es',
     rollupOptions: { output: { entryFileNames: 'assets/[name]-[hash].js' } },
@@ -59,8 +64,11 @@ export default defineConfig({
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',
-        // npm leaves any node_modules folder out of a package, so give spark another place.
-        entryFileNames: (chunk) => (chunk.facadeModuleId?.includes(SPARK) ? 'vendor/spark.js' : '[name].js'),
+        // npm leaves any node_modules folder out of a package, so give these another place.
+        entryFileNames: (chunk) => {
+          const vendor = vendorName(chunk.facadeModuleId);
+          return vendor ? `vendor/${vendor}.js` : '[name].js';
+        },
         // The React parts use hooks; mark them for React Server Components (Next.js App Router).
         // core stays usable on the server.
         banner: (chunk) => (chunk.facadeModuleId?.includes('/src/react/') ? "'use client';" : ''),
