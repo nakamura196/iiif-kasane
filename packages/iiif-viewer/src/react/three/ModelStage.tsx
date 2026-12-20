@@ -45,6 +45,24 @@ import Annotations, { type AnnotationSurface } from './Annotations';
 import MeasureMarks, { useMeasure } from './MeasureTool';
 import ModelErrorBoundary from './ModelErrorBoundary';
 
+// Put the camera at `position` looking at `target` at once (flyTo animates), with the whole model
+// (`center`, `radius`) inside the clipping range, including as far out as the zoom buttons go.
+export function placeCamera(
+  camera: Camera,
+  view: { position: Vec3; target: Vector3; center: Vector3; radius: number; fov?: number; minNear?: number },
+) {
+  const { position, target, center, radius, fov, minNear = 0.01 } = view;
+  camera.position.set(...position);
+  if (camera instanceof PerspectiveCamera) {
+    if (fov) camera.fov = fov;
+    const reach = camera.position.distanceTo(center) + radius;
+    camera.near = Math.max(reach / 10000, minNear);
+    camera.far = Math.max(reach * 2, radius * (ZOOM_MAX_FACTOR + 1) * 2);
+    camera.updateProjectionMatrix();
+  }
+  camera.lookAt(target);
+}
+
 // Place the camera from the manifest's default Camera (Presentation 4.0).
 // Without lookAt, aim at the model's center.
 export function ManifestCamera({ cam, center, radius }: { cam: DefaultCamera; center: Vector3; radius: number }) {
@@ -55,16 +73,7 @@ export function ManifestCamera({ cam, center, radius }: { cam: DefaultCamera; ce
     if (applied.current === cam) return;
     applied.current = cam;
     const target = cam.lookAt ? new Vector3(...cam.lookAt) : center;
-    camera.position.set(...cam.position);
-    if (camera instanceof PerspectiveCamera) {
-      if (cam.fieldOfView) camera.fov = cam.fieldOfView;
-      // Keep the model inside the clipping range up to the max zoom-out distance.
-      const reach = camera.position.distanceTo(center) + radius;
-      camera.near = Math.max(reach / 10000, 0.01);
-      camera.far = Math.max(reach * 2, radius * (ZOOM_MAX_FACTOR + 1) * 2);
-      camera.updateProjectionMatrix();
-    }
-    camera.lookAt(target);
+    placeCamera(camera, { position: cam.position, target, center, radius, fov: cam.fieldOfView });
     const orbit = controls as unknown as { target?: Vector3; update?: () => void } | null;
     orbit?.target?.copy(target);
     orbit?.update?.();

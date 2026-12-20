@@ -21,7 +21,6 @@ import {
   fitView,
   inheritRootQuery,
   tilesetUpAxis,
-  ZOOM_MAX_FACTOR,
   type Bounds3,
   type Vec3,
 } from '../../core';
@@ -29,6 +28,7 @@ import { useTranslations } from '../env';
 import { Spinner } from '../layout/Loading';
 import type { AnnotationSurface } from './Annotations';
 import ModelStage, {
+  placeCamera,
   useModelStage,
   type PlacedModel,
   type StageModel,
@@ -398,14 +398,14 @@ export default function TilesScene({
       const target = new Vector3(...view.target);
       initialTargetRef.current = target;
 
-      camera.position.set(...view.position);
-      if (camera instanceof PerspectiveCamera) {
-        const reach = camera.position.distanceTo(center) + radius;
-        camera.near = Math.max(reach / 10000, Math.min(0.01, radius * 0.01));
-        camera.far = Math.max(reach * 2, radius * (ZOOM_MAX_FACTOR + 1) * 2);
-        camera.updateProjectionMatrix();
-      }
-      camera.lookAt(target);
+      placeCamera(camera, {
+        position: view.position,
+        target,
+        center,
+        radius,
+        // a small object in metres needs a nearer plane than 1 cm
+        minNear: Math.min(0.01, radius * 0.01),
+      });
       camera.updateMatrixWorld();
 
       if (orbit?.target) {
