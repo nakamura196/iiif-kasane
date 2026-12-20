@@ -35,6 +35,8 @@ Besides GLB/glTF, a Scene can show a 3D Tiles tileset and a 3D Gaussian splat (a
 splats: `format: model/ply`, or a URL ending in `.ply`). **Splats need three.js 0.180 or later**; the
 other models also work with 0.178. A splat is drawn in the coordinates of its file. If it appears
 upside down, add a `RotateTransform` to the manifest.
+The splat renderer ([spark](https://github.com/sparkjsdev/spark), MIT) is inside the package; there is
+nothing more to install.
 
 Up to 0.3.0, the main entry needed the 3D packages, and `CanvasComponent`, `Scene` and
 `SceneEnvironment` were exported from `iiif-kasane`. From 0.4.0 they are exported from

@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  lazy,
   startTransition,
   Suspense,
   useCallback,
@@ -356,38 +357,8 @@ function TilesetUpgrade({ url, ready, onReady }: { url: string; ready: boolean; 
   return null;
 }
 
-// Switch a progressive model whose detailed option is a Gaussian splat once the light
-// model is ready; splats must not be passed to useGLTF. Probe readability first via HEAD
-// (falling back to a 1-byte ranged GET for GET-only presigned URLs) so a missing or
-// protected detailed splat leaves the light model on screen.
-function SplatUpgrade({ url, ready, onReady }: { url: string; ready: boolean; onReady: () => void }) {
-  const onReadyRef = useRef(onReady);
-  useEffect(() => {
-    onReadyRef.current = onReady;
-  }, [onReady]);
-  useEffect(() => {
-    if (!ready) return;
-    const abort = new AbortController();
-    (async () => {
-      let res = await fetch(url, { method: 'HEAD', signal: abort.signal });
-      if (res.status === 400 || res.status === 403 || res.status === 405 || res.status === 501) {
-        res = await fetch(url, {
-          headers: { Range: 'bytes=0-0' },
-          signal: abort.signal,
-        });
-        void res.body?.cancel();
-      }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      if (!abort.signal.aborted) onReadyRef.current();
-    })().catch((e: unknown) => {
-      if (!abort.signal.aborted) {
-        console.warn('[iiif-viewer] Detailed Gaussian splat not available, keeping the light model:', e);
-      }
-    });
-    return () => abort.abort();
-  }, [url, ready]);
-  return null;
-}
+// Imports spark, so load it only when a detailed splat is there to upgrade to.
+const SplatUpgrade = lazy(() => import('./SplatUpgrade'));
 
 // Shared scene features around a format-specific model: camera, grid, view buttons,
 // extra GLBs, annotations, and measuring marks.
