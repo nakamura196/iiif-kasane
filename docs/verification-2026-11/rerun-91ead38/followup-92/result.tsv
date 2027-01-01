@@ -1,0 +1,93 @@
+k	host	source	version	canvases	bodyType	status	cause	retried	imageOk	stddev	manifestStatus	acao	pager	labelShown	ms	manifest
+0	archives.ichigaya-letterpress.jp	B:ichigaya_letterpress	3	57	Image	OK		false	7	59.7	200	*	1 / 57	true	9760	https://archives.ichigaya-letterpress.jp/api/presentation/3/2bc028d67316/manifest.json
+1	archives.ichigaya-letterpress.jp	B:ichigaya_letterpress	3	1	Image	FAIL	viewer-or-unknown	true	104	0	200	*		true	9147	https://archives.ichigaya-letterpress.jp/api/presentation/3/ef713ba98b89/manifest.json
+2	archives.ichigaya-letterpress.jp	B:ichigaya_letterpress	3	16	Image	OK		false	7	90.4	200	*	1 / 16	true	9617	https://archives.ichigaya-letterpress.jp/api/presentation/3/ff7b9f86688f/manifest.json
+3	archives.tuat-museum.org	B:TUAT_kiito	2	1	dctypes:Image	OK		false	7	32	200	*		true	9484	https://archives.tuat-museum.org/iiif/kiito/manifest/2021-k-0053.json
+4	archives.tuat-museum.org	B:TUAT_kiito	2	1	dctypes:Image	OK		false	7	24.9	200	*		true	9530	https://archives.tuat-museum.org/iiif/kiito/manifest/2021-k-0105.json
+5	archives.tuat-museum.org	B:TUAT_c	2	1	dctypes:Image	OK		false	6	16.7	200	*		true	9424	https://archives.tuat-museum.org/iiif/c_box/manifest/2022-C1-011.json
+6	catalog.lib.kyushu-u.ac.jp	B:kyudai	3	23	Image	OK		false	9	23.4	200	*	1 / 23	true	12426	https://catalog.lib.kyushu-u.ac.jp/image/manifest/1/820/7385483.json
+7	cudl.lib.cam.ac.uk	A:Cambridge University Library IIIF Collections	2	2	dctypes:Image	OK		false	10	42.5	200	*	1 / 2	true	9551	http://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00230
+8	cudl.lib.cam.ac.uk	A:Cambridge University Library IIIF Collections	2	2	dctypes:Image	OK		false	10	48.3	200	*	1 / 2	true	9539	http://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00306
+9	cudl.lib.cam.ac.uk	A:Cambridge University Library IIIF Collections	2	2	dctypes:Image	OK		false	7	54.7	200	*	1 / 2	true	9463	http://cudl.lib.cam.ac.uk/iiif/MS-CHI-BONES-CUL-00113
+10	d-archive.u-gakugei.ac.jp	B:gakugei_archive	2	70	dctypes:Image	OK		false	7	22.4	200	*	1 / 70	true	9262	https://d-archive.u-gakugei.ac.jp/iiif/item/TKGK-00095/manifest.json
+11	d-archive.u-gakugei.ac.jp	B:gakugei_archive	2	10	dctypes:Image	OK		false	7	59	200	*	1 / 10	true	9412	https://d-archive.u-gakugei.ac.jp/iiif/item/EP20001364/manifest.json
+12	d-archive.u-gakugei.ac.jp	B:gakugei_archive	2	17	dctypes:Image	OK		false	7	36.1	200	*	1 / 17	true	9457	https://d-archive.u-gakugei.ac.jp/iiif/item/10682300/manifest.json
+13	da.adm.thers.ac.jp	B:THERS_da	3	1	Image	OK		false	6	17.1	200	*		true	9208	https://da.adm.thers.ac.jp/iiif/1/takagi/N0001-20230901-19740/manifest.json
+14	da.lib.kobe-u.ac.jp	B:ukobe	3	1	Image	OK		false	9	41.1	200	*	14094/0100245769	true	9318	https://da.lib.kobe-u.ac.jp/files/manifest/1/20000/0100245769.json
+15	da.lib.kobe-u.ac.jp	B:ukobe	3	1	Image	OK		false	9	34.2	200	*	14094/0100246320	true	9261	https://da.lib.kobe-u.ac.jp/files/manifest/1/20000/0100246320.json
+16	da.lib.kobe-u.ac.jp	B:ukobe_s	3	12	Image	OK		false	15	29.2	200	*	1 / 12	true	9484	https://da.lib.kobe-u.ac.jp/files/manifest/1/40000/0100385682.json
+17	da.lib.shimane-u.ac.jp	B:shimane_u	2	55	dctypes:Image	OK		false	13	56.2	200	*	1 / 55	true	9500	https://da.lib.shimane-u.ac.jp/content/iiif/open/2158/manifest
+18	da.lib.shimane-u.ac.jp	B:shimane_u	2	85	dctypes:Image	OK		false	13	31.3	200	*	1 / 85	true	9465	https://da.lib.shimane-u.ac.jp/content/iiif/open/518/manifest
+19	da.lib.shimane-u.ac.jp	B:shimane_u	2	59	dctypes:Image	OK		false	13	59.4	200	*	1 / 59	true	9509	https://da.lib.shimane-u.ac.jp/content/iiif/open/1926/manifest
+20	da.library.ryukoku.ac.jp	B:ryukoku	2	63	dctypes:Image	OK		false	16	51.4	200	*	1 / 63	true	9444	https://da.library.ryukoku.ac.jp/iiif/250233/1/manifest.json
+21	da.library.ryukoku.ac.jp	B:ryukoku	2	38	dctypes:Image	OK		false	7	42.2	200	*	1 / 38	true	9486	https://da.library.ryukoku.ac.jp/iiif/190312/1/manifest.json
+22	da.library.ryukoku.ac.jp	B:ryukoku	2	36	dctypes:Image	OK		false	7	55.6	200	*	1 / 36	true	9377	https://da.library.ryukoku.ac.jp/iiif/160337/1/manifest.json
+23	da.plib.pref.aomori.lg.jp	B:aomori	2	1	oa:Annotation	OK		false	8	40.4	200	*		true	9410	https://da.plib.pref.aomori.lg.jp/iiif/manifest/00000001/manifest_00000374.json
+24	da.plib.pref.aomori.lg.jp	B:aomori	2	56	oa:Annotation	OK		false	6	41.2	200	*	1 / 56	true	9448	https://da.plib.pref.aomori.lg.jp/iiif/manifest/00000001/manifest_00000183.json
+25	da.plib.pref.aomori.lg.jp	B:aomori	2	27	oa:Annotation	OK		false	8	21.9	200	*	1 / 27	true	9440	https://da.plib.pref.aomori.lg.jp/iiif/manifest/00000001/manifest_00000320.json
+26	da.shudo-u.ac.jp	B:shudo	2	40	dctypes:Image	OK		false	10	20.8	200	*	1 / 40	true	9500	https://da.shudo-u.ac.jp/iiif/148/manifest
+27	da.shudo-u.ac.jp	B:shudo	2	16	dctypes:Image	OK		false	7	68	200	*	1 / 16	true	9722	https://da.shudo-u.ac.jp/iiif/18/manifest
+28	da.shudo-u.ac.jp	B:shudo	2	29	dctypes:Image	OK		false	7	52.5	200	*	1 / 29	true	9411	https://da.shudo-u.ac.jp/iiif/138/manifest
+29	das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com	B:bungakukan_yamanashi	3	2	Image	OK		false	2	19.3	200	*	1 / 2	true	9689	https://das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com/das-bungakukan-yamanashi_geoa_tech/iiif/1000/collection_335.json
+30	das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com	B:bungakukan_yamanashi	3	6	Image	OK		false	2	15.5	200	*	1 / 6	true	9914	https://das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com/das-bungakukan-yamanashi_geoa_tech/iiif/1000/collection_729.json
+31	das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com	B:bungakukan_yamanashi	3	5	Image	OK		false	2	18.6	200	*	1 / 5	true	9597	https://das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com/das-bungakukan-yamanashi_geoa_tech/iiif/1000/collection_200.json
+32	das-osaka-treasure.s3.ap-northeast-1.amazonaws.com	B:ocm_osaka	3	3	Image	OK		false	2	34.7	200	*	1 / 3	true	9520	https://das-osaka-treasure.s3.ap-northeast-1.amazonaws.com/das-osaka-treasure_geoa_tech/iiif/1000/collection_54.json
+33	das-osaka-treasure.s3.ap-northeast-1.amazonaws.com	B:ocm_osaka	3	2	Image	OK		false	9	79.8	200	*	1 / 2	true	9585	https://das-osaka-treasure.s3.ap-northeast-1.amazonaws.com/das-osaka-treasure_geoa_tech/iiif/1000/collection_161.json
+34	das-osaka-treasure.s3.ap-northeast-1.amazonaws.com	B:ocm_osaka	3	1	Image	OK		false	12	45.4	200	*		true	9365	https://das-osaka-treasure.s3.ap-northeast-1.amazonaws.com/das-osaka-treasure_geoa_tech/iiif/1000/collection_146.json
+35	das-sagamihara.s3.ap-northeast-1.amazonaws.com	B:sagamihara_archives	3	1	Image	OK		false	12	40.9	200	*		true	9326	https://das-sagamihara.s3.ap-northeast-1.amazonaws.com/das-sagamihara_geoa_tech/iiif/32000/collection_31091.json
+36	das-sagamihara.s3.ap-northeast-1.amazonaws.com	B:sagamihara_archives	3	1	Image	OK		false	15	52	200	*		true	9414	https://das-sagamihara.s3.ap-northeast-1.amazonaws.com/das-sagamihara_geoa_tech/iiif/17000/collection_16855.json
+37	das-sekigahara.s3.ap-northeast-1.amazonaws.com	B:sekigahara_archive	3	1	Image	OK		false	2	18.6	200	*		true	9405	https://das-sekigahara.s3.ap-northeast-1.amazonaws.com/das-sekigahara_geoa_tech/iiif/1000/collection_443.json
+38	dc-iiif.lib.ibaraki.ac.jp	B:ibaraki_u		0		FAIL	manifest-http	true	0	0	404				48337	https://dc-iiif.lib.ibaraki.ac.jp/iiif/manifest/inabaR-158.json
+39	dc-iiif.lib.ibaraki.ac.jp	B:ibaraki_u		0		FAIL	manifest-http	true	0	0	404				48159	https://dc-iiif.lib.ibaraki.ac.jp/iiif/manifest/inabaK-77.json
+40	dc.lib.hiroshima-u.ac.jp	B:hiroshima_u_7540	2	28	dctypes:Image	OK		false	13	40	200	*	1 / 28	true	9590	https://dc.lib.hiroshima-u.ac.jp/da/iiif/1642/manifest
+41	dc.lib.hiroshima-u.ac.jp	B:hiroshima_u_7540	2	29	dctypes:Image	OK		false	13	57.5	200	*	1 / 29	true	9617	https://dc.lib.hiroshima-u.ac.jp/da/iiif/2860/manifest
+42	dgcl.doshisha.ac.jp	B:doshisha	3	182	Image	OK		false	9	61	200	*	1 / 182	true	9405	https://dgcl.doshisha.ac.jp/images/manifest/1/50000/MD00000372.json
+43	dgcl.doshisha.ac.jp	B:doshisha	3	115	Image	OK		false	9	32.1	200	*	1 / 115	true	9522	https://dgcl.doshisha.ac.jp/images/manifest/1/50000/MD00001662.json
+44	digital-collection.pref.tottori.lg.jp	B:tdc	2	35	dctypes:Image	OK		false	7	71.7	200	*	1 / 35	true	10455	https://digital-collection.pref.tottori.lg.jp/iiif/presentation/b8lesmot4vrhrw0bnljnc/manifest
+45	digital-collection.pref.tottori.lg.jp	B:tdc_muse	2	1	dctypes:Image	OK		false	7	57	200	*		true	9398	https://digital-collection.pref.tottori.lg.jp/iiif/presentation/1gojw2b4o3tzdgmqkhrth/manifest
+46	digital-collection.pref.tottori.lg.jp	B:tdc	2	11	dctypes:Image	OK		false	7	41.3	200	*	1 / 11	true	9364	https://digital-collection.pref.tottori.lg.jp/iiif/presentation/davqe52ud20ubkt8zfnp5/manifest
+47	figgy.princeton.edu	A:Princeton University Library	2	4	dctypes:Image	OK		false	8	49.6	200	https://kasane.ldas.jp	1 / 4	true	9427	https://figgy.princeton.edu/concern/scanned_resources/6aa22215-4f79-4690-82e4-bc6ac6dbf17f/manifest
+48	figgy.princeton.edu	A:Princeton University Library	2	23	dctypes:Image	OK		false	8	73.2	200	https://kasane.ldas.jp	1 / 23	true	9309	https://figgy.princeton.edu/concern/ephemera_folders/77f39e34-3c20-4ac8-a3cd-8ec1bebef81e/manifest
+49	figgy.princeton.edu	A:Princeton University Library	2	360	dctypes:Image	OK		false	8	30.3	200	https://kasane.ldas.jp	1 / 360	true	9364	https://figgy.princeton.edu/concern/scanned_resources/4bc85847-53d8-48b2-99d9-dbba49cc6dfd/manifest
+50	iiif.durham.ac.uk	A:Durham University IIIF Collections	2	3	dctypes:Image	OK		false	7	12.3	200	*	1 / 3	true	9358	https://iiif.durham.ac.uk/manifests/trifle/32150/t2/mx/d0/t2mxd07gt133/manifest
+51	iiif.durham.ac.uk	A:Durham University IIIF Collections	2	1	dctypes:Image	OK		false	10	29.7	200	*		true	9417	https://iiif.durham.ac.uk/manifests/trifle/32150/t1/m7/s7/t1m7s75dc384/manifest
+52	iiif.durham.ac.uk	A:Durham University IIIF Collections	2	3	dctypes:Image	OK		false	13	13.4	200	*	1 / 3	true	9507	https://iiif.durham.ac.uk/manifests/trifle/32150/t1/m4/m9/t1m4m90dv72h/manifest
+53	iiif.ll.chiba-u.jp	B:chiba_u	2	1	dctypes:Image	OK		false	6	42.5	200	*		true	9377	https://iiif.ll.chiba-u.jp/mmd/manifest/150/2522.json
+54	iiif.ll.chiba-u.jp	B:chiba_u	2	1	dctypes:Image	OK		false	6	14.9	200	*		true	9499	https://iiif.ll.chiba-u.jp/mmd/manifest/150/2510.json
+55	iiif.ll.chiba-u.jp	B:chiba_u	2	49	dctypes:Image	OK		false	8	59.4	200	*	1 / 49	true	9447	https://iiif.ll.chiba-u.jp/mmd/manifest/150/2498.json
+56	iiif.umic.jp	B:u003	2	1	dctypes:Image	OK		false	17	56.1	200	*		true	9389	https://iiif.umic.jp/harrykshigeta/075/manifest.json
+57	iiif.umic.jp	B:u002	3	1	Image	OK		false	11	87.1	200	*		true	9405	https://iiif.umic.jp/hikihuda/s014/manifest-v3.json
+58	iiif.umic.jp	B:u006	3	51	Image	OK		false	7	55.1	200	*	1 / 51	true	9420	https://iiif.umic.jp/kobunshokan/01-M12-01-5233/manifest-v3.json
+59	jpsearch.go.jp	B:gunma		0		FAIL	manifest-http	true	0	0	403				48148	https://jpsearch.go.jp/api/iiif/gunma-R100000104_I000000567_00/manifest.json
+60	jpsearch.go.jp	B:gunma		0		FAIL	manifest-http	true	0	0	403				48171	https://jpsearch.go.jp/api/iiif/gunma-R100000104_I000001185_00/manifest.json
+61	jpsearch.go.jp	B:gunma		0		FAIL	manifest-http	true	0	0	403				48151	https://jpsearch.go.jp/api/iiif/gunma-R100000104_I1100249903/manifest.json
+62	m-archives.meiji.jp	B:meiji_u	3	1	Image	OK		false	16	86.9	200	*		true	9340	https://m-archives.meiji.jp/api/meiji-da/items/HI00000573/manifest.json
+63	m-archives.meiji.jp	B:meiji_u	3	1	Image	OK		false	7	35.5	200	*		true	9425	https://m-archives.meiji.jp/api/meiji-da/items/LI00001320/manifest.json
+64	m-archives.meiji.jp	B:meiji_u	3	1	Image	OK		false	16	58.5	200	*		true	9378	https://m-archives.meiji.jp/api/meiji-da/items/HI00000438/manifest.json
+65	meta01.library.pref.nara.jp	B:narabook	3	1	Image	OK		false	14	28.3	200	*		true	9380	https://meta01.library.pref.nara.jp/mmd/manifest/1/300/138264.json
+66	meta01.library.pref.nara.jp	B:narabook	3	15	Image	OK		false	8	32.2	200	*	1 / 15	true	9328	https://meta01.library.pref.nara.jp/mmd/manifest/1/300/138056.json
+67	textgridlab.org	A:TextGrid		0		FAIL	manifest-http	true	0	0	500				48145	https://textgridlab.org/1.0/iiif/manifests/textgrid:40gpn.0/manifest.json
+68	textgridlab.org	A:TextGrid		0		FAIL	manifest-http	true	0	0	500				48151	https://textgridlab.org/1.0/iiif/manifests/textgrid:40fct.2/manifest.json
+69	textgridlab.org	A:TextGrid	2	393	dctypes:Image	OK		false	5	44.2	200	*	1 / 393	true	12345	https://textgridlab.org/1.0/iiif/manifests/textgrid:35wbw.0/manifest.json
+70	view.nls.uk	A:National Library of Scotland	2	1	dctypes:Image	OK		false	5	33.6	200	*		true	9482	https://view.nls.uk/manifest/1447/8244/144782445/manifest.json
+71	view.nls.uk	A:National Library of Scotland	2	1	dctypes:Image	OK		false	7	22.8	200	*		true	9393	https://view.nls.uk/manifest/1447/8381/144783811/manifest.json
+72	view.nls.uk	A:National Library of Scotland	2	1	dctypes:Image	OK		false	7	29.9	200	*		true	9440	https://view.nls.uk/manifest/1447/8331/144783316/manifest.json
+73	www.archives-hiroshima.city.anege.jp	B:Koubun_das		0		FAIL	manifest-parse	true	0	0	202	*			48161	https://www.archives-hiroshima.city.anege.jp/iiif/2/176695/manifest
+74	www.archives-hiroshima.city.anege.jp	B:Koubun_das		0		FAIL	manifest-parse	true	0	0	202	*			48155	https://www.archives-hiroshima.city.anege.jp/iiif/2/177164/manifest
+75	www.archives-hiroshima.city.anege.jp	B:Koubun_das		0		FAIL	manifest-parse	true	0	0	202	*			48206	https://www.archives-hiroshima.city.anege.jp/iiif/2/182886/manifest
+76	www.dh-jac.net	B:ARC_maps	3	1	Image	OK		false	1	18	200	*		false	9402	https://www.dh-jac.net/db/maps/YCU_WC-0/102/portal/iiif/3/manifest/info.json
+77	www.dh-jac.net	B:ARC_maps	3	1	Image	OK		false	7	23.5	200	*		false	12378	https://www.dh-jac.net/db/maps/1-0167762_4/portal/iiif/3/manifest/info.json
+78	www.dh-jac.net	B:arc_nishikie	2	1	dctypes:Image	FAIL	image-http	true	0	0	200	*		true	48153	https://www.dh-jac.net/db/nishikie/MFA-11.36327/portal/manifest.json
+79	www.iiif.ku-orcas.kansai-u.ac.jp	B:ukansai	2	35	dctypes:Image	OK		false	5	85.8	200	*	1 / 35	true	9454	https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/hakuen_bunko/002437287/manifest.json
+80	www.iiif.ku-orcas.kansai-u.ac.jp	B:ukansai	2	1	dctypes:Image	OK		false	7	58.7	200	*		true	9388	https://www.iiif.ku-orcas.kansai-u.ac.jp/iiif/books/210073063/manifest.json
+81	www.sagalibdb.jp	B:saga	2	1	dctypes:Image	OK		false	16	26.6	200	*		true	9392	https://www.sagalibdb.jp/05000663/manifest
+82	www.sagalibdb.jp	B:saga	2	1	dctypes:Image	OK		false	10	17	200	*		true	9347	https://www.sagalibdb.jp/04000055/manifest
+83	www.sagalibdb.jp	B:saga	2	1	dctypes:Image	OK		false	7	17.8	200	*		true	9419	https://www.sagalibdb.jp/02000465/manifest
+84	wwwa6.musetheque.jp	B:oitadigital_sages	2	1	oa:Annotation	OK		false	6	18.6	200	*	1937/03	true	15422	https://wwwa6.musetheque.jp/data/iiif/manifest/00046501/manifest_00046602.json
+85	wwwa6.musetheque.jp	B:oitadigital_sages	2	1	oa:Annotation	OK		false	8	28	200	*	09/05	true	9352	https://wwwa6.musetheque.jp/data/iiif/manifest/00088001/manifest_00088277.json
+86	wwwa6.musetheque.jp	B:oitadigital_sages	2	1	oa:Annotation	OK		false	6	18.4	200	*	1947/06	true	9446	https://wwwa6.musetheque.jp/data/iiif/manifest/00046501/manifest_00046604.json
+87	wwwb1.musetheque.jp	B:tpada_kenmei	2	1	oa:Annotation	OK		false	8	44	200	*			9419	https://wwwb1.musetheque.jp/data/iiif/manifest/00100501/manifest_00100702.json
+88	wwwb1.musetheque.jp	B:tpada_kenmei	2	7	oa:Annotation	OK		false	6	43.2	200	*	1 / 7		41413	https://wwwb1.musetheque.jp/data/iiif/manifest/00048501/manifest_00048955.json
+89	wwwb1.musetheque.jp	B:tpada_kenmei	2	1	oa:Annotation	OK		false	6	39.5	200	*			36451	https://wwwb1.musetheque.jp/data/iiif/manifest/00100501/manifest_00100685.json
+90	wwwb7.musetheque.jp	B:aichi	2	15	oa:Annotation	OK		false	6	62	200	*	1 / 15	true	10396	https://wwwb7.musetheque.jp/data/iiif/manifest/00003501/manifest_00003844.json
+91	wwwb7.musetheque.jp	B:aichi	2	17	oa:Annotation	OK		false	4	23.5	200	*	1 / 17	true	9357	https://wwwb7.musetheque.jp/data/iiif/manifest/00000001/manifest_00000340.json

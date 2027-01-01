@@ -1,0 +1,686 @@
+{
+ "results": [
+  {
+   "id": "iiif-geo",
+   "url": "https://kasane.ldas.jp/ja/georef?iiif-content=https%3A%2F%2Fkasane.ldas.jp%2Fmanifests%2Fgeo-hongo-buildings.json",
+   "spec": "IIIF Georeference Extension（Kasane の georef ページ）",
+   "subject": "鳥瞰図と対応点を、現在の地図と並べて表示する",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "地図の要素 tiles 0 canvas 1; 画像 6; OpenStreetMap 表記 true; 対応点の印 0; 文字: IIIF Kasane 日本語 English ダウンロード 地図 近い地点をまとめる OpenFreeMap © OpenMapTiles Data from OpenStreetMap 標準 地理院 淡色地図 地理院 写真 れきちず 画像を重ねる 画像 ビューアで開く 画像に印を出す 回転: -77.8° 4 6 ",
+   "notes": "確かめていない: 対応点を押したとき双方で同じ場所が選ばれること、図を地図に重ねたときの位置、対応点の建物名。画面写真では、地図・重ねた図・対応点の番号つきの丸・図を並べて表示できていた。 外部の応答エラー（提供側）: FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/1/0.png / FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/0/1.png",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": [
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/1/0.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/0/1.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/1/1.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/2/1.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/3/1.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/1/2.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/3/2.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/1/3.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/3/3.png",
+     "FAILED(net::ERR_ABORTED) https://tiles.openfreemap.org/natural_earth/ne2sr/2/0/3.png",
+     "FAILED(net::ERR_ABORTED) https://kasane.ldas.jp/clips/usecases/iiif-geo.ja.mp4"
+    ]
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n地図\n近い地点をまとめる\nOpenFreeMap © OpenMapTiles Data from OpenStreetMap\n標準\n地理院 淡色地図\n地理院 写真\nれきちず\n画像を重ねる\n画像\nビューアで開く\n画像に印を出す\n回転: -77.8°\n4\n6\n2\n3\n2\n2\nアノテーション\n権利\nアノテーション (27)\n工学部 (1)\n法学部 (1)\n文学部 (1)\n経済学部 (1)\n医学部 (1)\n1\n電気実験室\n工学部\nID: gcp-1\n2\n法文2号館\n法学部\n文学部\n経済学部\nID: gcp-2\nLaw & Letters Building 2, 法文経教室　第二号館\n3\n医学部2号館\n医学部\nID: gcp-3\n医学部　第二号館\n4\n医学部1号館\nID: gcp-4\nFaculty of Medicine Building 1\n5\n工学部2号館\nID: gcp-5\nFaculty of Engineering Building 2\n6\nGCP 6\nID: gcp-6\n7\n第二食堂\nID: gcp-7\nSecond Refectory\n8\n農学部2号館\nID: gcp-8\n9\n法文1号館\nID: gcp-9\nLaw & Letters Building 1\n10\n山上会館\nID: gcp-10\nSanjo Conference Hall\n11\n法文2号館\nID: gcp-11\nLaw & Letters Building 2\n12\nGCP 12\nID: gcp-12\n13\nGCP 13\nID: gcp-13\n14\nGCP 14\nID: gcp-14\n15\nGCP 15\nID: gcp-15\n16\n南研究棟\nID: gcp-16\nSouth Research Building\n17\n東京大学史料編纂所\nID: gcp-17\nHistoriographical Institute, the University of Tokyo\n18\n農学部3号館\nID: gcp-18\n19\n法学部3号館\nID: gcp-19\nFaculty of Law Building 3\n20\n農学部1号館\nID: gcp-20\n21\n工学部1号館\nID: gcp-21\nFaculty of Engineering Building 1\n22\n安田講堂\nID: gcp-22\nYasuda Auditorium\n23\n工学部列品館\nID: gcp-23\nFaculty of Engineering Exhibition Hall\n24\n工学部4号館\nID: gcp-24\nFaculty of Engineering Building 4\n25\n工学部3号館\nID: gcp-25\nFaculty of Engineering Building 3\n26\n東京大学総合図書館\nID: gcp-26\nUniversity of Tokyo General Library\n27\n理学部2号館\nID: gcp-27\nFaculty of Science Building 2",
+    "requests": [
+     "https://kasane.ldas.jp/clips/usecases/iiif-geo.ja.mp4",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/2/agriculture_re%2Fnou_tatemonochokanzu%2F0002.tif/info.json",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/2/agriculture_re%2Fnou_tatemonochokanzu%2F0002.tif/full/!4096,4096/0/default.jpg",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/2/agriculture_re%2Fnou_tatemonochokanzu%2F0002.tif/full/575,/0/default.jpg",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/2/agriculture_re%2Fnou_tatemonochokanzu%2F0002.tif/8192,0,8192,8192/512,/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "globe-georef",
+   "url": "https://kasane.ldas.jp/ja/georef?iiif-content=https%3A%2F%2Fkasane.ldas.jp%2Fmanifests%2Fsample-manifest-with-annotations.json",
+   "spec": "IIIF Georeference Extension + 3D（georef ページ）",
+   "subject": "3D の地球儀と現在の地図を並べ、地名の選択で両方が動く",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "canvas 557x844,557x844; 地図タイル 0; 文字: IIIF Kasane / 日本語 / English / ダウンロード / 地図 / 近い地点をまとめる / OpenFreeMap © OpenMapTiles Data from OpenStreetMap / 標準 / 地理院 淡色地図 / 地理院 写真 / れきちず / 3D",
+   "notes": "確かめていない: 地名を選んだとき地球儀の視点と地図の位置が一緒に動くこと。画面写真では 3D の地球儀と地図が並び、3 件の地名が一覧に出ていた。",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": []
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n地図\n近い地点をまとめる\nOpenFreeMap © OpenMapTiles Data from OpenStreetMap\n標準\n地理院 淡色地図\n地理院 写真\nれきちず\n3D\nビューアで開く\n回す\n全体\n上\n『石淵家地球儀』（菊池市立図書館所蔵）を改変\nアノテーション\n権利\nアノテーション (3)\n1\n北海\n\nID: annotation-5PQUNskDnZwuoTmQrCUq\nNorth Sea\nWikipedia\n2\nイギリス\n\nID: annotation-9CdwCGrf1ZlWQqjxJhVT\nUnited Kingdom\nWikipedia\n3\nフランス\n\nID: annotation-DAWUDcrCTQLfiBUMLDMc\nFrance\nWikipedia",
+    "requests": [
+     "https://kasane.ldas.jp/models/ishibuchi-globe.glb"
+    ]
+   }
+  },
+  {
+   "id": "wellcome-auth",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif.wellcomecollection.org%2Fpresentation%2Fv3%2Fb18659135",
+   "spec": "IIIF Auth Flow API 2.0（active アクセスサービス、content advisory）",
+   "subject": "開くと画像がぼかされ注意書きが出る。同意すると画像が表示される",
+   "opened": true,
+   "verdict": "一部確かめられた",
+   "evidence": "確かめた内容: 注意書き（Content advisory）と「Accept Terms and Open」が出るか、同意後に注意書きが消えて画像が替わるか。開いた直後: 画像 2 canvas  ボタン ‹/›/Accept Terms and Open/資料情報/ページ一覧 文字「IIIF Kasane 日本語 English ダウンロード ‹ 1 / 256 › Content advisory This digitised material is free to acces」; 同意のボタンを押した: true（ポップアップ: https://iiif.wellcomecollection.org/auth/v2/access/clickthrough?origin）; 20 秒後: 画像 2 canvas  ボタン ‹/›/資料情報/ページ一覧/権利/推論 文字「IIIF Kasane 日本語 English ダウンロード ‹ 1 / 256 › 認証しています... 資料情報 ページ一覧 権利 推論 ほかの表示 表示中」; 同意後の取得: ",
+   "notes": "開いた直後の状態（同意の案内とボタン）は確かめた。同意のあとの表示は確かめられなかった。先方の認証ページ（ポップアップ）が自動操作の Chrome で完了しなかった（先方のページの読み込みに 404、トークンの取得が 401 を返し続けた）。Kasane の不具合か先方・自動操作の事情かは切り分けていない",
+   "raw": {
+    "steps": [
+     {
+      "tag": "1-open",
+      "t": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n‹\n1 / 256\n›\n\nContent advisory\n\nThis digitised material is free to access, but contains information or visuals that may:\n\ninclude personal details of living individuals\nbe upsetting or distressing\nbe explicit or graphic\ninclude objects and images of objects decontextualised in a way that is offensive to the originating culture.\nBy viewing this material, we ask that you use the content lawfully, ethically and responsibly under the conditions set out in our Access Policy.\nAccept Terms and Open\n資料情報\nページ一覧\n権利\n推論\nほかの表示\n表示中のページ-\nサムネイル\nこの資料\nタイトル\n'An Outline'; 'Opening St",
+      "imgs": [
+       "https://iiif.wellcomecollection.org/thumbs/b18659135_0001.jp2/full/63,100/0/default.jpg",
+       "https://iiif.wellcomecollection.org/thumbs/b18659135_0001.jp2/full/63,100/0/default.jpg"
+      ],
+      "canvas": [],
+      "btns": [
+       "‹",
+       "›",
+       "Accept Terms and Open",
+       "資料情報",
+       "ページ一覧",
+       "権利",
+       "推論",
+       "ほかの表示"
+      ]
+     },
+     {
+      "tag": "2-after",
+      "t": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n‹\n1 / 256\n›\n\n認証しています...\n\n資料情報\nページ一覧\n権利\n推論\nほかの表示\n表示中のページ-\nサムネイル\nこの資料\nタイトル\n'An Outline'; 'Opening Statement to 1933 only'; 'List of chief scientific writings up to 1940'; 'List of Exhibits'\nサムネイル\nメタデータ\nReference\nGC/176/C/1\nPublication/creation\nc.1930s-1940s\nPhysical description\n1 file\nAttribution and usage\nWellcome Collection\nConditions of use: it is possible this item is protected by copyright and/or related rights. You are free to use this item in any way that is permitted by the copyright and related rights legislation that applies to your use. For other uses yo",
+      "imgs": [
+       "https://iiif.wellcomecollection.org/thumbs/b18659135_0001.jp2/full/63,100/0/default.jpg",
+       "https://iiif.wellcomecollection.org/thumbs/b18659135_0001.jp2/full/63,100/0/default.jpg"
+      ],
+      "canvas": [],
+      "btns": [
+       "‹",
+       "›",
+       "資料情報",
+       "ページ一覧",
+       "権利",
+       "推論",
+       "ほかの表示"
+      ]
+     }
+    ],
+    "popups": [
+     "https://iiif.wellcomecollection.org/auth/v2/access/clickthrough?origin=https%3A%2F%2Fkasane.ldas.jp"
+    ]
+   }
+  },
+  {
+   "id": "degraded-auth",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif-auth-demo.ldas.jp%2Fmanifest%2Fdegraded%2Fhyakki17.json",
+   "spec": "IIIF Auth Flow API 2.0（劣化版 substitute）",
+   "subject": "最初は白黒の小さな版と同意の案内。同意するとカラーの高精細な画像に替わる",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "確かめた内容: 同意前は劣化版（hyakki17-degraded）、同意後は本画像（hyakki17/full、_auth=1）に替わり、ボタンが「Withdraw agreement」になる。開いた直後: 画像 3 canvas  ボタン Agree and view/資料情報/権利/推論/ほかの表示 文字「IIIF Kasane 日本語 English ダウンロード Full image after agreeing You are looking at a small greyscale copy. 」; 同意のボタンを押した: true（ポップアップ: https://iiif-auth-demo.ldas.jp/auth/login/degraded?origin=https%3A%2F%）; 20 秒後: 画像 6 canvas  ボタン Withdraw agreement/資料情報/権利/推論/ほかの表示 文字「IIIF Kasane 日本語 English ダウンロード Withdraw agreement 資料情報 権利 推論 ほかの表示 この資料 タイトル 百鬼夜」; 同意後の取得: s.jp/image/degraded/hyakki17/8192,0,509,4096/64,/0/default.jpg?_auth=1 , p/image/degraded/hyakki17/8192,4096,509,2841/64,/0/default.jpg?_auth=1",
+   "notes": "同意の操作は先方の認証ページ（ポップアップ）で行われ、自動で完了した。",
+   "raw": {
+    "steps": [
+     {
+      "tag": "1-open",
+      "t": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n\nFull image after agreeing\n\nYou are looking at a small greyscale copy. Agree to the terms of use to see the full colour image. The image is in the public domain; the agreement is here only to show how the IIIF Authorization Flow works. Please credit the National Diet Library Digital Collections when you use it.\nAgree and view\n資料情報\n権利\n推論\nほかの表示\nこの資料\nタイトル\n百鬼夜行絵巻（17 コマ目）\n説明\n江戸中期の写本。国立国会図書館所蔵（請求記号 す-138）。\nホームページ\n国立国会図書館デジタルコレクションtext/html",
+      "imgs": [
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17-degraded/full/600,478/0/default.jpg",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17-degraded/0,0,512,478/512,/0/default.jpg",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17-degraded/512,0,88,478/88,/0/default.jpg"
+      ],
+      "canvas": [],
+      "btns": [
+       "Agree and view",
+       "資料情報",
+       "権利",
+       "推論",
+       "ほかの表示"
+      ]
+     },
+     {
+      "tag": "2-after",
+      "t": "IIIF Kasane\n日本語\nEnglish\nダウンロード\nWithdraw agreement\n資料情報\n権利\n推論\nほかの表示\nこの資料\nタイトル\n百鬼夜行絵巻（17 コマ目）\n説明\n江戸中期の写本。国立国会図書館所蔵（請求記号 す-138）。\nホームページ\n国立国会図書館デジタルコレクションtext/html",
+      "imgs": [
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17/full/1024,816/0/default.jpg?_auth=1",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17/4096,0,4096,4096/512,/0/default.jpg?_auth=1",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17/0,0,4096,4096/512,/0/default.jpg?_auth=1",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17/4096,4096,4096,2841/512,/0/default.jpg?_auth=1",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17/0,4096,4096,2841/512,/0/default.jpg?_auth=1",
+       "https://iiif-auth-demo.ldas.jp/image/degraded/hyakki17/8192,0,509,4096/64,/0/default.jpg?_auth=1"
+      ],
+      "canvas": [],
+      "btns": [
+       "Withdraw agreement",
+       "資料情報",
+       "権利",
+       "推論",
+       "ほかの表示"
+      ]
+     }
+    ],
+    "popups": [
+     "https://iiif-auth-demo.ldas.jp/auth/login/degraded?origin=https%3A%2F%2Fkasane.ldas.jp"
+    ]
+   }
+  },
+  {
+   "id": "degraded-auth-3d",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif-auth-demo.ldas.jp%2Fmanifest%2Fdegraded3d%2Fueno.json",
+   "spec": "IIIF Auth Flow API 2.0（劣化版 substitute、3D）",
+   "subject": "最初は軽い点群と同意の案内。同意すると高精細の点群に替わる",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "確かめた内容: 同意前は軽い点群（ueno-degraded/model.glb）、同意後は高精細（ueno/model.glb?exp=…）を取得し、ボタンが「同意を取り消す」になる。開いた直後: 画像 0 canvas 1050x860 ボタン 回す/全体/上/測る/同意して表示 文字「IIIF Kasane 日本語 English ダウンロード 回す 全体 上 測る 同意すると高精細の点群が見られます いま見えているのは、軽い点群です。利用条件に同意すると、高精細の点群（17 MB」; 同意のボタンを押した: true（ポップアップ: https://iiif-auth-demo.ldas.jp/auth/login/degraded3d?origin=https%3A%2）; 20 秒後: 画像 0 canvas 1050x860 ボタン 回す/全体/上/測る/同意を取り消す/資料情報 文字「IIIF Kasane 日本語 English ダウンロード 回す 全体 上 測る 同意を取り消す 資料情報 権利 アノテーション この資料 タイトル 上野駅周」; 同意後の取得: https://iiif-auth-demo.ldas.jp/probe/degraded3d/model/ueno/model.glb , del.glb?exp=1794211200&sig=D-zUGzNh3b2-sKJHYEoMK-q-qCHE5gFpxXxwlOBgu9g",
+   "notes": "同意の操作は先方の認証ページ（ポップアップ）で行われ、自動で完了した。",
+   "raw": {
+    "steps": [
+     {
+      "tag": "1-open",
+      "t": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n回す\n全体\n上\n測る\n\n同意すると高精細の点群が見られます\n\nいま見えているのは、軽い点群です。利用条件に同意すると、高精細の点群（17 MB）を読み込みます。データはオープンデータ（CC BY 4.0）です。この確認は、IIIF の認証の動きをお見せするためだけに入れています。使うときは、出典（東京都デジタルツイン実現プロジェクト）を示してください。\n同意して表示\n資料情報\n権利\nアノテーション\nこの資料\nタイトル\n上野駅周辺の点群\n説明\n上野駅周辺の約 260 × 290 m を、航空レーザー測量の点群（2023 年 3〜4 月計測）で示します。同意する前は軽い点群が見え、同意すると高精細の点群に替わります。",
+      "imgs": [],
+      "canvas": [
+       "1050x860"
+      ],
+      "btns": [
+       "回す",
+       "全体",
+       "上",
+       "測る",
+       "同意して表示",
+       "資料情報",
+       "権利",
+       "アノテーション"
+      ]
+     },
+     {
+      "tag": "2-after",
+      "t": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n回す\n全体\n上\n測る\n同意を取り消す\n資料情報\n権利\nアノテーション\nこの資料\nタイトル\n上野駅周辺の点群\n説明\n上野駅周辺の約 260 × 290 m を、航空レーザー測量の点群（2023 年 3〜4 月計測）で示します。同意する前は軽い点群が見え、同意すると高精細の点群に替わります。",
+      "imgs": [],
+      "canvas": [
+       "1050x860"
+      ],
+      "btns": [
+       "回す",
+       "全体",
+       "上",
+       "測る",
+       "同意を取り消す",
+       "資料情報",
+       "権利",
+       "アノテーション"
+      ]
+     }
+    ],
+    "popups": [
+     "https://iiif-auth-demo.ldas.jp/auth/login/degraded3d?origin=https%3A%2F%2Fkasane.ldas.jp"
+    ]
+   }
+  },
+  {
+   "id": "mdz-content-search",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fapi.digitale-sammlungen.de%2Fiiif%2Fpresentation%2Fv2%2Fbsb00026283%2Fmanifest&tab=contentSearch&q=petrus",
+   "spec": "IIIF Content Search API（先方 MDZ の検索サービス）",
+   "subject": "先方の検索窓口に「petrus」を問い合わせ、当たった語を一覧と画像の枠で示す",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "当たりの件数表示 7 件; 画像上の枠 5/2; 文字: この資料の提供元の検索窓口で探します（IIIF Content Search 1.0）。 「petrus」: 7 件（全 7 件） 画像に印を出す この検索のリンクをコピー 消す 1 · (0001)（2 件） …ich auf erſte : lo geudy vor tw ngalylam.Da antwurst aber petrus vnd Grach auym. Vud ob by all geeigert werdent u",
+   "notes": "確かめていない: 一覧の当たりを押してそのページへ移ること。",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": []
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n‹\n1 / 79\n›\n1\n2\n画像を読み込み中...\n資料情報\nページ一覧\n目次\n権利\n文字の検索\n推論\nほかの表示\n探す\n\nこの資料の提供元の検索窓口で探します（IIIF Content Search 1.0）。\n\n「petrus」: 7 件（全 7 件）\n\n画像に印を出す\nこの検索のリンクをコピー\n消す\n1 · (0001)（2 件）\n…ich auf erſte : lo geudy vor tw ngalylam.Da antwurst aber petrus vnd Grach auym. Vud ob by all geeigert werdent un dir: ich werd uymer geergat…\n…dem das der han lungt: verlau geult du mem der hund.da Grach petrus-Ob uh auch mit derben mur dwich verlange…\n4 · (0004)（1 件）\n…vnd Grachen Weillag vus wilte:wer ist der dich gellage har ber petrus las hie aus- sou um dem vochoff Danang au yn am dieru ſurahent.…\n32 · (0032)（1 件）\n…ten propheten. Da fprach er qu in wen lagt aber w wer ith ley-da anfivurt petrus vnd Grach au ym.Dupilt wiltus onder dat in tas ly…\n33 · (0033)（1 件）\n…Vud in erſcham mories mit helya-vud ly waren reten uut ielu Da antwurt petrus vnd fprach zu ielu Rabbi.vus ut gut the au ſem-ojach wr…\n46 · (0046)（1 件）\n…pery ter ölpaum gegen dem wmpel:da hagten in lunder lidhen petrus vnd iambus vnd rohanes vnd anderas. Sag ons wenn geldhchent…\n53 · (0053)（1 件）\n…meuſchen von dem in frecht Vud zu haut laug der hau auder wayo Vnd petrus was wider gedichtig des want das mielus hat gelagt vor dem…",
+    "requests": [
+     "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00026283_00001/info.json",
+     "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00026283_00001/full/4512,/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "hyakki-ruler",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fkasane.ldas.jp%2Fmanifests%2Fphysdim-hyakki.json",
+   "spec": "IIIF physdim サービス（実寸）",
+   "subject": "画像の上と左に cm の物差しが出て、拡大すると目盛りが細かくなる",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "物差しの要素 0; cm/mm の目盛り文字 5; canvas 0; 文字: IIIF Kasane 日本語 English ダウンロード 50 100 150 200 250 300 350 400 450 500 550 600 650 700 750 0 cm ⚙ 資料情報 権利 推論 ほかの表示 この資料 タイトル 百鬼夜行図 メタデータ タイトル 百鬼夜行図 編著者 藤原行秀 [原] ",
+   "notes": "確かめていない: 拡大したとき目盛りが細かくなること、歯車での単位・色の切り替え。物差しの目盛り（50〜750、0 cm）が出ることは DOM で、位置は画面写真で確認。",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": []
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n50\n100\n150\n200\n250\n300\n350\n400\n450\n500\n550\n600\n650\n700\n750\n0\ncm\n⚙\n資料情報\n権利\n推論\nほかの表示\nこの資料\nタイトル\n百鬼夜行図\nメタデータ\nタイトル\n百鬼夜行図\n編著者\n藤原行秀 [原] 筆; 源廣迢 [摸] 冩\n成立\n[江戸中期]\n形態\n紙本著色 絵巻 1軸\n法量\n縦28cm（横は公開されておらず、画像の横幅 79,508px と下の physicalScale から約7.9mと推定）\n所蔵\n東京大学総合図書館\n出典\n東京大学デジタルアーカイブ\n備考\n本デモの physicalScale は、公開法量「縦28cm」を本紙の高さとし、画像から本紙領域の高さ（上下のスキャン余白を除いた約2,802px）を実測して算出した推定値です（280mm ÷ 2,802px ≒ 0.09993 mm/px）。",
+    "requests": [
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/hyakki/images/hyakki.tif/info.json",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/hyakki/images/hyakki.tif/full/2485,/0/default.jpg",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/hyakki/images/hyakki.tif/32768,0,16384,3082/512,/0/default.jpg",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/hyakki/images/hyakki.tif/16384,0,16384,3082/512,/0/default.jpg",
+     "https://iiif.dl.itc.u-tokyo.ac.jp/iiif/hyakki/images/hyakki.tif/49152,0,16384,3082/512,/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "curation",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fcodh.rois.ac.jp%2Fsoftware%2Fiiif-curation-viewer%2Fsample%2Fcuration.json&tab=structure&pos=4",
+   "spec": "IIIF Curation（CODH の Curation JSON）",
+   "subject": "2 冊から選んだ 8 か所を目次に並べ、選ぶとその頁が開いて領域に枠が出る",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "目次の見出し 2（2 冊）; 選んだ場所の項目 8（8 か所）; ページ送り 3 / 6; 領域の黄色い枠 778x694; 画像 10",
+   "notes": " 外部の応答エラー（提供側）: FAILED(mixed-content) http://codh.rois.ac.jp/pmjt/book/200014778/manifest.json / FAILED(mixed-content) http://codh.rois.ac.jp/pmjt/book/200003067/manifest.json",
+   "errors": {
+    "console": [
+     "Mixed Content: The page at 'https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fcodh.rois.ac.jp%2Fsoftware%2Fiiif-curation-viewer%2Fsample%2Fcuration.json&tab=structure&pos=4' was loaded over HTTPS, but requested an insecure resource 'http://codh.rois.ac.jp/pmjt/book/200014778/manifest.json",
+     "Mixed Content: The page at 'https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fcodh.rois.ac.jp%2Fsoftware%2Fiiif-curation-viewer%2Fsample%2Fcuration.json&tab=structure&pos=4' was loaded over HTTPS, but requested an insecure resource 'http://codh.rois.ac.jp/pmjt/book/200003067/manifest.json"
+    ],
+    "pageerror": [],
+    "http": [
+     "FAILED(mixed-content) http://codh.rois.ac.jp/pmjt/book/200014778/manifest.json",
+     "FAILED(mixed-content) http://codh.rois.ac.jp/pmjt/book/200003067/manifest.json"
+    ]
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nダウンロード\n‹\n3 / 6\n›\n×\n資料情報\nページ一覧\n目次\n権利\n推論\nほかの表示\nCurated contents from 『画本虫撰』\nPage 1\nPage 12\nPage 24\nPage 24\n指定された場所\nCurated contents from 『唐糸草紙』\np.1\np.9\np.11\np.11\n指定された場所",
+    "requests": [
+     "https://codh.rois.ac.jp/pmjt/iiif/200014778/200014778_00023.tif/info.json",
+     "https://codh.rois.ac.jp/pmjt/iiif/200014778/200014778_00023.tif/full/1404,/0/default.jpg",
+     "https://codh.rois.ac.jp/pmjt/iiif/200014778/200014778_00023.tif/3584,2560,512,512/512,/0/default.jpg",
+     "https://codh.rois.ac.jp/pmjt/iiif/200014778/200014778_00023.tif/3584,3072,512,512/512,/0/default.jpg",
+     "https://codh.rois.ac.jp/pmjt/iiif/200014778/200014778_00023.tif/4096,2560,512,512/512,/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "curation-search",
+   "url": "https://kasane.ldas.jp/ja/search?u=https%3A%2F%2Fnakamura196.github.io%2Fndl-face-finder%2Fcurations%2Fworks%2Fedonohanami.json",
+   "spec": "IIIF Curation + Kasane の検索ページ",
+   "subject": "121 か所を読み込み、年代や性別などで絞り込める",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "全件の表示 true; 「性別: 男性」で絞ると 121 件中 10 件（期待: 10 件）; 画像 42（先方の NDL が 429 を返すと画像は出ない）; 文字: IIIF Kasane 日本語 English 年 不明 97 1859 8 1853 6 1858 4 1861 3 1864 2 1880 1 年代 不明 97 江戸 23 明治 1 性別 女性 71 不明 40 男性 10 検出器 kaokore 69 kaokore+rf",
+   "notes": "確かめていない: 年代・年・検出器での絞り込み（性別の 1 つだけ確かめた）。",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": []
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\n年\n不明\n97\n1859\n8\n1853\n6\n1858\n4\n1861\n3\n1864\n2\n1880\n1\n年代\n不明\n97\n江戸\n23\n明治\n1\n性別\n女性\n71\n不明\n40\n男性\n10\n検出器\nkaokore\n69\nkaokore+rf+ukiyoe\n23\nkaokore+ukiyoe\n14\nrf+ukiyoe\n6\nkaokore+rf\n4\nukiyoe\n4\nrf\n1\n江戸の花見(顔 121点)\nキュレーション · 121 件中 121 件\n別の URL を開く\n〔江戸名所〕\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n〔江戸名所〕\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n〔江戸名所〕\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸花見尽\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n東都飛鳥山\n\n作品: 江戸の花見\n\n年: 1858\n\n年代: 江戸\n\n東都飛鳥山\n\n作品: 江戸の花見\n\n年: 1858\n\n年代: 江戸\n\n東都飛鳥山\n\n作品: 江戸の花見\n\n年: 1858\n\n年代: 江戸\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n浪花名所図会　安井天神山花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸名所. 飛鳥山花見乃図\n\n作品: 江戸の花見\n\n年: 1853\n\n年代: 江戸\n\n江戸名所. 飛鳥山花見乃図\n\n作品: 江戸の花見\n\n年: 1853\n\n年代: 江戸\n\n江戸名所. 飛鳥山花見乃図\n\n作品: 江戸の花見\n\n年: 1853\n\n年代: 江戸\n\n江戸名所. 飛鳥山花見乃図\n\n作品: 江戸の花見\n\n年: 1853\n\n年代: 江戸\n\n江戸名所. 飛鳥山花見乃図\n\n作品: 江戸の花見\n\n年: 1853\n\n年代: 江戸\n\n江戸名所. 飛鳥山花見乃図\n\n作品: 江戸の花見\n\n年: 1853\n\n年代: 江戸\n\n江戸名所. 上野東叡山境内\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸名所. 上野東叡山境内\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸名所. 上野東叡山境内\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸名所. 御殿山花盛\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸名所. 御殿山花盛\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n江戸名所. 御殿山花盛\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n東叡山花さかり\n\n作品: 江戸の花見\n\n年: 1864\n\n年代: 江戸\n\n東叡山花さかり\n\n作品: 江戸の花見\n\n年: 1864\n\n年代: 江戸\n\n江戸名所上野団扇絵\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n十二ケ月の内　三月　花見\n\n作品: 江戸の花見\n\n年: 不明\n\n年代: 不明\n\n十二ケ月の内　三月　花見\n\n作品: 江",
+    "requests": [
+     "https://dl.ndl.go.jp/api/iiif/1301975/R0000001/3118,3079,104,107/,107/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1301975/R0000001/2776,2960,108,107/108,/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1301975/R0000001/2173,2752,92,92/92,/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1302000/R0000001/1897,1260,307,461/,240/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1303432/R0000001/1349,3282,90,92/,92/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "genji-hyakunin-diff",
+   "url": "https://kasane.ldas.jp/ja/compare?src=https%3A%2F%2Fgenji.lib.u-tokyo.ac.jp%2Fdata%2Fface%2F100097415.json&src=https%3A%2F%2Fgenji.lib.u-tokyo.ac.jp%2Fdata%2Fface%2F100241606.json&mode=overlay&blend=tint&align=https%3A%2F%2Fkasane.ldas.jp%2Fdata%2Falign%2Fgenji-hyakunin.json",
+   "spec": "IIIF Curation + Kasane の比較ページ（overlay・色分け）",
+   "subject": "2 つの版の同じ人物を組ごとに重ね、色分けで描き方の違いを浮かべる",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "画像 10 canvas 1; 文字: IIIF Kasane 日本語 English 左右に並べる スワイプ スパイグラス 重ねる A 引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [1] 引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [2] 引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [3] 引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [4] 引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [5] 引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 —",
+   "notes": "確かめていない: 組の送り、位置合わせ・局所補正の効果、「差」のモード。画面写真では、色分け（A 赤・B 青緑）で 2 つの版が重なり、描き方の違う所が色で出ていた。",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": []
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\n左右に並べる\nスワイプ\nスパイグラス\n重ねる\nA\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [1]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [2]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [3]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [4]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [5]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [6]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [7]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [8]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [9]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [10]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [11]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [12]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [13]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [14]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [15]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [16]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [17]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [18]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [19]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [20]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [21]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [22]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [23]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [24]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [25]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [26]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [27]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [28]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [29]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [30]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [31]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [32]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [33]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [34]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [35]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [36]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [37]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [38]\n引目：大阪公立大学中百舌鳥図書館所蔵 国文学研究資料館提供 — [39]\n引目：大阪公立大学中百舌鳥図書館所",
+    "requests": [
+     "https://kokusho.nijl.ac.jp/api/iiif/100097415/v4/0244/0244-0108003/0244-0108003-0018.tif/info.json",
+     "https://kokusho.nijl.ac.jp/api/iiif/100241606/v4/NARA/NARA-00501/NARA-00501-00017.tif/info.json",
+     "https://kokusho.nijl.ac.jp/api/iiif/100241606/v4/NARA/NARA-00501/NARA-00501-00017.tif/711,1222,2311,3167/2048,/0/default.jpg",
+     "https://kokusho.nijl.ac.jp/api/iiif/100097415/v4/0244/0244-0108003/0244-0108003-0018.tif/448,1034,2293,3054/582,/0/default.jpg",
+     "https://kokusho.nijl.ac.jp/api/iiif/100241606/v4/NARA/NARA-00501/NARA-00501-00017.tif/711,1222,2311,3167/587,/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "browse-edonohanami",
+   "url": "https://kasane.ldas.jp/ja/browse?u=https%3A%2F%2Fnakamura196.github.io%2Fndl-face-finder%2Fcurations%2Fworks%2Fedonohanami.json&layout=grid",
+   "spec": "IIIF Curation + Kasane の一覧ページ（3D の空間）",
+   "subject": "121 点の顔をカードにして 3D の空間に並べ、並べ方を切り替える",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "121 点の表示 true; 3D のカード（transform つきの要素）151; 並べ方の切り替え（テーブル/球/らせん/グループ）true; 「球」を押すとカードの位置が変わる true（先方の NDL が 429 を返すとカードの絵は出ない）",
+   "notes": "確かめていない: テーブル・らせん・グループ（本ごと・項目ごと）への切り替え、カードの拡大、Keep（球に切り替えたときの位置の変化だけ確かめた）。 外部の応答エラー（提供側）: 429 https://dl.ndl.go.jp/api/iiif/1301975/R0000001/3118,3079,104,107/,107/0/default.jpg / 429 https://dl.ndl.go.jp/api/iiif/1305442/R0000001/2237,1316,279,461/,240/0/default.jpg",
+   "errors": {
+    "console": [
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()",
+     "Failed to load resource: the server responded with a status of 429 ()"
+    ],
+    "pageerror": [],
+    "http": [
+     "429 https://dl.ndl.go.jp/api/iiif/1301975/R0000001/3118,3079,104,107/,107/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305442/R0000001/2237,1316,279,461/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1304723/R0000001/2209,1285,364,412/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305914/R0000001/1702,3476,412,412/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303637/R0000001/3167,2655,172,164/172,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303545/R0000001/3003,1919,184,173/184,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1306959/R0000001/2821,2775,154,233/,233/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305914/R0000001/2476,3379,236,243/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303637/R0000001/2435,3041,223,310/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/3694,1908,273,273/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303546/R0000001/3786,1797,230,223/230,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303547/R0000001/4047,2031,288,288/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305278/R0000001/2772,1240,822,1493/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303547/R0000001/3195,1601,342,345/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303545/R0000001/3479,2123,215,211/215,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1304392/R0000001/2895,822,541,741/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303545/R0000001/3506,1670,115,146/,146/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303545/R0000001/3844,1900,280,276/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1301975/R0000001/2776,2960,108,107/108,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303545/R0000001/2815,2000,192,196/,196/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303547/R0000001/1248,2411,77,111/,111/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305417/R0000001/2084,2988,230,317/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305731/R0000001/3190,3192,151,151/151,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305731/R0000001/2089,2867,230,305/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1304723/R0000001/1055,3405,474,371/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/2580,2537,192,196/,196/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1302000/R0000001/1897,1260,307,461/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1306959/R0000001/1139,2749,164,228/,228/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1307381/R0000001/957,2962,379,374/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/3026,1812,215,207/215,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/4908,2230,192,192/192,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303432/R0000001/1160,3331,100,102/,102/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308269/R0000001/1679,3784,148,197/,197/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308269/R0000001/817,2616,366,366/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308618/R0000001/2350,2514,320,366/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308618/R0000001/1741,952,271,271/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1312460/R0000001/1238,1885,86,90/,90/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/4125,4179,260,260/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/6438,4058,436,424/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1031,947,204,200/204,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1287,1723,232,223/232,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/5360,1347,84,111/,111/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303545/R0000001/3268,1839,246,234/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305731/R0000001/3011,3103,115,143/,143/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303546/R0000001/3360,1939,96,142/,142/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303546/R0000001/2580,1973,100,134/,134/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/1434,3604,202,179/202,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/2208,2280,173,180/,180/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/2980,3016,189,184/189,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/4389,1939,219,230/,230/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303432/R0000001/1349,3282,90,92/,92/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/2278,3638,141,156/,156/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303432/R0000001/3039,3727,97,105/,105/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1301975/R0000001/2173,2752,92,92/92,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/4696,2480,173,173/173,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1303490/R0000001/4036,2142,200,196/200,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/2908,3843,317,312/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/2368,4017,310,317/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/3392,2890,202,207/,207/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308269/R0000001/1147,3894,179,215/,215/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308618/R0000001/2916,3556,148,182/,182/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308618/R0000001/2253,945,305,287/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308269/R0000001/1331,2742,148,202/,202/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/1672,3249,346,353/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308618/R0000001/891,1147,451,451/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1308266/R0000001/2903,2913,79,79/79,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1312457/R0000001/2566,1446,384,557/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1311492/R0000001/2025,1375,317,556/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1312460/R0000001/2238,1411,419,581/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1311368/R0000001/1480,2685,394,381/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/3822,4112,188,194/,194/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/7305,4457,448,436/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/3028,4197,212,273/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/2647,4227,333,327/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/7159,4058,394,400/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369180/R0000015/6079,3803,517,492/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369180/R0000015/3791,3298,501,675/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/6850,4058,400,400/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/2541121/R0000045/3798,4385,267,266/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369491/R0000001/3380,3288,405,445/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369491/R0000001/1342,1793,392,548/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2174,762,214,218/,218/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/5922,1138,102,125/,125/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1101,3204,237,237/237,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/6071,3928,265,265/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1821,734,237,237/237,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/4761,975,251,246/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1519,887,218,218/218,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1700,3195,260,260/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/5699,1959,242,232/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2415,868,218,218/218,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/5105,3334,228,223/228,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3502,1170,274,274/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/5133,2229,260,260/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3488,2716,218,209/218,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/4761,3469,246,255/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/794,915,218,218/218,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2606,2935,228,214/228,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3739,2921,228,223/228,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2290,2331,204,190/204,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2736,1802,237,223/237,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2787,1147,246,246/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2127,2373,195,190/195,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3971,980,209,200/209,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3005,2860,232,223/232,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3823,1328,246,237/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2299,1760,209,204/209,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1454,3111,218,209/218,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/4427,3631,237,237/237,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2374,2893,218,218/218,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2466,3886,246,237/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1928,4314,265,255/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/5648,3418,228,232/,232/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/511,3877,237,228/237,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/729,2317,223,214/223,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/492,1774,242,241/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/850,3975,237,237/237,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/2852,2874,163,167/,167/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/1621,4355,223,228/,228/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369977/R0000001/1650,2803,770,1040/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/9369554/R0000001/3261,3111,293,283/240,/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305731/R0000001/2089,2867,230,305/,240/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305731/R0000001/3011,3103,115,143/,143/0/default.jpg",
+     "429 https://dl.ndl.go.jp/api/iiif/1305731/R0000001/3190,3192,151,151/151,/0/default.jpg"
+    ]
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\n江戸の花見(顔 121点)\n121 点\nテーブル\n球\nらせん\nグループ\n〔江戸名所〕\n〔江戸名所〕\n〔江戸名所〕\n江戸花見尽\n東都飛鳥山\n東都飛鳥山\n東都飛鳥山\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n浪花名所図会　安井天神山花見\n江戸名所. 飛鳥山花見乃図\n江戸名所. 飛鳥山花見乃図\n江戸名所. 飛鳥山花見乃図\n江戸名所. 飛鳥山花見乃図\n江戸名所. 飛鳥山花見乃図\n江戸名所. 飛鳥山花見乃図\n江戸名所. 上野東叡山境内\n江戸名所. 上野東叡山境内\n江戸名所. 上野東叡山境内\n江戸名所. 御殿山花盛\n江戸名所. 御殿山花盛\n江戸名所. 御殿山花盛\n東叡山花さかり\n東叡山花さかり\n江戸名所上野団扇絵\n十二ケ月の内　三月　花見\n十二ケ月の内　三月　花見\n花\n江戸むらさき名所源氏御殿山花見　見立花の宴\n隅田堤桜の木\n江戸自慢三十六興　飛鳥山投土器\n江戸自慢三十六興　飛鳥山投土器\n江戸自慢三十六興　飛鳥山投土器\n花の宴\n花の宴\n〔東都名所細絵〕\n〔東都名所細絵〕\n三囲みやげ桜餅\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　五　飛鳥山の花見\n江戸名所道戯尽　八　隅田堤の弥生\n江戸名所道戯尽　八　隅田堤の弥生\n江戸名所道戯尽　八　隅田堤の弥生\n江戸名所道戯尽　八　隅田堤の弥生\n風流役者地顔五節句　三月之図\n風流役者地顔五節句　三月之図\n風流役者地顔五節句　三月之図\n風流役者地顔五節句　三月之図\n風流役者地顔五節句　三月之図\n御殿山\n仇競今様姿　隅田堤の桜\n清国南京人\n亜墨利加\n亜墨利加\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\nあづまの花 江戸繪部類\n美人畫錦繪帖\n美人畫錦繪帖\n暦中段つくし\n暦中段つくし\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n[四季の花見づくし]\n十二ヶ月花合. 3\n〔江戸名所〕\n3\n江戸花見尽\n1\n東都飛鳥山\n3\n浪花名所",
+    "requests": [
+     "https://dl.ndl.go.jp/api/iiif/1301975/R0000001/3118,3079,104,107/,107/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1301975/R0000001/2776,2960,108,107/108,/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1301975/R0000001/2173,2752,92,92/92,/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1302000/R0000001/1897,1260,307,461/,240/0/default.jpg",
+     "https://dl.ndl.go.jp/api/iiif/1303432/R0000001/1349,3282,90,92/,92/0/default.jpg"
+    ]
+   }
+  },
+  {
+   "id": "bodleian-change-discovery",
+   "url": "https://kasane.ldas.jp/ja/search?u=https%3A%2F%2Fiiif.bodleian.ox.ac.uk%2Fiiif%2Factivity%2Fall-changes",
+   "spec": "IIIF Change Discovery API（先方 Bodleian の ActivityStreams）",
+   "subject": "更新一覧から最近の資料を新しい順に最大 100 件並べ、絞り込める",
+   "opened": true,
+   "verdict": "確かめられた",
+   "evidence": "件数の表示 100 件中 100 件; 画像 30; 絞り込みの項目（Language など）true; 文字: IIIF Kasane 日本語 English Language English 38 Latin 24 Hebrew 11 Arabic 7 Greek 7 Persian 5 English, Middle (1100-1500) 4 Chinese 3 ほか 7 件 Record Origin Descripti",
+   "notes": "確かめていない: 絞り込みの操作、新しい順に並んでいること（件数・項目・カードの表示は確認）。読み込みに 1〜3 分かかる。",
+   "errors": {
+    "console": [],
+    "pageerror": [],
+    "http": []
+   },
+   "raw": {
+    "text": "IIIF Kasane\n日本語\nEnglish\nLanguage\nEnglish\n38\nLatin\n24\nHebrew\n11\nArabic\n7\nGreek\n7\nPersian\n5\nEnglish, Middle (1100-1500)\n4\nChinese\n3\nほか 7 件\nRecord Origin\nDescription based on the catalogue record in SOLO (2026).\n35\nManuscript description based on the Bodleian Library's public card index of Arabic manuscripts with additional enhancements by the OCIMCO project team.\n8\nDescription based on the Bodleian Archives and Manuscripts catalogue record prepared by Emily Tarrant and Alice Whichelow, 2019.\n4\nManuscript description based on: Beeston, A. F. L. (Alfred Felix Landon); Ethé, Hermann, 1844-1917.; Sachau, Eduard, 1845-1930; Catalogue of the Persian, Turkish, Hindûstânî, and Pushtû manuscripts in the Bodleian Library, Oxford; at the Clarendon Press 1889-1953.\n3\nManuscript description based on: Catalogue of the Hebrew Manuscripts in the Bodleian Library, vol. I, by Adolf Neubauer, Oxford 1886, No. 1153; Catalogue of the Hebrew manuscripts in the Bodleian Library: Supplement of Addenda and Corrigenda to Vol. I No. 1153.; and on the data of the Institute of Microfilmed Hebrew Manuscripts, National Library of Israel with additional enhancements by the cataloguer.\n3\nSummary description abbreviated from the Quarto Catalogue (H. O. Coxe, Catalogi codicum manuscriptorum Bibliothecae Bodleianae pars prima recensionem codicum Graecorum continens, Quarto Catalogues I, 1883, repr. with corrections 1969). Decoration, localization and date follow Hutter (1977–1982). Provenance and acquisition info",
+    "requests": [
+     "https://iiif.bodleian.ox.ac.uk/iiif/image/426a72c7-db15-416d-8840-5dca371b6e44/full/256,/0/default.jpg",
+     "https://iiif.bodleian.ox.ac.uk/iiif/image/a418cf8d-6594-4138-86b9-552acc59a08e/full/256,/0/default.jpg",
+     "https://iiif.bodleian.ox.ac.uk/iiif/image/d38b4286-bde1-4dad-a230-7544348e7bcc/full/256,/0/default.jpg",
+     "https://iiif.bodleian.ox.ac.uk/iiif/image/60022feb-4eac-45d4-8da0-13c13b3e68e2/full/256,/0/default.jpg",
+     "https://iiif.bodleian.ox.ac.uk/iiif/image/2095f278-382b-44eb-a5fa-e801a5756b06/full/256,/0/default.jpg"
+    ]
+   }
+  }
+ ],
+ "measure3d": [
+  {
+   "id": "degraded-auth-3d（同意前の軽い点群）",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif-auth-demo.ldas.jp%2Fmanifest%2Fdegraded3d%2Fueno.json",
+   "hasButton": true,
+   "canvas": "1050x860",
+   "distance": "43.4 m"
+  },
+  {
+   "id": "degraded-auth-3d（同意後の高精細）",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif-auth-demo.ldas.jp%2Fmanifest%2Fdegraded3d%2Fueno.json",
+   "consentClicked": true,
+   "hasButton": true,
+   "canvas": "1050x860",
+   "distance": "43.4 m"
+  },
+  {
+   "id": "ueno（同意後）",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fnakamura196.github.io%2Fhongo-campus-iiif%2Fueno.json",
+   "consentClicked": true,
+   "hasButton": true,
+   "canvas": "1050x860",
+   "distance": "65.2 m"
+  },
+  {
+   "id": "globe-annotations",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fkasane.ldas.jp%2Fmanifests%2Fsample-manifest-with-annotations.json",
+   "hasButton": false
+  },
+  {
+   "id": "cookbook-0608-mvm-3d(v4)",
+   "url": "https://kasane.ldas.jp/ja/viewer/?iiif-content=https%3A%2F%2Fiiif.io%2Fapi%2Fcookbook%2Frecipe%2F0608-mvm-3d%2Fv4%2Fmanifest.json",
+   "hasButton": false
+  }
+ ]
+}

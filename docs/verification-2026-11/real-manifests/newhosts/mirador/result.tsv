@@ -1,0 +1,381 @@
+k	host	source	version	canvases	bodyType	status	cause	retried	imageOk	stddev	manifestStatus	acao	pager	labelShown	ms	manifest
+0	213.21.172.25	WD:http://www.wikidata.org/entity/Q138911304		0		FAIL	manifest-http	true	0	5.1					48431	http://213.21.172.25/manifests/public/0b02da82803343ae.json
+1	213.21.172.25	WD:http://www.wikidata.org/entity/Q138911303		0		FAIL	manifest-http	true	0	5.1					48432	http://213.21.172.25/manifests/public/0b02da8280051be4.json
+2	213.21.172.25	WD:http://www.wikidata.org/entity/Q128226418		0		FAIL	manifest-http	true	0	5.1					48440	http://213.21.172.25/manifests/public/0b02da8280051bf6.json
+3	adore.ugent.be	WD:http://www.wikidata.org/entity/Q127278140	3	232	Image	OK		false	5	87.9	200	*		true	9642	https://adore.ugent.be/IIIF/manifests/archive.ugent.be:5459757C-5A56-11EA-85D8-2F68AA36FAF6
+4	adore.ugent.be	WD:http://www.wikidata.org/entity/Q127278123	3	249	Image	FAIL	viewer-or-unknown	true	0	63.7	200	*		true	48597	https://adore.ugent.be/IIIF/manifests/archive.ugent.be%3A591E8572-E261-11E6-BA4D-8E30D53445F2
+5	adore.ugent.be	WD:http://www.wikidata.org/entity/Q127278274	3	2	Image	FAIL	viewer-or-unknown	true	0	50.7	200	*		true	48587	https://adore.ugent.be/IIIF/manifests/archive.ugent.be:DE66D5E6-1A3B-11E3-9965-CFC597481370
+6	agorha.inha.fr	WD:http://www.wikidata.org/entity/Q127619310	2	1	dctypes:Image	OK		false	9	66	200	*		true	9512	https://agorha.inha.fr/iiif/presentation/v2/f3ec3796-1140-4d5f-9817-0dce193fc77f
+7	anet.be	WD:http://www.wikidata.org/entity/Q22041355		0		FAIL	manifest-http	true	0	5.1	410	*			48495	https://anet.be/submit.phtml?UDses=129056505%3A185032&UDstate=1&UDmode=&UDaccess=&UDrou=%25Start:bopwexe&UDopac=opackmska&UDextra=a::art.1456
+8	api-zbiory.mnk.pl	WD:http://www.wikidata.org/entity/Q139378351	?	0		FAIL	no-first-body	true	0	3.4	200	*			48507	https://api-zbiory.mnk.pl/api/object/234157
+9	api-zbiory.mnk.pl	WD:http://www.wikidata.org/entity/Q139546180	?	0		FAIL	no-first-body	true	0	3.4	200	*			48528	https://api-zbiory.mnk.pl/api/object/380204
+10	api-zbiory.mnk.pl	WD:http://www.wikidata.org/entity/Q139546094	?	0		FAIL	no-first-body	true	0	3.4	200	*			48473	https://api-zbiory.mnk.pl/api/object/369134
+11	api.artic.edu	WD:http://www.wikidata.org/entity/Q47774422	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48457	https://api.artic.edu/api/v1/artworks/64818/manifest.json
+12	api.artic.edu	WD:http://www.wikidata.org/entity/Q138887647	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48421	https://api.artic.edu/api/v1/artworks/186047/manifest.json
+13	api.artic.edu	WD:http://www.wikidata.org/entity/Q18338543	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48523	https://api.artic.edu/api/v1/artworks/122257/manifest.json
+14	api.bl.uk	WD:http://www.wikidata.org/entity/Q110335331		0		FAIL	manifest-http	true	0	5.1					48510	https://api.bl.uk/metadata/iiif/ark:/81055/vdc_100045206035.0x000001/manifest.json
+15	api.bl.uk	WD:http://www.wikidata.org/entity/Q110216445		0		FAIL	manifest-http	true	0	5.1					48406	https://api.bl.uk/metadata/iiif/ark:/81055/vdc_100022907086.0x000001/manifest.json
+16	api.bl.uk	WD:http://www.wikidata.org/entity/Q110378466		0		FAIL	manifest-http	true	0	5.1					48422	https://api.bl.uk/metadata/iiif/ark:/81055/vdc_00000003CC36/manifest.json
+17	api.fitz.ms	WD:http://www.wikidata.org/entity/Q107208795	2	1	dctypes:Image	OK		false	39	110.2	200	*		true	9524	https://api.fitz.ms/data-distributor/iiif/object-17996/manifest
+18	api.fitz.ms	WD:http://www.wikidata.org/entity/Q104661421	2	1	dctypes:Image	OK		false	30	40	200	*		true	9563	https://api.fitz.ms/data-distributor/iiif/object-166990/manifest
+19	api.fitz.ms	WD:http://www.wikidata.org/entity/Q99813957	2	1	dctypes:Image	OK		false	43	101	200	*		true	9472	https://api.fitz.ms/data-distributor/iiif/object-17991/manifest
+20	api.irht.cnrs.fr	WD:http://www.wikidata.org/entity/Q138862002	2	73	dctypes:Image	OK		false	65	52	200	https://projectmirador.org		true	9660	https://api.irht.cnrs.fr/ark:/63955/fommm04e07ql/manifest.json
+21	api.irht.cnrs.fr	WD:http://www.wikidata.org/entity/Q124035265	2	82	dctypes:Image	OK		false	33	87.9	200	https://projectmirador.org		true	9710	https://api.irht.cnrs.fr/ark:/63955/fmxtlvhwy20o/manifest.json
+22	api.irht.cnrs.fr	WD:http://www.wikidata.org/entity/Q138862036	2	9	dctypes:Image	OK		false	52	49	200	https://projectmirador.org		true	9723	https://api.irht.cnrs.fr/ark:/63955/fmx2sxojt21c/manifest.json
+23	api.nakala.fr	WD:http://www.wikidata.org/entity/Q43306350	?	0		FAIL	no-first-body	true	0	3.4	200	https://projectmirador.org			48457	https://api.nakala.fr/iiif/10.34847/nkl.dcedl1ps/d5854679a5c3a1cd083da105ca28e98b43bddb6c/info.json
+24	api.nb.no	WD:http://www.wikidata.org/entity/Q12717824	2	605	dctypes:Image	OK		false	4	63.1	200	https://projectmirador.org		false	9506	https://api.nb.no/catalog/v1/iiif/9ff6227099439153994cd639010adac1/manifest
+25	api.nb.no	WD:http://www.wikidata.org/entity/Q132817395	2	345	dctypes:Image	OK		false	4	102.2	200	https://projectmirador.org		true	9513	https://api.nb.no/catalog/v1/iiif/25d8aad9c5028a65b7edf1ec2a2a2f80/manifest
+26	api.nb.no	WD:http://www.wikidata.org/entity/Q11957252	3	8	Image	OK		false	6	86.8	200	https://projectmirador.org		true	9663	https://api.nb.no/catalog/v3/iiif/46812ab2972006c78cf31a1f3ff471ad/manifest
+27	api.onb.ac.at	WD:http://www.wikidata.org/entity/Q136231381	3	2	Image	OK		false	9	77.1	200	https://projectmirador.org		true	9549	https://api.onb.ac.at/iiif/presentation/v3/manifest/10083958
+28	api.pop.culture.gouv.fr	WD:http://www.wikidata.org/entity/Q111649076	3	14	Image	FAIL	manifest-cors	true	0	5.1	200			false	48404	https://api.pop.culture.gouv.fr/notices/rose-valland/MNR00784/iiif/manifest
+29	api.pop.culture.gouv.fr	WD:http://www.wikidata.org/entity/Q140483123	3	1	Image	FAIL	manifest-cors	true	0	5.1	200			false	48442	https://api.pop.culture.gouv.fr/notices/joconde/00000055468/iiif/manifest
+30	api.pop.culture.gouv.fr	WD:http://www.wikidata.org/entity/Q141684695	3	1	Image	FAIL	manifest-cors	true	0	5.1	200			false	48438	https://api.pop.culture.gouv.fr/notices/joconde/000PE019387/iiif/manifest
+31	api.smk.dk	WD:http://www.wikidata.org/entity/Q20276460	3	0		FAIL	no-first-body	true	0	3.4	200	*		true	48467	https://api.smk.dk/api/v1/iiif/manifest/?id=KMS8741
+32	api.smk.dk	WD:http://www.wikidata.org/entity/Q20412501	3	0		FAIL	no-first-body	true	0	3.4	200	*		true	48397	https://api.smk.dk/api/v1/iiif/manifest/?id=KMS4063
+33	api.smk.dk	WD:http://www.wikidata.org/entity/Q20532441	3	1	Image	OK		false	19	80.1	200	*		true	9829	https://api.smk.dk/api/v1/iiif/manifest/?id=KMS7534
+34	apicollections.parismusees.paris.fr	WD:http://www.wikidata.org/entity/Q104373751	2	1	dctypes:Image	OK		true	1	92.7	200	*		true	9571	https://apicollections.parismusees.paris.fr/iiif/320026022/manifest
+35	apicollections.parismusees.paris.fr	WD:http://www.wikidata.org/entity/Q140285317	2	12	dctypes:Image	OK		true	1	53.7	200	*		true	9542	https://apicollections.parismusees.paris.fr/iiif/160039873/manifest
+36	apicollections.parismusees.paris.fr	WD:http://www.wikidata.org/entity/Q127078580	2	21	dctypes:Image	OK		true	1	55.4	200	*		true	9774	https://apicollections.parismusees.paris.fr/iiif/320019777/manifest
+37	archive.org	WD:http://www.wikidata.org/entity/Q137918402		0		FAIL	manifest-parse	true	0	5.1	200				48412	https://archive.org/details/saintslivesfranc00unse/manifest
+38	ark.digitalcommonwealth.org	WD:http://www.wikidata.org/entity/Q137920221		0		FAIL	manifest-http	true	0	48.7	404	*			48588	https://ark.digitalcommonwealth.org/ark:/50959/nc581d095/manifest
+39	ark.digitalcommonwealth.org	WD:http://www.wikidata.org/entity/Q137918588		0		FAIL	manifest-http	true	0	29.3	404	*			48595	https://ark.digitalcommonwealth.org/ark:/50959/pc28cb88v/manifest
+40	ark.digitalcommonwealth.org	WD:http://www.wikidata.org/entity/Q137918600		0		FAIL	manifest-http	true	0	44	404	*			48569	https://ark.digitalcommonwealth.org/ark:/50959/z316sj53d/manifest
+41	art.nelson-atkins.org	WD:http://www.wikidata.org/entity/Q64581613		0		FAIL	manifest-http	true	0	5.1	404				48461	https://art.nelson-atkins.org/apis/iiif/presentation/v2/objects-7892/manifest
+42	art.nelson-atkins.org	WD:http://www.wikidata.org/entity/Q64530110		0		FAIL	manifest-http	true	0	5.1	404				48463	https://art.nelson-atkins.org/apis/iiif/presentation/v2/objects-19938/manifest
+43	art.nelson-atkins.org	WD:http://www.wikidata.org/entity/Q64547498		0		FAIL	manifest-http	true	0	5.1	404				48428	https://art.nelson-atkins.org/apis/iiif/presentation/v2/objects-15845/manifest
+44	artera.ae	WD:http://www.wikidata.org/entity/Q127833456		0		FAIL	manifest-parse	true	0	5.1	200	*			48410	https://artera.ae/artworks/875495e2-245c-456c-bdd5-7227387d4a1b
+45	arthub.vlaamsekunstcollectie.be	WD:http://www.wikidata.org/entity/Q21677741		0		FAIL	manifest-http	true	0	5.1	403				48434	https://arthub.vlaamsekunstcollectie.be/nl/iiif/2/mskgent:1929-AY/manifest.json
+46	arthub.vlaamsekunstcollectie.be	WD:http://www.wikidata.org/entity/Q58677247		0		FAIL	manifest-http	true	0	5.1	403				48415	https://arthub.vlaamsekunstcollectie.be/nl/iiif/2/kmska:IB00_050/manifest.json
+47	arthub.vlaamsekunstcollectie.be	WD:http://www.wikidata.org/entity/Q21673834		0		FAIL	manifest-http	true	0	5.1	403				48432	https://arthub.vlaamsekunstcollectie.be/nl/iiif/2/mskgent:1883-L/manifest.json
+48	bawue.museum-digital.de	WD:http://www.wikidata.org/entity/Q18339643	2	1		FAIL	no-first-body	true	0	3.4	200	*		true	48461	https://bawue.museum-digital.de/apis/iiif-presentation/4358/manifest
+49	bibliotheque-numerique.inha.fr	WD:http://www.wikidata.org/entity/Q124657332	?	0		FAIL	manifest-cors	true	0	5.1	200				48437	https://bibliotheque-numerique.inha.fr/iiif/7509/manifest
+50	bibnum.explore.psl.eu	WD:http://www.wikidata.org/entity/Q3301265		0		FAIL	manifest-parse	true	0	5.1	200	*			48466	https://bibnum.explore.psl.eu/iiif/2/369388%2FMPDE.C1.08.01-288.jp2/full/1000,1381/0/default.jpg
+51	bibnum.institutdefrance.fr	WD:http://www.wikidata.org/entity/Q93428704	2	731	dctypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48430	https://bibnum.institutdefrance.fr/iiif/2565/manifest
+52	bremen.museum-digital.de	WD:http://www.wikidata.org/entity/Q117460802		0		FAIL	manifest-http	true	0	5.1	404				48473	https://bremen.museum-digital.de/apis/iiif-presentation/132/manifest
+53	bvmm.irht.cnrs.fr	WD:http://www.wikidata.org/entity/Q111369702	2	55	dctypes:Image	OK		false	31	65	200	*		true	9676	https://bvmm.irht.cnrs.fr/iiif/2/manifest
+54	bvmm.irht.cnrs.fr	WD:http://www.wikidata.org/entity/Q123991443	2	1	dctypes:Image	OK		false	41	46.9	200	*		true	9690	https://bvmm.irht.cnrs.fr/iiif/26590/manifest
+55	bvmm.irht.cnrs.fr	WD:http://www.wikidata.org/entity/Q124623797	2	34	dctypes:Image	OK		false	25	63.8	200	*		true	9746	https://bvmm.irht.cnrs.fr/iiif/250/manifest
+56	casanatense.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q138911508		0		FAIL	manifest-http	true	0	5.1	403				48452	https://casanatense.contentdm.oclc.org/iiif/info/miniature/5709/manifest.json
+57	catalogo.museivaticani.va	WD:http://www.wikidata.org/entity/Q116785427		0		FAIL	manifest-http	true	0	5.1	403				48428	https://catalogo.museivaticani.va/service.php/IIIF/72057/manifest
+58	catalogo.museivaticani.va	WD:http://www.wikidata.org/entity/Q2070542		0		FAIL	manifest-http	true	0	5.1	403				48423	https://catalogo.museivaticani.va/service.php/IIIF/7288/manifest
+59	catalogo.museivaticani.va	WD:http://www.wikidata.org/entity/Q112169171		0		FAIL	manifest-http	true	0	5.1	403				48428	https://catalogo.museivaticani.va/service.php/IIIF/11869/manifest
+60	cdm15129.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q106714122	2	1	dctypes:Image	OK		false	8	88.6	200	*		true	9648	https://cdm15129.contentdm.oclc.org/iiif/info/p264101coll6/459/manifest.json
+61	cdm15129.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q106714129	2	1	dctypes:Image	OK		false	9	101.9	200	*		true	9690	https://cdm15129.contentdm.oclc.org/iiif/info/p264101coll6/512/manifest.json
+62	cdm15129.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q106705645	2	1	dctypes:Image	OK		false	28	95.3	200	*		true	9850	https://cdm15129.contentdm.oclc.org/iiif/info/p264101coll6/470/manifest.json
+63	cdm16003.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q134415385	2	2	dctypes:Image	OK		false	5	54.3	200	*		true	9975	https://cdm16003.contentdm.oclc.org/iiif/p15150coll7:50806/manifest.json
+64	cdm16003.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q134415178	2	15	dctypes:Image	OK		false	5	103.3	200	*		true	9712	https://cdm16003.contentdm.oclc.org/iiif/p15150coll7:48864/manifest.json
+65	cdm16003.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q134415024	2	1	dctypes:Image	OK		false	5	44.8	200	*		true	9613	https://cdm16003.contentdm.oclc.org/iiif/p15150coll7:53011/manifest.json
+66	cdm21059.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q123109695		0		FAIL	manifest-http	true	0	5.1	403				48418	https://cdm21059.contentdm.oclc.org/iiif/2/plutei:1359115/manifest.json
+67	cdm21066.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q119121841	2	1	dctypes:Image	OK		false	3	82.2	200	*		true	9581	https://cdm21066.contentdm.oclc.org/iiif/2/NIRP:26479/manifest.json
+68	cecilia.mediatheques.grand-albigeois.fr	WD:http://www.wikidata.org/entity/Q138861995	2	305	dctypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48445	https://cecilia.mediatheques.grand-albigeois.fr/iiif/112/manifest
+69	cecilia.mediatheques.grand-albigeois.fr	WD:http://www.wikidata.org/entity/Q138861997	2	277	dctypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48438	https://cecilia.mediatheques.grand-albigeois.fr/iiif/114/manifest
+70	cecilia.mediatheques.grand-albigeois.fr	WD:http://www.wikidata.org/entity/Q138911546	2	46	dctypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48451	https://cecilia.mediatheques.grand-albigeois.fr/iiif/36/manifest
+71	colenda.library.upenn.edu	WD:http://www.wikidata.org/entity/Q138883339		0		FAIL	manifest-http	true	0	5.1					48430	https://colenda.library.upenn.edu/items/ark:/81431/p3dr8b/manifest
+72	colenda.library.upenn.edu	WD:http://www.wikidata.org/entity/Q138889594		0		FAIL	manifest-http	true	0	5.1					48412	https://colenda.library.upenn.edu/items/ark:/81431/p3jv5g/manifest
+73	colenda.library.upenn.edu	WD:http://www.wikidata.org/entity/Q138892884		0		FAIL	manifest-http	true	0	5.1					48463	https://colenda.library.upenn.edu/items/ark:/81431/p3cc0v09w/manifest
+74	collection.mam.org	WD:http://www.wikidata.org/entity/Q125175319		0		FAIL	manifest-parse	true	0	5.1	200				48441	https://collection.mam.org/details.php?id=9340
+75	collection.sciencemuseum.org.uk	WD:http://www.wikidata.org/entity/Q62066158		0		FAIL	manifest-http	true	0	5.1	403				48444	https://collection.sciencemuseum.org.uk/iiif/objects/co67823
+76	collections.ed.ac.uk	WD:http://www.wikidata.org/entity/Q117472991	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48464	https://collections.ed.ac.uk/art/record/19690/1/manifest.json
+77	collections.ed.ac.uk	WD:http://www.wikidata.org/entity/Q119084899	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48431	https://collections.ed.ac.uk/art/record/428/1/manifest.json
+78	collections.frick.org	WD:http://www.wikidata.org/entity/Q59617170		0		FAIL	manifest-http	true	0	5.1	400				48431	https://collections.frick.org/apis/iiif/presentation/v2/objects-308/manifest
+79	collections.frick.org	WD:http://www.wikidata.org/entity/Q19857361		0		FAIL	manifest-http	true	0	5.1	400				48478	https://collections.frick.org/apis/iiif/presentation/v2/objects-232/manifest
+80	collections.frick.org	WD:http://www.wikidata.org/entity/Q19857390		0		FAIL	manifest-parse	true	0	5.1	200				48445	https://collections.frick.org/miradorviewer/Objects/263;jsessionid=10CDF4FDD8774F4442EA100C0B7AF58B#3159dfd9-2f9f-4f1f-b0e4-f5cee732c056
+81	collections.hammer.ucla.edu	WD:http://www.wikidata.org/entity/Q133699355		0		FAIL	manifest-http	true	0	57	429				48709	https://collections.hammer.ucla.edu/api/iiif/presentation/v3/AH.90.4.json
+82	collections.hammer.ucla.edu	WD:http://www.wikidata.org/entity/Q133699352		0		FAIL	manifest-http	true	0	80.1	429				48731	https://collections.hammer.ucla.edu/api/iiif/presentation/v3/AH.1990.1.11682.json
+83	collections.hammer.ucla.edu	WD:http://www.wikidata.org/entity/Q133699365		0		FAIL	manifest-http	true	0	92.9	429				48598	https://collections.hammer.ucla.edu/api/iiif/presentation/v3/AH.90.73.json
+84	collections.library.yale.edu	WD:http://www.wikidata.org/entity/Q138649462	3	1	Image	OK		false	14	48.7	200	*		true	9750	https://collections.library.yale.edu/manifests/15960091
+85	collections.library.yale.edu	WD:http://www.wikidata.org/entity/Q111765801	3	2	Image	OK		false	9	66.9	200	*		true	9605	https://collections.library.yale.edu/manifests/16206979
+86	collections.library.yale.edu	WD:http://www.wikidata.org/entity/Q106647486	3	1	Image	OK		false	14	38.8	200	*		true	9596	https://collections.library.yale.edu/manifests/33184947
+87	collections.louvre.fr	WD:http://www.wikidata.org/entity/Q142337453	?	0		FAIL	manifest-cors	true	0	5.1	200				48464	https://collections.louvre.fr/ark:/53355/cl020507614.json
+88	collections.newberry.org	WD:http://www.wikidata.org/entity/Q135528770	3	100	Image	OK		false	1	89	200	https://projectmirador.org		true	9784	https://collections.newberry.org/IIIF3/Presentation/Manifest/2KXJ8ZSBJGF0M
+89	collections.newberry.org	WD:http://www.wikidata.org/entity/Q135528516	3	12	Image	OK		false	1	98.9	200	https://projectmirador.org		true	9805	https://collections.newberry.org/IIIF3/Presentation/Manifest/2KXJ8ZSQGDAK0
+90	collections.newberry.org	WD:http://www.wikidata.org/entity/Q135528360	3	0		FAIL	no-first-body	true	0	3.4	200	https://projectmirador.org		true	48443	https://collections.newberry.org/IIIF3/Presentation/Manifest/2KXJ8Z2UVWNR
+91	collections.st-andrews.ac.uk	WD:http://www.wikidata.org/entity/Q66107788	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48432	https://collections.st-andrews.ac.uk/358930/manifest?manifest=/358930/manifest
+92	compass.fivecolleges.edu	WD:http://www.wikidata.org/entity/Q131468122	2	454	dctypes:Image	FAIL	manifest-cors	true	0	5.1	200			false	48446	https://compass.fivecolleges.edu/node/99651/manifest
+93	compass.fivecolleges.edu	WD:http://www.wikidata.org/entity/Q131468115	2	293	dctypes:Image	FAIL	manifest-cors	true	0	5.1	200			false	48431	https://compass.fivecolleges.edu/node/98426/manifest
+94	compass.fivecolleges.edu	WD:http://www.wikidata.org/entity/Q131468123	2	112	dctypes:Image	FAIL	manifest-cors	true	0	5.1	200			false	48442	https://compass.fivecolleges.edu/node/101130/manifest
+95	content.staatsbibliothek-berlin.de	WD:http://www.wikidata.org/entity/Q138864056	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	56.1	200	*		true	48620	https://content.staatsbibliothek-berlin.de/dc/643959173/manifest
+96	content.staatsbibliothek-berlin.de	WD:http://www.wikidata.org/entity/Q136388642	2	365	dctypes:Image	FAIL	viewer-or-unknown	true	0	85.2	200	*		true	48586	https://content.staatsbibliothek-berlin.de/dc/832560782/manifest
+97	content.staatsbibliothek-berlin.de	WD:http://www.wikidata.org/entity/Q138911148	2	239	dctypes:Image	FAIL	viewer-or-unknown	true	0	40.5	200	*		true	48589	https://content.staatsbibliothek-berlin.de/dc/829652264/manifest
+98	d.lib.ncsu.edu	WD:http://www.wikidata.org/entity/Q43127544	2	1	dctypes:Image	OK		false	3	90.7	200	*		true	9542	https://d.lib.ncsu.edu/collections/catalog/0006678/manifest
+99	dam.museabrugge.be	WD:http://www.wikidata.org/entity/Q111385428	2	2	dctypes:Image	FAIL	image-http	true	0	34.5	200	*		true	48497	https://dam.museabrugge.be/iiif/2/765/manifest.json
+100	dam.museabrugge.be	WD:http://www.wikidata.org/entity/Q111386090		0		FAIL	manifest-http	true	0	5.1	500				48424	https://dam.museabrugge.be/iiif/2/1308/manifest.json
+101	dam.museabrugge.be	WD:http://www.wikidata.org/entity/Q113660458	2	2	dctypes:Image	FAIL	image-http	true	0	34.6	200	*		true	48463	https://dam.museabrugge.be/iiif/2/1026/manifest.json
+102	dams.antwerpen.be	WD:http://www.wikidata.org/entity/Q114829358	3	1	Image	OK		false	9	92.3	200	*		true	9527	https://dams.antwerpen.be/iiif/ZDlFnYgXLjMY4UijZoWDCUAP/manifest
+103	dams.antwerpen.be	WD:http://www.wikidata.org/entity/Q114829199	3	1	Image	OK		false	9	87.5	200	*		true	9567	https://dams.antwerpen.be/iiif/CsQQXWTsmPaasXuZDTYwqGCp/manifest
+104	dams.antwerpen.be	WD:http://www.wikidata.org/entity/Q117228911	3	1	Image	OK		false	17	71.9	200	*		true	9729	https://dams.antwerpen.be/iiif/Y2NlSTeGQjatBiZkZSUdMF1A/manifest
+105	dams.ashmus.ox.ac.uk	WD:http://www.wikidata.org/entity/Q118875046	3	2	Image	OK		false	1	70	200	*		true	9515	https://dams.ashmus.ox.ac.uk/iiif/372504/manifest
+106	dams.ashmus.ox.ac.uk	WD:http://www.wikidata.org/entity/Q123847971	3	5	Image	OK		false	1	93.4	200	*		true	9511	https://dams.ashmus.ox.ac.uk/iiif/352434/manifest
+107	dams.llgc.org.uk	WD:http://www.wikidata.org/entity/Q106565639		0		FAIL	manifest-http	true	0	5.1	403				48449	http://dams.llgc.org.uk/iiif/2.0/5449684/manifest.json
+108	dams.llgc.org.uk	WD:http://www.wikidata.org/entity/Q106565126		0		FAIL	manifest-http	true	0	5.1	403				48436	http://dams.llgc.org.uk/iiif/2.0/5236532/manifest.json
+109	dams.llgc.org.uk	WD:http://www.wikidata.org/entity/Q106565117		0		FAIL	manifest-http	true	0	5.1	403				48460	http://dams.llgc.org.uk/iiif/2.0/5236523/manifest.json
+110	damsssl.llgc.org.uk	WD:http://www.wikidata.org/entity/Q75593343		0		FAIL	manifest-http	true	0	59	403				48581	https://damsssl.llgc.org.uk/iiif/2.0/1293533/manifest.json
+111	damsssl.llgc.org.uk	WD:http://www.wikidata.org/entity/Q55005859		0		FAIL	manifest-http	true	0	46.2	403				48596	https://damsssl.llgc.org.uk/iiif/2.0/4671590/manifest.json
+112	damsssl.llgc.org.uk	WD:http://www.wikidata.org/entity/Q55012902		0		FAIL	manifest-http	true	0	57.5	403				48563	https://damsssl.llgc.org.uk/iiif/2.0/4670870/manifest.json
+113	data.getty.edu	WD:http://www.wikidata.org/entity/Q56598848		0		FAIL	manifest-http	true	0	5.1	404				48457	https://data.getty.edu/museum/api/iiif/234849/manifest.json
+114	dbc.rug.nl	WD:http://www.wikidata.org/entity/Q139306961	2	335	dctypes:Image	OK		false	1	56.4	200	*		true	9580	https://dbc.rug.nl/iiif/info/manuscripts/20283/manifest.json
+115	dhb.thulb.uni-jena.de	WD:http://www.wikidata.org/entity/Q138911225		0		FAIL	manifest-parse	true	0	5.1	200				48463	https://dhb.thulb.uni-jena.de/api/iiif/presentation/v2/ufb_derivate_00015271/manifest
+116	digi.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q102403540	2	512	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48464	https://digi.ub.uni-heidelberg.de/diglit/iiif/justi1909/manifest.json
+117	digi.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q131145637	3	59	Image	FAIL	image-cors	true	0	5.1	200	*		false	48459	https://digi.ub.uni-heidelberg.de/diglit/iiif3/peust1999b/manifest
+118	digi.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q64937617	2	442	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48445	https://digi.ub.uni-heidelberg.de/diglit/iiif/friedlaender1932/manifest.json
+119	digi.vatlib.it	WD:http://www.wikidata.org/entity/Q122985705	2	378	dctypes:Image	OK		false	17	96.4	200	*		true	9483	https://digi.vatlib.it/iiif/MSS_Vat.gr.752.pt.2/manifest.json
+120	digi.vatlib.it	WD:http://www.wikidata.org/entity/Q138911435	2	600	dctypes:Image	OK		false	9	96.5	200	*		true	9546	https://digi.vatlib.it/iiif/MSS_Vat.lat.1469/manifest.json
+121	digi.vatlib.it	WD:http://www.wikidata.org/entity/Q139307210	2	242	dctypes:Image	OK		false	9	23.7	200	*		true	9495	https://digi.vatlib.it/iiif/MSS_Reg.lat.846/manifest.json
+122	digicoll.lib.berkeley.edu	WD:http://www.wikidata.org/entity/Q132169537	3	21	Image	FAIL	image-cors	true	0	5.1	200	*		false	48451	https://digicoll.lib.berkeley.edu/nanna/proxy/iiif/manifest/229483/
+123	digicoll.lib.berkeley.edu	WD:http://www.wikidata.org/entity/Q132169733	3	1	Image	FAIL	image-cors	true	0	5.1	200	*		false	48466	https://digicoll.lib.berkeley.edu/nanna/proxy/iiif/manifest/228887/
+124	digicoll.lib.berkeley.edu	WD:http://www.wikidata.org/entity/Q132169871	3	1	Image	FAIL	image-cors	true	0	5.1	200	*		false	48475	https://digicoll.lib.berkeley.edu/nanna/proxy/iiif/manifest/229188/
+125	digicult2.thulb.uni-jena.de	WD:http://www.wikidata.org/entity/Q115104012		0		FAIL	manifest-parse	true	0	5.1	200				48462	https://digicult2.thulb.uni-jena.de/api/iiif/presentation/v2/digicult_derivate_00564218/manifest
+126	digital.blb-karlsruhe.de	WD:http://www.wikidata.org/entity/Q1240896	2	248	dctypes:Image	OK		false	9	74.2	200	*		true	9606	https://digital.blb-karlsruhe.de/i3f/v20/737536/manifest
+127	digital.blb-karlsruhe.de	WD:http://www.wikidata.org/entity/Q139306968	2	209	dctypes:Image	OK		false	9	71	200	*		true	9585	https://digital.blb-karlsruhe.de/i3f/v20/347140/manifest
+128	digital.blb-karlsruhe.de	WD:http://www.wikidata.org/entity/Q138911254	2	450	dctypes:Image	OK		false	9	58.2	200	*		true	9510	https://digital.blb-karlsruhe.de/i3f/v20/20821/manifest
+129	digital.buffalolib.org	WD:http://www.wikidata.org/entity/Q137711558	2	2	dctypes:Image	OK		false	3	69.3	200	*		true	9601	https://digital.buffalolib.org/iiif/17167/manifest
+130	digital.buffalolib.org	WD:http://www.wikidata.org/entity/Q137711555	2	2	dctypes:Image	OK		false	3	72.8	200	*		true	9677	https://digital.buffalolib.org/iiif/17163/manifest
+131	digital.buffalolib.org	WD:http://www.wikidata.org/entity/Q137711567	2	158	dctypes:Image	OK		false	3	94.7	200	*		true	9661	https://digital.buffalolib.org/iiif/17186/manifest
+132	digital.dombibliothek-koeln.de	WD:http://www.wikidata.org/entity/Q138911196	2	455	dctypes:Image	OK		false	17	77.8	200	*		true	9511	https://digital.dombibliothek-koeln.de/hs/i3f/v20/168520/manifest
+133	digital.dombibliothek-koeln.de	WD:http://www.wikidata.org/entity/Q138911197	2	252	dctypes:Image	OK		false	5	52	200	*		true	9717	https://digital.dombibliothek-koeln.de/hs/i3f/v20/168968/manifest
+134	digital.dombibliothek-koeln.de	WD:http://www.wikidata.org/entity/Q139306937	2	208	dctypes:Image	OK		false	5	51	200	*		true	9597	https://digital.dombibliothek-koeln.de/hs/i3f/v20/226562/manifest
+135	digital.library.unt.edu	WD:http://www.wikidata.org/entity/Q59635196	2	0		FAIL	no-first-body	true	0	3.4	200	*		true	48463	https://digital.library.unt.edu/ark:/67531/metadc86606/manifest/
+136	digital.library.unt.edu	WD:http://www.wikidata.org/entity/Q45916305	2	180	dctypes:Image	OK		false	3	18.6	200	*		true	9484	https://digital.library.unt.edu/ark:/67531/metadc957804/manifest/
+137	digital.library.unt.edu	WD:http://www.wikidata.org/entity/Q59636087	2	20	dctypes:Image	OK		false	1	16.7	200	*		true	9435	https://digital.library.unt.edu/ark:/67531/metadc818554/manifest/
+138	digital.zlb.de	WD:http://www.wikidata.org/entity/Q140914606	3	59	Image	FAIL	image-http	true	0	5.1	200	*		false	48474	https://digital.zlb.de/viewer/api/v2/records/15817902/manifest/
+139	digital.zlb.de	WD:http://www.wikidata.org/entity/Q135659092	3	1	Image	FAIL	image-http	true	0	5.1	200	*		false	48468	https://digital.zlb.de/viewer/api/v2/records/15452583/manifest/
+140	digitalarchive.npm.gov.tw	WD:http://www.wikidata.org/entity/Q121126152		0		FAIL	manifest-http	true	0	5.1	500				48443	https://digitalarchive.npm.gov.tw/Painting//setJson?pid=14634&Dept=P
+141	digitalarchive.npm.gov.tw	WD:http://www.wikidata.org/entity/Q124257246		0		FAIL	manifest-http	true	0	5.1	500				48445	https://digitalarchive.npm.gov.tw/Painting//setJson?pid=3360&Dept=P
+142	digitalcollections.library.maastrichtuniversity.nl	WD:http://www.wikidata.org/entity/Q135189135	2	235	dctypes:Image	OK		false	21	27.9	200	*		true	9536	https://digitalcollections.library.maastrichtuniversity.nl/iiif/2/20510/manifest
+143	digitalcollections.library.maastrichtuniversity.nl	WD:http://www.wikidata.org/entity/Q135230986	2	608	dctypes:Image	OK		false	17	9.6	200	*		true	9501	https://digitalcollections.library.maastrichtuniversity.nl/iiif/2/20506/manifest
+144	digitalcollections.library.maastrichtuniversity.nl	WD:http://www.wikidata.org/entity/Q135319167	2	51	dctypes:Image	OK		false	35	38.3	200	*		true	9653	https://digitalcollections.library.maastrichtuniversity.nl/iiif/2/9237/manifest
+145	digitalcollections.rit.edu	WD:http://www.wikidata.org/entity/Q133280857	2	2	dctypes:Image	OK		false	1	20	200	*		true	9478	https://digitalcollections.rit.edu/luna/servlet/iiif/m/RIT~1~1~1199~81511/manifest
+146	digitalcollections.rit.edu	WD:http://www.wikidata.org/entity/Q133280853	2	2	dctypes:Image	OK		false	1	31.7	200	*		true	9466	https://digitalcollections.rit.edu/luna/servlet/iiif/m/RIT~1~1~1172~64794/manifest
+147	digitalcollections.rit.edu	WD:http://www.wikidata.org/entity/Q133280829	2	2	dctypes:Image	OK		false	1	82.1	200	*		true	9640	https://digitalcollections.rit.edu/luna/servlet/iiif/m/RIT~1~1~85~2475/manifest
+148	digitalcollections.tcd.ie	WD:http://www.wikidata.org/entity/Q204221		0		FAIL	manifest-parse	true	0	5.1	200				48459	https://digitalcollections.tcd.ie/concern/works/hm50tr726/manifest.json
+149	digitalcollections.universiteitleiden.nl	WD:http://www.wikidata.org/entity/Q98227942	3	1	Image	OK		false	14	59.1	200	*		true	9573	https://digitalcollections.universiteitleiden.nl/iiif_manifest/item%3A2505973/manifest
+150	digitalcollections.universiteitleiden.nl	WD:http://www.wikidata.org/entity/Q139306977	3	60	Image	OK		false	1	71.1	200	*		true	9512	https://digitalcollections.universiteitleiden.nl/iiif_manifest/item%3A4154089/manifest
+151	digitalcollections.universiteitleiden.nl	WD:http://www.wikidata.org/entity/Q139307250	3	189	Image	OK		false	2	84.4	200	*		true	9948	https://digitalcollections.universiteitleiden.nl/iiif_manifest/item%3A4159085/manifest
+152	digitalcollections.usfca.edu	WD:http://www.wikidata.org/entity/Q106307258	2	1	dctypes:Image	OK		false	17	95.5	200	*		true	9867	https://digitalcollections.usfca.edu/iiif/info/p264101coll6/469/manifest.json
+153	digitalcollections.usfca.edu	WD:http://www.wikidata.org/entity/Q76457526	2	1	dctypes:Image	OK		false	5	88.5	200	*		true	9808	https://digitalcollections.usfca.edu/iiif/info/p264101coll6/462/manifest.json
+154	e-codices.ch	WD:http://www.wikidata.org/entity/Q138911396	2	68	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48427	https://e-codices.ch/metadata/iiif/staso-R0001-0004-0225/manifest.json
+155	e-codices.unifr.ch	WD:http://www.wikidata.org/entity/Q100605206	2	267	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48445	https://e-codices.unifr.ch/metadata/iiif/bcul-M0454/manifest.json
+156	edh.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q123517463	2	2	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48446	https://edh.ub.uni-heidelberg.de/iiif/edh/HD000598.manifest.json
+157	edh.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q122960607	2	1	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48430	https://edh.ub.uni-heidelberg.de/iiif/edh/HD038364.manifest.json
+158	edh.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q117600977	2	5	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48445	https://edh.ub.uni-heidelberg.de/iiif/edh/HD002000.manifest.json
+159	emuseum.huntington.org	WD:http://www.wikidata.org/entity/Q123741606		0		FAIL	manifest-http	true	0	5.1	403				48463	https://emuseum.huntington.org/apis/iiif/presentation/v2/1-objects-198/manifest
+160	emuseum.huntington.org	WD:http://www.wikidata.org/entity/Q123737716		0		FAIL	manifest-http	true	0	5.1	403				48448	https://emuseum.huntington.org/apis/iiif/presentation/v2/1-objects-5145/manifest
+161	emuseum.huntington.org	WD:http://www.wikidata.org/entity/Q123734821		0		FAIL	manifest-http	true	0	5.1	403				48482	https://emuseum.huntington.org/apis/iiif/presentation/v2/1-objects-5161/manifest
+162	emuseum.toledomuseum.org	WD:http://www.wikidata.org/entity/Q78656335		0		FAIL	manifest-http	true	0	5.1	403				48438	https://emuseum.toledomuseum.org/apis/iiif/presentation/v2/1-objects-54797/manifest
+163	emuseum.toledomuseum.org	WD:http://www.wikidata.org/entity/Q134432063		0		FAIL	manifest-http	true	0	5.1	403				48435	https://emuseum.toledomuseum.org/apis/iiif/presentation/v2/1-objects-82377/manifest
+164	expo.bsz-bw.de	WD:http://www.wikidata.org/entity/Q124433207		0		FAIL	manifest-parse	true	0	5.1	200				48449	https://expo.bsz-bw.de/smf/digitaler-katalog/tiff?id=f5f7b95e-99f0-449e-b29c-fb57f228ceec
+165	expo.bsz-bw.de	WD:http://www.wikidata.org/entity/Q124424081		0		FAIL	manifest-parse	true	0	5.1	200				48447	https://expo.bsz-bw.de/smf/digitaler-katalog/tiff?id=6ef419ee-1d6b-4a5a-8593-a603ce18880f
+166	expodelivery.bsz-bw.de	WD:http://www.wikidata.org/entity/Q125997596	?	0		FAIL	no-first-body	true	0	3.4	200	*			48430	https://expodelivery.bsz-bw.de/iiif/2/smf_8166336c-638d-49c3-8968-4ef335a95ba4
+167	expodelivery.bsz-bw.de	WD:http://www.wikidata.org/entity/Q122601172	?	0		FAIL	no-first-body	true	0	3.4	200	*			48485	https://expodelivery.bsz-bw.de/iiif/2/smf_1225f8da-5a44-4070-a177-c80da2443b30
+168	expodelivery.bsz-bw.de	WD:http://www.wikidata.org/entity/Q117308940	?	0		FAIL	no-first-body	true	0	3.4	200	*			48475	https://expodelivery.bsz-bw.de/iiif/2/smf_335e29e5-2a4b-4240-8274-496030c1b398
+169	files.dma.org	WD:http://www.wikidata.org/entity/Q79138302	2	4	dctypes:Image	OK		false	14	64.1	200	*		true	9601	https://files.dma.org/collection/production/objects/3298301/manifest.json
+170	files.dma.org	WD:http://www.wikidata.org/entity/Q125193683	2	1	dctypes:Image	OK		false	9	62.1	200	*		true	9657	https://files.dma.org/collection/production/objects/4243036/manifest.json
+171	files.dma.org	WD:http://www.wikidata.org/entity/Q79160018	2	2	dctypes:Image	OK		false	14	22.8	200	*		true	9807	https://files.dma.org/collection/production/objects/3169200/manifest.json
+172	foto.munchmuseet.no	WD:http://www.wikidata.org/entity/Q18890142		0		FAIL	manifest-parse	true	0	5.1	200				48440	https://foto.munchmuseet.no/fotoweb/archives/5026-Malerier/Arkiv/MM.M.00070_20200102.tif.info
+173	fragmentarium.ms	WD:http://www.wikidata.org/entity/Q64570757	2	2	dctypes:Image	OK		false	1	31.3	200	*		true	9583	https://fragmentarium.ms/metadata/iiif/F-3qtf/manifest.json
+174	fragmentarium.ms	WD:http://www.wikidata.org/entity/Q138862007	2	2	dctypes:Image	OK		false	1	50.6	200	*		true	9711	https://fragmentarium.ms/metadata/iiif/F-clc4/manifest.json
+175	fragmentarium.ms	WD:http://www.wikidata.org/entity/Q127278248	2	2	dctypes:Image	OK		false	3	51.8	200	*		true	9706	https://fragmentarium.ms/metadata/iiif/F-hzqa/manifest.json
+176	fuldig.hs-fulda.de	WD:http://www.wikidata.org/entity/Q138911236	2	417	dcTypes:Image	OK		false	9	60.7	200	*		true	9834	https://fuldig.hs-fulda.de/viewer/api/v1/records/PPN31018939X/manifest/
+177	gallerycollections.courtauld.ac.uk	WD:http://www.wikidata.org/entity/Q118875447	3	1	Image	OK		false	1	8.5	200	*		true	9503	https://gallerycollections.courtauld.ac.uk/api/iiif/O2279/manifest.json
+178	gallerycollections.courtauld.ac.uk	WD:http://www.wikidata.org/entity/Q118875348	3	1	Image	OK		false	1	8.6	200	*		true	9374	https://gallerycollections.courtauld.ac.uk/api/iiif/O2226/manifest.json
+179	gallerycollections.courtauld.ac.uk	WD:http://www.wikidata.org/entity/Q118874847	3	2	Image	OK		false	1	84.6	200	*		true	9535	https://gallerycollections.courtauld.ac.uk/api/iiif/O2297/manifest.json
+180	gallica.bnf.fr	WD:http://www.wikidata.org/entity/Q127132426		0		FAIL	manifest-http	true	0	5.1	403				48522	https://gallica.bnf.fr/iiif/ark:/12148/btv1b10080680q/manifest.json
+181	gallica.bnf.fr	WD:http://www.wikidata.org/entity/Q125665968		0		FAIL	manifest-http	true	0	5.1	403				48448	https://gallica.bnf.fr/iiif/ark:/12148/btv1b8302704h/manifest.json
+182	gallica.bnf.fr	WD:http://www.wikidata.org/entity/Q125632450		0		FAIL	manifest-http	true	0	5.1	403				48469	https://gallica.bnf.fr/iiif/ark:/12148/btv1b8304577b/manifest.json
+183	ged.scdi-montpellier.fr	WD:http://www.wikidata.org/entity/Q139307259	3	218	Image	OK		false	1	95.8	200	*		true	9564	https://ged.scdi-montpellier.fr/florabium45/rest/bium/iiif/presentation/ark:/85504/012193/manifest.json
+184	ged.scdi-montpellier.fr	WD:http://www.wikidata.org/entity/Q139307258	3	341	Image	OK		false	1	45	200	*		true	9466	https://ged.scdi-montpellier.fr/florabium45/rest/bium/iiif/presentation/ark:/85504/0122990/manifest.json
+185	ged.scdi-montpellier.fr	WD:http://www.wikidata.org/entity/Q138911315	3	347	Image	OK		false	1	76	200	*		true	9482	https://ged.scdi-montpellier.fr/florabium45/rest/bium/iiif/presentation/ark:/85504/012579/manifest.json
+186	genovefa.bsg.univ-paris3.fr	WD:http://www.wikidata.org/entity/Q136206407	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48513	https://genovefa.bsg.univ-paris3.fr/iiif/2/38377
+187	genovefa.bsg.univ-paris3.fr	WD:http://www.wikidata.org/entity/Q136206331	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48495	https://genovefa.bsg.univ-paris3.fr/iiif/2/38309
+188	genovefa.bsg.univ-paris3.fr	WD:http://www.wikidata.org/entity/Q138972013	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48549	https://genovefa.bsg.univ-paris3.fr/iiif/2/39657
+189	glagoljica.hr	WD:http://www.wikidata.org/entity/Q107485381		0		FAIL	manifest-parse	true	0	5.1	200				48476	https://glagoljica.hr/?rukopisi=iiif.v.a&id=19273
+190	gn.biblhertz.it	WD:http://www.wikidata.org/entity/Q512703	3	57	Image	OK		false	1	46	200	*		true	13828	https://gn.biblhertz.it/fotothek/api/iiif/3/werk/obj08027178/manifest
+191	gn.biblhertz.it	WD:http://www.wikidata.org/entity/Q34921	3	59	Image	OK		false	5	66.6	200	*		true	12647	https://gn.biblhertz.it/fotothek/api/iiif/3/werk/obj08045154/manifest
+192	gn.biblhertz.it	WD:http://www.wikidata.org/entity/Q3889852	3	19	Image	OK		false	14	63.6	200	*		true	10043	https://gn.biblhertz.it/fotothek/api/iiif/3/werk/obj08045098/manifest
+193	goethehaus.museum-digital.de	WD:http://www.wikidata.org/entity/Q117350089	2	1		FAIL	no-first-body	true	0	3.4	200	*		true	48499	https://goethehaus.museum-digital.de/apis/iiif-presentation/4031/manifest
+194	hdl.huntington.org	WD:http://www.wikidata.org/entity/Q135668356	2	1	dctypes:Image	OK		false	5	61.6	200	*		true	10144	https://hdl.huntington.org/iiif/info/p15150coll2/12407/manifest.json
+195	hdl.huntington.org	WD:http://www.wikidata.org/entity/Q106063675	2	2	dctypes:Image	OK		false	4	72	200	*		true	10749	https://hdl.huntington.org/iiif/info/p16003coll4/3297/manifest.json
+196	hdl.huntington.org	WD:http://www.wikidata.org/entity/Q134415216		0		FAIL	manifest-parse	true	0	5.1	200	*			48476	https://hdl.huntington.org/iiif/p16003coll14:4107/manifest.json%7Chttps://hdl.huntington.org/iiif/p16003coll14:4331/manifest.json
+197	heidicon.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q18339679	2	1	dctypes:Image	OK		false	39	50	200	*		true	10265	https://heidicon.ub.uni-heidelberg.de/manifest/iiif/1299150/manifest.json
+198	heidicon.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q1755464	2	1	dctypes:Image	OK		false	17	72.4	200	*		true	10358	https://heidicon.ub.uni-heidelberg.de/manifest/iiif/1705751/manifest.json
+199	heidicon.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q18338475	2	1	dctypes:Image	OK		false	33	45.3	200	*		true	10510	https://heidicon.ub.uni-heidelberg.de/manifest/iiif/1299048/manifest.json
+200	id.lib.harvard.edu	WD:http://www.wikidata.org/entity/Q139801557		0		FAIL	manifest-parse	true	0	5.1	200				48431	http://id.lib.harvard.edu/alma/990098895980203941/catalog
+201	idb.ub.uni-tuebingen.de	WD:http://www.wikidata.org/entity/Q113666282		0		FAIL	manifest-http	true	0	5.1					48445	http://idb.ub.uni-tuebingen.de/opendigi/Gi107_qt/manifest
+202	idb.ub.uni-tuebingen.de	WD:http://www.wikidata.org/entity/Q113789891		0		FAIL	manifest-http	true	0	5.1					48432	http://idb.ub.uni-tuebingen.de/opendigi/CkXII61/manifest
+203	idb.ub.uni-tuebingen.de	WD:http://www.wikidata.org/entity/Q113665583		0		FAIL	manifest-http	true	0	5.1					48466	http://idb.ub.uni-tuebingen.de/opendigi/Gi172/manifest
+204	ids.si.edu	WD:http://www.wikidata.org/entity/Q108297092	?	0		FAIL	no-first-body	true	0	5.1	200	*		false	48422	https://ids.si.edu/ids/manifest/FS-8380_20
+205	ids.si.edu	WD:http://www.wikidata.org/entity/Q116416957	?	0		FAIL	no-first-body	true	0	5.1	200	*		false	48447	https://ids.si.edu/ids/manifest/FS-F1914.53_Stitched
+206	ids.si.edu	WD:http://www.wikidata.org/entity/Q116419166		0		FAIL	manifest-http	true	0	5.1	404	*			48444	https://ids.si.edu/ids/manifest/FS-5410_03
+207	iiif-collection.lib.uchicago.edu	WD:http://www.wikidata.org/entity/Q6870049	3	94	Image	OK		false	3	94.6	200	*		true	9803	https://iiif-collection.lib.uchicago.edu/object/ark:61001/b2p35sm3m743.json
+208	iiif-manifest.library.nd.edu	WD:http://www.wikidata.org/entity/Q96749452		0		FAIL	manifest-http	true	0	5.1					48453	https://iiif-manifest.library.nd.edu/manifest/1954.030
+209	iiif-manifest.library.vanderbilt.edu	WD:http://www.wikidata.org/entity/Q104033063	2	1	dctypes:Image	OK		false	9	37.3	200	*		true	9673	https://iiif-manifest.library.vanderbilt.edu/gallery/2016/2016.012.39.json
+210	iiif-manifest.library.vanderbilt.edu	WD:http://www.wikidata.org/entity/Q103312160	2	1	dctypes:Image	OK		false	9	62.1	200	*		true	9789	https://iiif-manifest.library.vanderbilt.edu/gallery/1979/1979.1235P.json
+211	iiif-manifest.library.vanderbilt.edu	WD:http://www.wikidata.org/entity/Q122959551	2	1	dctypes:Image	OK		false	5	68	200	*		true	9758	https://iiif-manifest.library.vanderbilt.edu/act/27226.json
+212	iiif.archive.org	WD:http://www.wikidata.org/entity/Q130888376	3	2	Image	OK		false	14	49.6	200	https://projectmirador.org		true	10084	https://iiif.archive.org/iiif/3/images_VFLMS054_44/manifest.json
+213	iiif.archive.org	WD:http://www.wikidata.org/entity/Q131965036	3	1	Image	OK		false	16	78.2	200	https://projectmirador.org		true	9625	https://iiif.archive.org/iiif/images_Ricketts274_40/manifest.json
+214	iiif.archive.org	WD:http://www.wikidata.org/entity/Q138223086	3	1	Image	OK		false	29	69	200	https://projectmirador.org		true	10217	https://iiif.archive.org/iiif/ldpd_16922811_000/manifest.json
+215	iiif.archivelab.org	WD:http://www.wikidata.org/entity/Q110379685		0		FAIL	manifest-http	true	0	5.1					48444	https://iiif.archivelab.org/iiif/monk00lewi_3/manifest.json
+216	iiif.archivelab.org	WD:http://www.wikidata.org/entity/Q132169402		0		FAIL	manifest-http	true	0	5.1					48430	https://iiif.archivelab.org/iiif/images_UCDD04119_7/manifest.json
+217	iiif.archivelab.org	WD:http://www.wikidata.org/entity/Q130922089		0		FAIL	manifest-http	true	0	5.1					48435	https://iiif.archivelab.org/iiif/images_CA06_15/manifest.json
+218	iiif.arthistoricum.net	WD:http://www.wikidata.org/entity/Q92706400	2	1	dctypes:Image	OK		false	11	79.6	200	*		true	9888	https://iiif.arthistoricum.net/proxy/fotothek/df_bs_0003057/manifest.json
+219	iiif.arthistoricum.net	WD:http://www.wikidata.org/entity/Q92752070	2	1	dctypes:Image	OK		false	11	70.8	200	*		true	10240	https://iiif.arthistoricum.net/proxy/fotothek/df_bs_0005085/manifest.json
+220	iiif.arthistoricum.net	WD:http://www.wikidata.org/entity/Q109104218	2	1	dctypes:Image	OK		false	17	60.6	200	*		true	10684	https://iiif.arthistoricum.net/proxy/fotothek/df_bs_0012673_postkarte/manifest.json
+221	iiif.harvardartmuseums.org	WD:http://www.wikidata.org/entity/Q106848884	2	2	dctypes:Image	FAIL	viewer-or-unknown	true	0	56.3	200	*		true	48617	https://iiif.harvardartmuseums.org/manifests/object/209809
+222	iiif.harvardartmuseums.org	WD:http://www.wikidata.org/entity/Q106869059	2	0		FAIL	no-first-body	true	0	3.4	200	*		true	48483	https://iiif.harvardartmuseums.org/manifests/object/305251
+223	iiif.harvardartmuseums.org	WD:http://www.wikidata.org/entity/Q106850791	2	1	dctypes:Image	FAIL	viewer-or-unknown	true	0	66.1	200	*		true	48615	https://iiif.harvardartmuseums.org/manifests/object/231950
+224	iiif.imaginerio.org	WD:http://www.wikidata.org/entity/Q109631479	3	1	Image	OK		false	46	83.5	200	*		true	10571	https://iiif.imaginerio.org/iiif/32483717/manifest.json
+225	iiif.imaginerio.org	WD:http://www.wikidata.org/entity/Q64214741	3	1	Image	OK		false	28	49.9	200	*		true	10483	https://iiif.imaginerio.org/iiif/32484190/manifest.json
+226	iiif.imaginerio.org	WD:http://www.wikidata.org/entity/Q65621397	3	1	Image	OK		false	14	63.8	200	*		true	9823	https://iiif.imaginerio.org/iiif/32482496/manifest.json
+227	iiif.kmska.be	WD:http://www.wikidata.org/entity/Q21618411	2	1	dctypes:Image	OK		false	52	51.6	200	*		true	9857	https://iiif.kmska.be/iiif/2/1377/manifest.json
+228	iiif.kmska.be	WD:http://www.wikidata.org/entity/Q21617838	2	1	dctypes:Image	OK		false	17	86.2	200	*		true	10202	https://iiif.kmska.be/iiif/2/10994/manifest.json
+229	iiif.kmska.be	WD:http://www.wikidata.org/entity/Q21614860	2	3	dctypes:Image	OK		false	11	63.3	200	*		true	10299	https://iiif.kmska.be/iiif/2/532/manifest.json
+230	iiif.lib.harvard.edu	WD:http://www.wikidata.org/entity/Q138499844		0		FAIL	manifest-parse	true	0	5.1	200				48469	https://iiif.lib.harvard.edu/manifests/ids:12844564
+231	iiif.lib.harvard.edu	WD:http://www.wikidata.org/entity/Q138500960		0		FAIL	manifest-parse	true	0	5.1	200				48463	https://iiif.lib.harvard.edu/manifests/drs:44445595
+232	iiif.lib.harvard.edu	WD:http://www.wikidata.org/entity/Q138501043		0		FAIL	manifest-parse	true	0	5.1	200				48447	https://iiif.lib.harvard.edu/manifests/drs:45440669
+233	iiif.library.utoronto.ca	WD:http://www.wikidata.org/entity/Q78792503	2	676	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48457	https://iiif.library.utoronto.ca/presentation/fisher2:F7220/manifest
+234	iiif.library.utoronto.ca	WD:http://www.wikidata.org/entity/Q78792601	2	108	dctypes:Image	OK		false	1	87.2	200	*		true	9938	https://iiif.library.utoronto.ca/presentation/v2/fisher2:F4290/manifest
+235	iiif.library.utoronto.ca	WD:http://www.wikidata.org/entity/Q78792586	2	138	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48445	https://iiif.library.utoronto.ca/presentation/fisher2:123/manifest
+236	iiif.musee-orsay.fr	WD:http://www.wikidata.org/entity/Q17491782	3	1	Image	OK		false	1	71	200	*		true	10472	https://iiif.musee-orsay.fr/Manifester/IIIF/3/objects!69700/manifest.json
+237	iiif.musee-orsay.fr	WD:http://www.wikidata.org/entity/Q17495965	3	1	Image	OK		false	1	101.5	200	*		true	9802	https://iiif.musee-orsay.fr/Manifester/IIIF/3/objects!69720/manifest.json
+238	iiif.musee-orsay.fr	WD:http://www.wikidata.org/entity/Q17492571	3	2	Image	OK		false	1	49.8	200	*		true	9896	https://iiif.musee-orsay.fr/Manifester/IIIF/3/objects!85196/manifest.json
+239	iiif.quartexcollections.com	WD:http://www.wikidata.org/entity/Q139390462	2	331	dctypes:Image	OK		false	1	82.3	200	*		true	9846	https://iiif.quartexcollections.com/pepperdine/iiif/8ed180e9-9d1e-4ca4-98ea-f6c4e16d1cae/manifest
+240	iiif.ub.uni-leipzig.de	WD:http://www.wikidata.org/entity/Q139306992		0		FAIL	manifest-http	true	0	3.4					48442	https://iiif.ub.uni-leipzig.de/0000022456/manifest.json
+241	iiif.ub.uni-leipzig.de	WD:http://www.wikidata.org/entity/Q138911283		0		FAIL	manifest-http	true	0	3.4					48443	https://iiif.ub.uni-leipzig.de/0000022431/manifest.json
+242	iiif.ub.uni-leipzig.de	WD:http://www.wikidata.org/entity/Q139307273		0		FAIL	manifest-http	true	0	3.4					48436	https://iiif.ub.uni-leipzig.de/0000029465/manifest.json
+243	iiif.vam.ac.uk	WD:http://www.wikidata.org/entity/Q119012634	2	1	dctypes:Image	OK		false	29	98.5	200	*		true	9881	https://iiif.vam.ac.uk/collections/O123315/manifest.json
+244	iiif.vam.ac.uk	WD:http://www.wikidata.org/entity/Q118877314	2	1	dctypes:Image	OK		false	24	84.6	200	*		true	10279	https://iiif.vam.ac.uk/collections/O54683/manifest.json
+245	iiif.vam.ac.uk	WD:http://www.wikidata.org/entity/Q142343595	2	1	dctypes:Image	OK		false	39	76.4	200	*		true	9815	https://iiif.vam.ac.uk/collections/O77445/manifest.json
+246	imagehub.mskgent.be	WD:http://www.wikidata.org/entity/Q21675410	3	1	Image	OK		false	17	50.2	200	*		true	9577	https://imagehub.mskgent.be/iiif/3/92/manifest.json
+247	imagehub.mskgent.be	WD:http://www.wikidata.org/entity/Q21675391	3	1	Image	OK		false	5	93.3	200	*		true	9627	https://imagehub.mskgent.be/iiif/3/601/manifest.json
+248	imagehub.mskgent.be	WD:http://www.wikidata.org/entity/Q21680061	3	1	Image	OK		false	5	51.4	200	*		true	9613	https://imagehub.mskgent.be/iiif/3/3145/manifest.json
+249	images.iiifhosting.com	WD:http://www.wikidata.org/entity/Q106456555	?	0		FAIL	no-first-body	true	0	3.4	200	*			48438	https://images.iiifhosting.com/iiif/b78e28c66b6cba3226274e61c6fad289233631811f9af997be458c42c194dadb/info.json
+250	images.is.ed.ac.uk	WD:http://www.wikidata.org/entity/Q58838961	2	1	dctypes:Image	OK		false	2	62.2	200	*		true	9622	https://images.is.ed.ac.uk/luna/servlet/iiif/m/UoEwal~1~1~66419~100862/manifest
+251	jmms.iccu.sbn.it	WD:http://www.wikidata.org/entity/Q138862012	3	522	Image	OK		false	9	53.5	200	*		true	9529	https://jmms.iccu.sbn.it/jmms/metadata/VFdGblZHVmpZU0F0SUVsRFExVV8_/b2FpOnd3dy5pbnRlcm5ldGN1bHR1cmFsZS5zYm4uaXQvVGVjYToyMDpOVDAwMDA6Q05NRFxcMDAwMDIwNDg2Ng__/manifest.json
+252	lbiiif.riksarkivet.se	WD:http://www.wikidata.org/entity/Q114958364	3	1	Image	OK		false	9	32.3	200	https://projectmirador.org	0414/0002	true	9689	https://lbiiif.riksarkivet.se/arkis!K0036050/manifest
+253	lib.is	WD:http://www.wikidata.org/entity/Q127278121	3	288	Image	OK		false	5	37.9	200	*		true	24722	https://lib.is/IE5356092/manifest
+254	lib.is	WD:http://www.wikidata.org/entity/Q127278075	3	628	Image	OK		false	9	96.5	200	*		true	22694	https://lib.is/IE19005981/manifest
+255	lib.is	WD:http://www.wikidata.org/entity/Q127278074	3	234	Image	OK		false	9	95.8	200	*		true	19581	https://lib.is/IE6871446/manifest
+256	libmma.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q85640865		0		FAIL	manifest-http	true	0	5.1	403				48439	https://libmma.contentdm.oclc.org/iiif/2/p15324coll10:61511/manifest.json
+257	libmma.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q125339704		0		FAIL	manifest-http	true	0	5.1	403				48434	https://libmma.contentdm.oclc.org/iiif/info/p15324coll10/23232/manifest.json
+258	libmma.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q85640865		0		FAIL	manifest-http	true	0	5.1	403				48418	https://libmma.contentdm.oclc.org/iiif/info/p15324coll10/61938/manifest.json
+259	libraryimage.nga.gov	WD:http://www.wikidata.org/entity/Q21293112	2	10	dctypes:Image	OK		false	24	53.4	200	*		true	9516	https://libraryimage.nga.gov/manifest/mms/994167781604896.json
+260	libraryimage.nga.gov	WD:http://www.wikidata.org/entity/Q20174794		0		FAIL	manifest-http	true	0	5.1	404				48469	https://libraryimage.nga.gov/manifest/mms/99259203804896.json
+261	luna.library.wmich.edu	WD:http://www.wikidata.org/entity/Q137777506	2	2	dctypes:Image	OK		false	1	38.8	200	*		true	9640	https://luna.library.wmich.edu/luna/servlet/iiif/m/WMUwmu~77~77~1222507~160215/manifest
+262	luna.library.wmich.edu	WD:http://www.wikidata.org/entity/Q137777426	2	2	dctypes:Image	OK		false	1	57.4	200	*		true	9539	https://luna.library.wmich.edu/luna/servlet/iiif/m/WMUwmu~77~77~1222640~162640/manifest
+263	luna.library.wmich.edu	WD:http://www.wikidata.org/entity/Q137777413	2	2	dctypes:Image	OK		false	1	46.9	200	*		true	9559	https://luna.library.wmich.edu/luna/servlet/iiif/m/WMUwmu~77~77~1222522~164272/manifest
+264	manifests.britishart.yale.edu	WD:http://www.wikidata.org/entity/Q23758910		0		FAIL	manifest-http	true	0	5.1					48405	https://manifests.britishart.yale.edu/manifest/611
+265	manifests.britishart.yale.edu	WD:http://www.wikidata.org/entity/Q23758195		0		FAIL	manifest-http	true	0	5.1					48434	https://manifests.britishart.yale.edu/manifest/4939
+266	manifests.britishart.yale.edu	WD:http://www.wikidata.org/entity/Q23760301		0		FAIL	manifest-http	true	0	5.1					48400	https://manifests.britishart.yale.edu/manifest/871
+267	manifests.collections.yale.edu	WD:http://www.wikidata.org/entity/Q100329755	3	1	Image	OK		false	1	42.8	200	*		true	9577	https://manifests.collections.yale.edu/yuag/obj/71071
+268	manifests.collections.yale.edu	WD:http://www.wikidata.org/entity/Q100497289	3	1	Image	OK		false	17	41.2	200	*		true	9658	https://manifests.collections.yale.edu/yuag/obj/134889
+269	manifests.collections.yale.edu	WD:http://www.wikidata.org/entity/Q100330137	3	1	Image	OK		false	1	42.6	200	*		true	9601	https://manifests.collections.yale.edu/yuag/obj/71916
+270	mannix.org.au	WD:http://www.wikidata.org/entity/Q127432720	2	1	dctypes:Image	FAIL	image-cors	true	0	20.5	200	*		true	48439	https://mannix.org.au/holyfamilyidtest.json
+271	manuscripta.at	WD:http://www.wikidata.org/entity/Q139307143	2	1	dctypes:Image	OK		false	1	39.4	200	*		true	9593	https://manuscripta.at/diglit/iiif/AT7030-Fragm1/manifest.json
+272	manuscripta.at	WD:http://www.wikidata.org/entity/Q139307244	2	321	dctypes:Image	OK		false	1	65.4	200	*		true	9636	https://manuscripta.at/diglit/iiif/AT5000-848/manifest.json
+273	manuscrits-france-angleterre.org	WD:http://www.wikidata.org/entity/Q124890785	2	502	dctypes:Image	OK		false	5	78.9	200	*		true	9722	https://manuscrits-france-angleterre.org/iiif/ark:/12148/btv1b105419933/manifest.json
+274	manuscrits-france-angleterre.org	WD:http://www.wikidata.org/entity/Q125136182	2	98	dctypes:Image	OK		false	3	71.2	200	*		true	9541	https://manuscrits-france-angleterre.org/iiif/ark:/12148/btv1b10545845x/manifest.json
+275	marble.nd.edu	WD:http://www.wikidata.org/entity/Q96749463		0		FAIL	manifest-http	true	0	5.1	404				48442	https://marble.nd.edu/page-data/item/1951.004.014/page-data.json
+276	media.getty.edu	WD:http://www.wikidata.org/entity/Q120122666	3	1	Image	OK		false	52	77.3	200	*		true	9564	https://media.getty.edu/iiif/pres/c37e6600-dfca-4ea3-908d-d276a2231a6b
+277	media.getty.edu	WD:http://www.wikidata.org/entity/Q118013755	3	2	Image	OK		false	21	47.7	200	*		true	9595	https://media.getty.edu/iiif/manifest/7785abdb-9f95-43da-8d98-8ee82ec38ddd
+278	media.getty.edu	WD:http://www.wikidata.org/entity/Q64349037	3	1	Image	OK		false	29	90.7	200	*		true	9585	https://media.getty.edu/iiif/manifest/76e0077d-9809-4b82-a642-6044b2fb848f
+279	media.library.ohio.edu	WD:http://www.wikidata.org/entity/Q141391311	2	2	dctypes:Image	OK		true	1	39.9	200	*		true	9497	https://media.library.ohio.edu/iiif/2/p15808coll19:4924/manifest.json
+280	media.library.ohio.edu	WD:http://www.wikidata.org/entity/Q141391294	2	2	dctypes:Image	OK		false	1	42	200	*		true	9561	https://media.library.ohio.edu/iiif/2/p15808coll19:368/manifest.json
+281	media.library.ohio.edu	WD:http://www.wikidata.org/entity/Q141391255	2	3	dctypes:Image	OK		false	3	56.5	200	*		true	9838	https://media.library.ohio.edu/iiif/2/p15808coll19:43/manifest.json
+282	media.ng-london.org.uk	WD:http://www.wikidata.org/entity/Q22337526	2	1	dctypes:Image	OK		false	52	64.9	200	*		true	10170	https://media.ng-london.org.uk/iiif/000-03LK-0000/manifest.json
+283	ms01.nasjonalmuseet.no	WD:http://www.wikidata.org/entity/Q55412229	?	0		FAIL	no-first-body	true	0	3.4	200	*			48406	https://ms01.nasjonalmuseet.no/iip/?iiif=/tif/149511.tif/info.json
+284	munch.emuseum.com	WD:http://www.wikidata.org/entity/Q18890680		0		FAIL	manifest-http	true	0	5.1					48421	https://munch.emuseum.com/en/apis/iiif/presentation/v2/objects-3471/manifest
+285	munch.emuseum.com	WD:http://www.wikidata.org/entity/Q18890204		0		FAIL	manifest-http	true	0	5.1					48439	https://munch.emuseum.com/en/apis/iiif/presentation/v2/objects-4654/manifest
+286	munch.emuseum.com	WD:http://www.wikidata.org/entity/Q18891186		0		FAIL	manifest-http	true	0	5.1					48408	https://munch.emuseum.com/en/apis/iiif/presentation/v2/objects-3438/manifest
+287	nationalmuseum.iiifhosting.com	WD:http://www.wikidata.org/entity/Q18584811		0		FAIL	manifest-http	true	0	5.1					48404	http://nationalmuseum.iiifhosting.com/iiif/Grh3394manifest.json
+288	nationalmuseum.iiifhosting.com	WD:http://www.wikidata.org/entity/Q106376909		0		FAIL	manifest-http	true	0	5.1					48570	http://nationalmuseum.iiifhosting.com/iiif/Grh3952/manifest.json
+289	nationalmuseum.iiifhosting.com	WD:http://www.wikidata.org/entity/Q18584775		0		FAIL	manifest-http	true	0	5.1					48403	http://nationalmuseum.iiifhosting.com/iiif/Grh3375manifest.json
+290	nationalmuseumse.iiifhosting.com	WD:http://www.wikidata.org/entity/Q18577307	2	1	dctypes:Image	FAIL	mixed-content	true	0	5.1	200	*		false	48389	http://nationalmuseumse.iiifhosting.com/iiif/92f1fd9e188bf6dd8f07a42893b3f7580186871052da03ded9257e160ffbe888/manifest.json
+291	nationalmuseumse.iiifhosting.com	WD:http://www.wikidata.org/entity/Q110778116	2	1	dctypes:Image	FAIL	mixed-content	true	0	5.1	200	*		false	48397	http://nationalmuseumse.iiifhosting.com/iiif/f6a2dcc1853deb347fe5c75020f71ec044ff66296dcb8db16f6ac0d6ea435a5b//manifest.json
+292	nationalmuseumse.iiifhosting.com	WD:http://www.wikidata.org/entity/Q110802930	2	1	dctypes:Image	FAIL	mixed-content	true	0	5.1	200	*		false	48444	http://nationalmuseumse.iiifhosting.com/iiif/392ed609c111277aac2cd3da5d1c0630b5d1a978b5a4b016a6942c614a33b1d//manifest.json
+293	nubis.bis-sorbonne.fr	WD:http://www.wikidata.org/entity/Q131611835	2	1	dctypes:Image	OK		false	9	41.2	200	*		true	9694	https://nubis.bis-sorbonne.fr/iiif/2/159590/manifest
+294	objektkatalog.gnm.de	WD:http://www.wikidata.org/entity/Q29953270	2	3	dctypes:Image	OK		false	42	79.5	200	*		true	9667	https://objektkatalog.gnm.de/wisski/navigate/10328/iiif_manifest
+295	objektkatalog.gnm.de	WD:http://www.wikidata.org/entity/Q125247344	2	1	dctypes:Image	OK		false	35	68.8	200	*		true	9661	https://objektkatalog.gnm.de/wisski/navigate/4540/iiif_manifest
+296	objektkatalog.gnm.de	WD:http://www.wikidata.org/entity/Q124821508	2	10	dctypes:Image	OK		false	35	50.6	200	*		true	9447	https://objektkatalog.gnm.de/wisski/navigate/56817/iiif_manifest
+297	omnes.dbseret.com	WD:http://www.wikidata.org/entity/Q138911309	2	569	dctypes:Image	FAIL	viewer-or-unknown	true	0	96	200	*		true	48546	https://omnes.dbseret.com/montecassino/iiif/IT-FR0084_ams_0097/manifest
+298	omnes.dbseret.com	WD:http://www.wikidata.org/entity/Q138911307	2	209	dctypes:Image	FAIL	viewer-or-unknown	true	0	84.7	200	*		true	48335	https://omnes.dbseret.com/montecassino/iiif/IT-FR0084_ams_0003/manifest
+299	omnes.dbseret.com	WD:http://www.wikidata.org/entity/Q139307030	2	185	dctypes:Image	FAIL	viewer-or-unknown	true	0	67.8	200	*		true	48707	https://omnes.dbseret.com/montecassino/iiif/IT-FR0084_ams_0384/manifest
+300	opendigi.ub.uni-tuebingen.de	WD:http://www.wikidata.org/entity/Q15449349		0		FAIL	manifest-http	true	0	3.4					48429	https://opendigi.ub.uni-tuebingen.de/opendigi/Md2/manifest
+301	polona.pl	WD:http://www.wikidata.org/entity/Q102138190		0		FAIL	manifest-http	true	0	5.1	404	*			48465	https://polona.pl/iiif/item/MjEyNjEwODc/manifest.json
+302	polona.pl	WD:http://www.wikidata.org/entity/Q65198770	3	366	Image	FAIL	viewer-or-unknown	true	0	3.4	200	*		false	48426	https://polona.pl/api/search-index/search/iiif/7252acb5-75c5-4e71-a9f4-9131b3894589/manifest.json
+303	polona.pl	WD:http://www.wikidata.org/entity/Q128715822	3	471	Image	FAIL	viewer-or-unknown	true	0	3.4	200	*			48426	https://polona.pl/api/search-index/search/iiif/4b9e1d03-b302-4caa-882f-34ecd15d41b3/manifest.json
+304	preserve.lehigh.edu	WD:http://www.wikidata.org/entity/Q141182600	2	2	dctypes:Image	FAIL	manifest-cors	true	0	5.1	200			false	48419	https://preserve.lehigh.edu/node/450677/book-manifest
+305	preserve.lehigh.edu	WD:http://www.wikidata.org/entity/Q141182632	2	2	dctypes:Image	FAIL	manifest-cors	true	0	5.1	200			false	48437	https://preserve.lehigh.edu/node/450563/book-manifest
+306	preserve.lehigh.edu	WD:http://www.wikidata.org/entity/Q141182550	2	2	dctypes:Image	FAIL	manifest-cors	true	0	5.1	200			false	48419	https://preserve.lehigh.edu/node/450566/book-manifest
+307	purl.pt	WD:http://www.wikidata.org/entity/Q124445639		0		FAIL	manifest-parse	true	0	5.1	200				48433	https://purl.pt/1812/6
+308	quod.lib.umich.edu	WD:http://www.wikidata.org/entity/Q131837589	2	1	dctypes:Image	OK		false	29	49.1	200	https://projectmirador.org		true	10422	https://quod.lib.umich.edu/cgi/i/image/api/manifest/musart:1960-SL-2.74:1960_2.74.JPG
+309	radboudcollections.omeka.net	WD:http://www.wikidata.org/entity/Q135229187	3	299	Image	OK		false	1	60.4	200	*		true	9928	https://radboudcollections.omeka.net/iiif-presentation/3/item/4005/manifest
+310	radboudcollections.omeka.net	WD:http://www.wikidata.org/entity/Q135189522	3	429	Image	OK		false	1	47.6	200	*		true	10233	https://radboudcollections.omeka.net/iiif-presentation/3/item/1098/manifest
+311	radboudcollections.omeka.net	WD:http://www.wikidata.org/entity/Q136410157	3	246	Image	OK		false	1	51.3	200	*		true	10168	https://radboudcollections.omeka.net/iiif-presentation/3/item/4006/manifest
+312	rbdigital.realbiblioteca.es	WD:http://www.wikidata.org/entity/Q138911217	2	196	dctypes:Image	OK		false	9	28.2	200	*		true	10179	https://rbdigital.realbiblioteca.es/files/manifests/esc_M-III-3.json
+313	rbdigital.realbiblioteca.es	WD:http://www.wikidata.org/entity/Q138911222	2	191	dctypes:Image	OK		false	9	21.2	200	*		true	9766	https://rbdigital.realbiblioteca.es/files/manifests/esc_R-II-18.json
+314	rbdigital.realbiblioteca.es	WD:http://www.wikidata.org/entity/Q138911214	2	474	dctypes:Image	OK		false	5	53.6	200	*		true	9480	https://rbdigital.realbiblioteca.es/files/manifests/esc_d-I-1_1.json
+315	repository.wellesley.edu	WD:http://www.wikidata.org/entity/Q133817210		0		FAIL	manifest-parse	true	0	5.1	200				48460	https://repository.wellesley.edu/node/29196/manifest
+316	repository.wellesley.edu	WD:http://www.wikidata.org/entity/Q133817192		0		FAIL	manifest-parse	true	0	5.1	200				48413	https://repository.wellesley.edu/node/35936/manifest
+317	repository.wellesley.edu	WD:http://www.wikidata.org/entity/Q133817183		0		FAIL	manifest-parse	true	0	5.1	200				48424	https://repository.wellesley.edu/node/34963/manifest
+318	rmda.kulib.kyoto-u.ac.jp	WD:http://www.wikidata.org/entity/Q111812525	3	554	Image	OK		false	9	42.3	200	*		true	9531	https://rmda.kulib.kyoto-u.ac.jp/iiif/metadata_manifest/RB00000125/manifest.json
+319	sammlung.belvedere.at	WD:http://www.wikidata.org/entity/Q28006124		0		FAIL	manifest-http	true	0	5.1	403				48427	https://sammlung.belvedere.at/apis/iiif/presentation/v2/1-objects-5719/manifest
+320	sammlung.belvedere.at	WD:http://www.wikidata.org/entity/Q28015736		0		FAIL	manifest-http	true	0	5.1	403				48428	https://sammlung.belvedere.at/apis/iiif/presentation/v2/1-objects-35032/manifest
+321	sammlung.belvedere.at	WD:http://www.wikidata.org/entity/Q27998201		0		FAIL	manifest-http	true	0	5.1	403				48404	https://sammlung.belvedere.at/apis/iiif/presentation/v2/1-objects-132/manifest
+322	sammlungen.ub.uni-frankfurt.de	WD:http://www.wikidata.org/entity/Q124321947	2	512	dctypes:Image	OK		false	14	57.3	200	*		true	9987	https://sammlungen.ub.uni-frankfurt.de/i3f/v20/6491678/manifest
+323	sammlungen.ulb.uni-muenster.de	WD:http://www.wikidata.org/entity/Q123923335	2	1180	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*		false	48426	https://sammlungen.ulb.uni-muenster.de/i3f/v20/5505663/manifest
+324	sammlungen.uni-goettingen.de	WD:http://www.wikidata.org/entity/Q18338507	2	1	dcTypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48412	https://sammlungen.uni-goettingen.de/api/v1/records/record_kuniweb_907710/manifest/
+325	sammlungen.uni-goettingen.de	WD:http://www.wikidata.org/entity/Q100798419	2	2	dcTypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48392	https://sammlungen.uni-goettingen.de/api/v1/records/record_kuniweb_946002/manifest/
+326	sammlungen.uni-goettingen.de	WD:http://www.wikidata.org/entity/Q18339679	2	2	dcTypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48425	https://sammlungen.uni-goettingen.de/api/v1/records/record_kuniweb_945996/manifest
+327	sammlungenonline.albertina.at	WD:http://www.wikidata.org/entity/Q116787446	2	1	dctypes:Image	OK		false	3	72.2	200	*		true	9483	https://sammlungenonline.albertina.at/iiif/tms_40232/manifest.json
+328	sammlungenonline.albertina.at	WD:http://www.wikidata.org/entity/Q18338508	2	1	dctypes:Image	OK		false	3	56.1	200	*		true	9530	https://sammlungenonline.albertina.at/iiif/tms_100397/manifest.json
+329	sammlungenonline.albertina.at	WD:http://www.wikidata.org/entity/Q18338528	2	1	dctypes:Image	OK		false	3	67.6	200	*		true	9539	https://sammlungenonline.albertina.at/iiif/tms_100705/manifest.json
+330	sanzio.uniurb.it	WD:http://www.wikidata.org/entity/Q141898713	2	129	dctypes:Image	OK		false	17	46.5	200	*		true	9541	https://sanzio.uniurb.it/server/iiif/975a8313-dc32-48e9-8f30-02e0a873b4b7/manifest
+331	sanzio.uniurb.it	WD:http://www.wikidata.org/entity/Q142212312	2	150	dctypes:Image	OK		false	17	49.2	200	*		true	9538	https://sanzio.uniurb.it/server/iiif/d34bbbea-597f-4880-8890-83f6b1b355a4/manifest
+332	sanzio.uniurb.it	WD:http://www.wikidata.org/entity/Q130239232	2	48	dctypes:Image	OK		false	5	58.7	200	*		true	9553	https://sanzio.uniurb.it/server/iiif/33434a22-0046-43ed-b919-51609efa0db8/manifest
+333	search.artsmia.org	WD:http://www.wikidata.org/entity/Q127833456	?	0		FAIL	no-first-body	true	0	3.4	200	*			48411	https://search.artsmia.org/id/127277
+334	sempub.ub.uni-heidelberg.de	WD:http://www.wikidata.org/entity/Q3937632		0		FAIL	manifest-parse	true	0	5.1	200				48426	https://sempub.ub.uni-heidelberg.de/duerer.online/wisski/navigate/6013/view
+335	sharedcanvas.be	WD:http://www.wikidata.org/entity/Q127278181	2	492	dctypes:Image	OK		false	29	85.4	200	*		true	9567	https://sharedcanvas.be/IIIF/manifests/B_GS_MS037-136
+336	sharedcanvas.be	WD:http://www.wikidata.org/entity/Q127278277	2	793	dctypes:Image	OK		false	33	71.3	200	*		true	9552	https://sharedcanvas.be/IIIF/manifests/B_OB_MS001
+337	sharedcanvas.be	WD:http://www.wikidata.org/entity/Q127278289	2	376	dctypes:Image	OK		false	29	88.5	200	*		true	9529	https://sharedcanvas.be/IIIF/manifests/B_OB_MS013
+338	sites.dlib.nyu.edu	WD:http://www.wikidata.org/entity/Q124152148	3	20	Image	FAIL	viewer-or-unknown	true	0	43.9	200	*		true	48606	https://sites.dlib.nyu.edu/viewer/api/presentation/books/masses001/manifest.json
+339	sites.dlib.nyu.edu	WD:http://www.wikidata.org/entity/Q124216433	3	20	Image	FAIL	viewer-or-unknown	true	0	61.1	200	*		true	48586	https://sites.dlib.nyu.edu/viewer/api/presentation/books/masses007/manifest.json
+340	sites.dlib.nyu.edu	WD:http://www.wikidata.org/entity/Q124172046	3	20	Image	FAIL	viewer-or-unknown	true	0	71.9	200	*		true	48609	https://sites.dlib.nyu.edu/viewer/api/presentation/books/masses005/manifest.json
+341	slaveryimages.org	WD:http://www.wikidata.org/entity/Q28731158		0		FAIL	manifest-http	true	0	5.1	404				48409	http://slaveryimages.org/iiif/2691/manifest
+342	tafelmalerei.gnm.de	WD:http://www.wikidata.org/entity/Q124663370	2	8	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*, *		false	48496	https://tafelmalerei.gnm.de/wisski/navigate/161/iiif_manifest
+343	tafelmalerei.gnm.de	WD:http://www.wikidata.org/entity/Q124635311	2	17	dctypes:Image	FAIL	image-cors	true	0	5.1	200	*, *		false	48408	https://tafelmalerei.gnm.de/wisski/navigate/122/iiif_manifest
+344	tecabml.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q138911228		0		FAIL	manifest-http	true	0	5.1	403				48402	https://tecabml.contentdm.oclc.org/iiif/info/plutei/217923/manifest.json
+345	tecabml.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q123617672		0		FAIL	manifest-http	true	0	5.1	403				48480	https://tecabml.contentdm.oclc.org/iiif/info/plutei/1325766/manifest.json
+346	tecabml.contentdm.oclc.org	WD:http://www.wikidata.org/entity/Q138425069		0		FAIL	manifest-http	true	0	5.1	403				48400	https://tecabml.contentdm.oclc.org/iiif/info/plutei/731591/manifest.json
+347	tudigit.ulb.tu-darmstadt.de	WD:http://www.wikidata.org/entity/Q139306938	2	148	dctypes:Image	FAIL	mixed-content	true	0	5.1	200	*		false	48431	http://tudigit.ulb.tu-darmstadt.de/show/iiif/Hs-756/manifest.json
+348	uvaerfgoed.nl	WD:http://www.wikidata.org/entity/Q110288307	2	1	dcTypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48401	https://uvaerfgoed.nl/viewer/api/v1/records/11245_3_38611/manifest/
+349	uvaerfgoed.nl	WD:http://www.wikidata.org/entity/Q131451847	2	1	dcTypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48412	https://uvaerfgoed.nl/viewer/api/v1/records/11245_3_38619/manifest/
+350	view.collections.yale.edu	WD:http://www.wikidata.org/entity/Q124840826		0		FAIL	manifest-parse	true	0	5.1	200				48401	https://view.collections.yale.edu/m3/?manifest=https://manifests.collections.yale.edu/yuag/obj/335903
+351	viewer.cbl.ie	WD:http://www.wikidata.org/entity/Q108288812	2	456	dcTypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48433	https://viewer.cbl.ie/viewer/api/v1/records/W_082/manifest/
+352	viewer.cbl.ie	WD:http://www.wikidata.org/entity/Q12756262	2	362	dcTypes:Image	FAIL	image-http	true	0	5.1	200	*		false	48409	https://viewer.cbl.ie/viewer/api/v1/records/W_147/manifest/
+353	wd-image-positions.toolforge.org	WD:http://www.wikidata.org/entity/Q102583305	2	1	dctypes:Image	OK		false	1	87.8	200	*		true	9649	https://wd-image-positions.toolforge.org/iiif/Q102583305/P18/manifest.json
+354	wd-image-positions.toolforge.org	WD:http://www.wikidata.org/entity/Q96944160	2	1	dctypes:Image	OK		false	1	67.7	200	*		true	9678	https://wd-image-positions.toolforge.org/iiif/Q96944160/P18/manifest.json
+355	www.archive.org	WD:http://www.wikidata.org/entity/Q137918389		0		FAIL	manifest-parse	true	0	5.1	200				48408	http://www.archive.org/details/epistolamissacui00munt/manifest
+356	www.archive.org	WD:http://www.wikidata.org/entity/Q137918695		0		FAIL	manifest-parse	true	0	5.1	200				48433	http://www.archive.org/details/propositioaduers00espe/manifest
+357	www.archive.org	WD:http://www.wikidata.org/entity/Q137918488		0		FAIL	manifest-parse	true	0	5.1	200				48429	http://www.archive.org/details/viedejhesucristi00joha/manifest
+358	www.beethoven.de	WD:http://www.wikidata.org/entity/Q46993414	3	1	Image	FAIL	manifest-cors	true	0	5.1	200			false	48465	https://www.beethoven.de/media/iiif/6093903937667072
+359	www.digitalcommonwealth.org	WD:http://www.wikidata.org/entity/Q137918703	2	420	dctypes:Image	OK		false	3	100.9	200	*		true	9516	https://www.digitalcommonwealth.org/search/commonwealth:nc581732x/manifest
+360	www.e-codices.ch	WD:http://www.wikidata.org/entity/Q118516587	2	191	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48402	https://www.e-codices.ch/metadata/iiif/csg-0054/manifest.json
+361	www.e-codices.ch	WD:http://www.wikidata.org/entity/Q138911157	2	3	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48411	https://www.e-codices.ch/metadata/iiif/bbb-AA0090-23/manifest.json
+362	www.e-codices.ch	WD:http://www.wikidata.org/entity/Q1105484	2	340	dctypes:Image	FAIL	viewer-or-unknown	true	0	5.1	200	*		false	48384	https://www.e-codices.ch/metadata/iiif/csg-0912/manifest.json
+363	www.e-manuscripta.ch	WD:http://www.wikidata.org/entity/Q19901215	2	1	dctypes:Image	OK		false	3	52.3	200	*		true	9579	https://www.e-manuscripta.ch/i3f/v20/1077848/manifest
+364	www.franconica.online	WD:http://www.wikidata.org/entity/Q138911472	2	154	dctypes:Image	OK		false	1	48.8	200	*		true	9645	https://www.franconica.online/o/iiif/2/26378/manifest
+365	www.internetculturale.it	WD:http://www.wikidata.org/entity/Q135654579		0		FAIL	manifest-http	true	0	3.4					48456	https://www.internetculturale.it/jmms/iccuviewer/iccu.jsp?id=oai%3A193.206.197.121%3A18%3AVE0049%3ACSTOR.241.10844
+366	www.isos.dias.ie	WD:http://www.wikidata.org/entity/Q17008044	2	88	dctypes:Image	OK		false	5	87.8	200	*		true	9641	https://www.isos.dias.ie/static/manifests/RIA_MS_23_O_48_a.json
+367	www.isos.dias.ie	WD:http://www.wikidata.org/entity/Q17008044	2	124	dctypes:Image	OK		false	5	83.9	200	*		true	9760	https://www.isos.dias.ie/static/manifests/RIA_MS_23_O_48_b.json
+368	www.isos.dias.ie	WD:http://www.wikidata.org/entity/Q2249203	2	158	dctypes:Image	OK		false	9	65.9	200	*		true	9514	https://www.isos.dias.ie/static/manifests/RIA_MS_12_R_33.json
+369	www.liberabit.unisa.it	WD:http://www.wikidata.org/entity/Q125472356		0		FAIL	manifest-http	true	0	5.1					48407	https://www.liberabit.unisa.it/json/iiif/20.500.12836/4064/26760/manifest?manifest=https://www.liberabit.unisa.it/json/iiif/20.500.12836/4064/26760/manifest
+370	www.liberabit.unisa.it	WD:http://www.wikidata.org/entity/Q130218027		0		FAIL	manifest-http	true	0	5.1					48420	https://www.liberabit.unisa.it/json/iiif/20.500.12836/4071/26796/manifest
+371	www.mskgent.be	WD:http://www.wikidata.org/entity/Q21679162		0		FAIL	manifest-parse	true	0	5.1	200				48429	https://www.mskgent.be/en/collection/1942-AC
+372	www.nationalmuseum.se	WD:http://www.wikidata.org/entity/Q106368314		0		FAIL	manifest-parse	true	0	5.1	200				48508	https://www.nationalmuseum.se/en/nyförvärv-målning-av-den-franske-konstnären-coupin-de-la-couperie
+373	www.nb.no	WD:http://www.wikidata.org/entity/Q108747932		0		FAIL	manifest-parse	true	0	5.1	200	https://projectmirador.org			48482	https://www.nb.no/items/4e283448d3727b130959ecb4d33a4364?manifest=https://api.nb.no/catalog/v1/iiif/4e283448d3727b130959ecb4d33a4364/manifest
+374	www.nga.gov	WD:http://www.wikidata.org/entity/Q75398820		0		FAIL	manifest-http	true	0	5.1	403				48408	https://www.nga.gov/api/v1/iiif/presentation/manifest.json?cultObj:id=96617
+375	www.nga.gov	WD:http://www.wikidata.org/entity/Q64640538		0		FAIL	manifest-http	true	0	5.1	403				48415	https://www.nga.gov/api/v1/iiif/presentation/manifest.json?cultObj:id=39737
+376	www.nga.gov	WD:http://www.wikidata.org/entity/Q74038227		0		FAIL	manifest-http	true	0	5.1	403				48494	https://www.nga.gov/api/v1/iiif/presentation/manifest.json?cultObj:id=61059
+377	www.wdl.org	WD:http://www.wikidata.org/entity/Q21707108		0		FAIL	manifest-http	true	0	5.1	403				48414	https://www.wdl.org/en/item/2701/manifest
+378	www.wdl.org	WD:http://www.wikidata.org/entity/Q212180		0		FAIL	manifest-http	true	0	5.1	403				48410	https://www.wdl.org/en/item/3042/manifest
+379	www.wdl.org	WD:http://www.wikidata.org/entity/Q108128029		0		FAIL	manifest-http	true	0	5.1	403				48377	https://www.wdl.org/en/item/7769/manifest

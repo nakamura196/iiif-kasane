@@ -1,0 +1,3 @@
+start 2026-11-09T14:44:59Z (playwright from base-fallback; an earlier try stopped before opening any page because the old worktree was gone)
+{"FAIL:viewer-or-unknown":3,"OK":103,"FAIL:no-first-body":2,"FAIL:manifest-http":4,"FAIL:image-http":1,"FAIL:manifest-parse":3}
+real-116 exit 0 2026-11-09T14:59:12Z

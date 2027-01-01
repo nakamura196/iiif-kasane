@@ -1,0 +1,76 @@
+source	name	top_or_hosts	status	candidates	last_error
+A	Stanford	https://graph.global/static/data/universes/iiif/stanford.json	除外（開発で使用または著者関係）	0	
+A	e-codices	https://www.e-codices.unifr.ch/metadata/iiif/collection.json	除外（開発で使用または著者関係）	0	
+A	Wellcome Library	https://wellcomelibrary.org/service/collections/	除外（開発で使用または著者関係）	0	
+A	Bodleian Library, Oxford	https://iiif.bodleian.ox.ac.uk/iiif/collection/top	除外（開発で使用または著者関係）	0	
+A	Biblissima IIIF Collections	https://biblissima.fr/iiif/collection/top	除外（開発で使用または著者関係）	0	
+A	Bavarian State Library	https://api.digitale-sammlungen.de/iiif/presentation/v2/collection/top	除外（開発で使用または著者関係）	0	
+A	Yale	http://manifests.ydc2.yale.edu/manifest	取得不可	0	URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+A	Sentences Commentary Text Archive	http://scta.info/iiif/scta/collection	対象	2	
+A	Digital Library @ Villanova University	https://digital.library.villanova.edu/Collection/vudl:3/IIIF	取得不可	0	HTTPError: HTTP Error 403: Forbidden
+A	Durham University IIIF Collections	https://iiif.durham.ac.uk/manifests/trifle/collection/index	対象	321	
+A	National Library of Scotland	https://view.nls.uk/collections/top.json	対象	2197	
+A	TextGrid	https://textgridlab.org/1.0/iiif/manifests/collection.json	対象	1000	
+A	Harvard Art Museums	https://iiif.harvardartmuseums.org/collections/top	取得不可	0	HTTPError: HTTP Error 500: Internal Server Error
+A	Herzog August Bibliothek - The Polonsky Foundation Oxford-Wolfenbüttel German Manuscripts Digitization Project (2018-2021)	https://iiif.hab.de/collection/project/mssox.json	対象	1	
+A	Jubilees Palimpsest Project	http://jubilees.stmarytx.edu/iiifp/collection/JubPalProj.json	取得不可	0	URLError: <urlopen error timed out>
+A	Cambridge University Library IIIF Collections	https://cudl.lib.cam.ac.uk/iiif/collection/all	対象	871	
+A	Princeton University Library	https://figgy.princeton.edu/iiif/collections	対象	522	
+A	Leipzig University Library	https://iiif.ub.uni-leipzig.de/static/collections/toplevel.json	取得不可	0	URLError: <urlopen error timed out>
+B	ARC_maps	www.dh-jac.net	対象	11	
+B	KGU_koko	jpsearch.go.jp	対象	24	
+B	Koubun_das	www.archives-hiroshima.city.anege.jp	対象	17	
+B	Nhikie	archives.tuat-museum.org	対象	24	
+B	THERS_da	da.adm.thers.ac.jp	対象	5	
+B	TUAT_0005	archives.tuat-museum.org	対象	8	
+B	TUAT_c	archives.tuat-museum.org	対象	23	
+B	TUAT_kiito	archives.tuat-museum.org	対象	24	
+B	TUAT_mawata	archives.tuat-museum.org	対象	21	
+B	TUAT_mayu	archives.tuat-museum.org	対象	24	
+B	TUAT_mineral	archives.tuat-museum.org	対象	23	
+B	TUAT_rock	archives.tuat-museum.org	対象	24	
+B	TUAT_teorikimokei	archives.tuat-museum.org	対象	20	
+B	adeac	adeac.jp	除外（開発で使用または著者関係）	0	
+B	aichi	wwwb7.musetheque.jp	対象	23	
+B	aomori	da.plib.pref.aomori.lg.jp	対象	23	
+B	arc_books	www.dh-jac.net	対象	4	
+B	arc_nishikie	www.dh-jac.net	対象	3	
+B	bungakukan_yamanashi	das-bungakukan-yamanashi.s3.ap-northeast-1.amazonaws.com	対象	24	
+B	chiba_u	iiif.ll.chiba-u.jp	対象	24	
+B	dignl	dl.ndl.go.jp	除外（開発で使用または著者関係）	0	
+B	doshisha	dgcl.doshisha.ac.jp	対象	24	
+B	gakugei_archive	d-archive.u-gakugei.ac.jp	対象	7	
+B	gunma	jpsearch.go.jp	対象	24	
+B	hiroshima_u_7540	dc.lib.hiroshima-u.ac.jp	対象	7	
+B	ibaraki_u	dc-iiif.lib.ibaraki.ac.jp,kotenseki.nijl.ac.jp	対象	17	
+B	ichigaya_letterpress	archives.ichigaya-letterpress.jp	対象	15	
+B	ishikawa	www.library.pref.ishikawa.lg.jp	対象	2	
+B	keioobjecthub	api-iiif.db.kemco.keio.ac.jp	対象	4	
+B	kmis	jpsearch.go.jp	対象	15	
+B	kyudai	catalog.lib.kyushu-u.ac.jp	対象	5	
+B	meiji_u	m-archives.meiji.jp	対象	16	
+B	najda	www.digital.archives.go.jp	除外（開発で使用または著者関係）	0	
+B	narabook	meta01.library.pref.nara.jp	対象	23	
+B	nier_rare	jpsearch.go.jp	対象	22	
+B	ocm_osaka	das-osaka-treasure.s3.ap-northeast-1.amazonaws.com	対象	20	
+B	oitadigital_library	wwwa6.musetheque.jp	対象	21	
+B	oitadigital_sages	wwwa6.musetheque.jp	対象	19	
+B	ryukoku	da.library.ryukoku.ac.jp	対象	7	
+B	saga	www.sagalibdb.jp	対象	24	
+B	sagamihara_archives	das-sagamihara.s3.ap-northeast-1.amazonaws.com	対象	9	
+B	sekigahara_archive	das-sekigahara.s3.ap-northeast-1.amazonaws.com	対象	5	
+B	shimane_u	da.lib.shimane-u.ac.jp	対象	10	
+B	shudo	da.shudo-u.ac.jp	対象	24	
+B	tdc	digital-collection.pref.tottori.lg.jp	対象	23	
+B	tdc_muse	digital-collection.pref.tottori.lg.jp	対象	24	
+B	tpada_kenmei	wwwb1.musetheque.jp	対象	19	
+B	u001	iiif.umic.jp	対象	24	
+B	u002	iiif.umic.jp	対象	19	
+B	u003	iiif.umic.jp	対象	23	
+B	u006	iiif.umic.jp	対象	8	
+B	ukansai	www.iiif.ku-orcas.kansai-u.ac.jp	対象	6	HTTPError: HTTP Error 403: Forbidden
+B	ukobe	da.lib.kobe-u.ac.jp	対象	5	HTTPError: HTTP Error 403: Forbidden
+B	ukobe_s	da.lib.kobe-u.ac.jp	対象	5	HTTPError: HTTP Error 403: Forbidden
+B	uryukyu	shimuchi.lib.u-ryukyu.ac.jp	対象	3	HTTPError: HTTP Error 403: Forbidden
+B	utokyo_da		取得不可	0	HTTPError: HTTP Error 403: Forbidden
+B	yuma_001		取得不可	0	HTTPError: HTTP Error 403: Forbidden
